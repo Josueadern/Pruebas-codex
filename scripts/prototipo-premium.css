@@ -604,3 +604,39 @@ h1, .catalogo h1, .portada2 h1 { font-size: var(--t6); }
 .carrusel { align-items: flex-start; }
 .carrusel .tarjeta { color: var(--asfalto); }
 .lista .tarjeta h3 { font-size: var(--t2); }
+
+/* ===== Octava tanda: scroll fluido, cierre con scroll y mensajes resaltados ===== */
+mark { background: linear-gradient(transparent 60%, rgb(211 38 43 / .3) 0); color: inherit; padding-inline: .08em; margin-inline: -.08em; -webkit-box-decoration-break: clone; box-decoration-break: clone; }
+.incluye b, .financia p b, .cierre p b { font-weight: 700; color: var(--asfalto); }
+.garantia { font-weight: 650; color: var(--asfalto); }
+.v-datos strong { white-space: normal; }
+
+/* la franja de la portada no desaparece: solo cambia el texto, a la vez que la foto */
+.v-banda { position: absolute; z-index: 4; left: 0; right: 0; bottom: 0; display: grid; padding: 1.25rem max(1.25rem, calc((100vw - 78rem) / 2)); background: #fff; color: var(--asfalto); border-top: 6px solid var(--rotulo); }
+.v-parada, .v-parada:first-of-type { position: static; grid-area: 1 / 1; align-self: center; padding: 0; border: 0; background: none; opacity: 0; visibility: hidden; will-change: opacity; }
+.v-banda .v-parada:first-child { opacity: 1; visibility: visible; }
+.v-capa img, .cierre-foto img { backface-visibility: hidden; }
+
+/* el desfile se mueve con transform, sin pasos */
+.desfile .carrusel .tarjeta, .desfile .carrusel .tarjeta:hover { transform: translate3d(var(--dx, 0), 0, 0); transition: none; will-change: transform; }
+
+/* Cierre: la foto del concesionario se abre hasta ocupar la pantalla */
+.cierre { height: 170vh; height: 170svh; }
+.cierre-escena { position: sticky; top: 0; height: 100vh; height: 100svh; display: flex; flex-direction: column; background: var(--acera); }
+.cierre-foto { flex: 1; min-height: 0; overflow: hidden; clip-path: inset(24px max(20px, calc((100vw - 78rem) / 2)) 0 round 4px); will-change: clip-path; }
+.cierre-foto img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 40%; transform: scale(1.2); will-change: transform; }
+.cierre-banda { padding-block: 1.5rem; background: #fff; border-top: 6px solid var(--rotulo); }
+.cierre-in { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 1.25rem 3rem; }
+.cierre-in p { margin-top: .6rem; max-width: 52ch; color: var(--grafito); }
+.pie { padding-top: var(--hueco); }
+
+@media (max-width: 62rem) { .cierre-banda { padding-bottom: calc(5rem + env(safe-area-inset-bottom)); } }
+@media (max-width: 40rem) {
+  .v-banda { bottom: calc(4rem + env(safe-area-inset-bottom)); padding: .9rem 1.25rem 1rem; }
+  .cierre-in .boton { flex: 1; white-space: nowrap; }
+  .cierre-banda { padding-top: 1.1rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .cierre { height: auto; } .cierre-escena { position: relative; height: auto; } .cierre-foto { aspect-ratio: 16 / 9; flex: none; clip-path: none; } .cierre-foto img { transform: none; }
+  .desfile .carrusel .tarjeta { transform: none; }
+}

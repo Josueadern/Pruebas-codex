@@ -143,7 +143,7 @@ const pie = () => `
   <footer id="pie-contacto">
     <div class="ancho pie">
       <div>
-        <h2>Ven a ver los coches</h2>
+        <h2>Dónde estamos</h2>
         <p class="pie-dir">Camino La Piconera, 1<br>San Miguel de Geneto<br>38296 San Cristóbal de La Laguna, Tenerife</p>
         <a class="enlace" href="https://www.google.com/maps/search/?api=1&query=Enrique+Cruz+Autom%C3%B3viles+Camino+La+Piconera+1+La+Laguna" target="_blank" rel="noreferrer">Abrir en Google Maps</a>
         <div class="redes">
@@ -165,7 +165,7 @@ const pie = () => `
 
 function inicio() {
   const busca = (k) => COCHES.find((c) => c.slug.includes(k));
-  const paradas = [["Revisados en taller propio y con garantía", "clase-g"], ["Entrega gratuita en todas las islas", "xc90"]]
+  const paradas = [["Más de 60 años de taller propio. <mark>Sabemos lo que vendemos.</mark>", "clase-g"], ["Te lo llevamos a tu isla. <mark>Gratis.</mark>", "xc90"]]
     .map(([f, k]) => [f, busca(k)]).filter(([, c]) => c);
   const recientes = COCHES.filter((c) => !c.proximamente && !c.categorias.includes("premium")).slice(0, 4);
   const premium = COCHES.filter((c) => c.categorias.includes("premium") && !c.proximamente);
@@ -177,7 +177,7 @@ function inicio() {
   return `
   <section class="portada2"><div class="ancho p2">
     <div>
-      <h1>Coches revisados en nuestro taller</h1>
+      <h1>Tu próximo coche, <mark>revisado y con garantía</mark></h1>
       <ul class="v-datos"><li><strong>${COCHES.length}</strong>coches y furgonetas</li><li><strong>24 meses</strong>de garantía máxima</li><li><strong>Gratis</strong>entrega en Canarias</li></ul>
     </div>
     <div>
@@ -188,17 +188,17 @@ function inicio() {
   <section class="viaje" id="viaje" style="--n:${paradas.length}">
     <div class="viaje-escena">
       ${paradas.map(([, c], i) => `<div class="v-capa"${i ? "" : ' style="opacity:1"'}><img src="${c.fotos[0]}" alt="${esc(nombre(c))}"${i ? "" : ' style="object-position:38% 50%"'}></div>`).join("")}
-      ${paradas.map(([frase, c], i) => `
+      <div class="v-banda">${paradas.map(([frase, c], i) => `
       <div class="v-parada" data-i="${i}">
         <p class="v-frase">${frase}</p>
         <a href="#coche-${c.slug}" class="cartel" data-slug="${c.slug}"><span class="cartel-nombre">${esc(nombre(c))}</span><span class="cartel-datos">${c.anio}, ${kms(c.km)}</span><strong>${euros(c.precio)}</strong></a>
-      </div>`).join("")}
+      </div>`).join("")}</div>
     </div>
   </section>
   ${vistos().length ? `<section class="ancho bloque bloque-vistos"><h2>Vistos recientemente</h2><div class="fila-mini">${vistos().slice(0, 6).map(mini).join("")}</div></section>` : ""}
   <section class="ancho bloque">
     <div class="bloque-cab"><h2>Recién llegados</h2><a href="#coches" class="enlace">Ver los ${COCHES.length} coches</a></div>
-    <div class="rejilla">${recientes.map((c) => tarjeta(c)).join("")}</div>
+    <div class="rejilla revela">${recientes.map((c) => tarjeta(c)).join("")}</div>
   </section>
   <section class="ancho bloque">
     <h2>Busca por lo que necesitas</h2>
@@ -220,10 +220,10 @@ function inicio() {
   <section class="confianza"><div class="ancho">
     <p class="lema" id="lema" aria-label="${LEMA}">${LEMA.split(" ").map((w) => `<span aria-hidden="true">${w}</span>`).join(" ")}</p>
     <ul class="revela">
-      <li><strong>Taller propio</strong>Todos los vehículos pasan por Talleres Juan Cruz antes de anunciarse.</li>
-      <li><strong>Garantía de 12 o 24 meses</strong>Cada ficha indica la que corresponde a ese vehículo.</li>
-      <li><strong>Entrega en toda Canarias</strong>Te llevamos el coche a tu isla sin coste.</li>
-      <li><strong>Fotos reales</strong>Las fotos y los kilómetros son los del vehículo anunciado.</li>
+      <li><strong>Taller propio</strong>Talleres Juan Cruz revisa cada coche antes de anunciarlo. Más de 60 años de oficio.</li>
+      <li><strong>12 o 24 meses de garantía</strong>Por escrito. La ficha de cada coche dice cuál le corresponde.</li>
+      <li><strong>Entrega gratis en tu isla</strong>Te llevamos el coche a cualquier isla de Canarias sin coste.</li>
+      <li><strong>Lo que ves es lo que hay</strong>Las fotos y los kilómetros son los del coche anunciado.</li>
     </ul>
   </div></section>
   <section class="ancho bloque faq">
@@ -233,12 +233,22 @@ function inicio() {
     </div>
   </section>
   <section class="ancho bloque financia revela" id="sec-financiacion">
-    <div><h2>Financiación a hasta 8 años</h2><p>Nos encargamos de todos los trámites. Dinos qué coche te interesa y te preparamos una simulación sin compromiso.</p></div>
+    <div><h2>Págalo a tu ritmo, <mark>hasta en 8 años</mark></h2><p>Nos encargamos de todos los trámites. Dinos qué coche te interesa y te preparamos una simulación <b>sin compromiso</b>.</p></div>
     <div class="financia-acciones">
       <a class="boton boton-wa" href="${wa("Hola, quiero una simulación de financiación.")}" target="_blank" rel="noreferrer">${ICO.wa}Pedir simulación por WhatsApp</a>
       <a class="boton boton-2" href="#coches">Elegir coche primero</a>
     </div>
-  </section>`;
+  </section>
+  <section class="cierre" id="cierre"><div class="cierre-escena">
+    <div class="cierre-foto"><img src="${(busca("serie-3-330") || COCHES[0]).fotos[0]}" alt="Entrada del concesionario Enrique Cruz Automóviles" loading="lazy"></div>
+    <div class="cierre-banda"><div class="ancho cierre-in">
+      <div><h2>Ven a verlo <mark>en persona</mark></h2><p><b>Camino La Piconera, 1.</b> San Miguel de Geneto, La Laguna. De lunes a viernes, de 9:00 a 19:00. Puedes <b>probar el coche sin compromiso</b>.</p></div>
+      <div class="financia-acciones">
+        <a class="boton" href="https://www.google.com/maps/search/?api=1&query=Enrique+Cruz+Autom%C3%B3viles+Camino+La+Piconera+1+La+Laguna" target="_blank" rel="noreferrer">Cómo llegar</a>
+        <a class="boton boton-2" href="tel:+34618300448">Llamar al ${TEL}</a>
+      </div>
+    </div></div>
+  </div></section>`;
 }
 
 const PRUEBAS = {
@@ -390,7 +400,7 @@ function ficha(c) {
         <a class="boton boton-wa ancho-total" id="wa-ficha" target="_blank" rel="noreferrer" href="${waCoche}">${ICO.wa}Preguntar por WhatsApp</a>
         <a class="boton boton-2 ancho-total" href="tel:+34618300448">Llamar al ${TEL}</a>
         ${botonFav(c, true)}
-        <ul class="incluye">${c.garantiaMeses ? `<li>${c.garantiaMeses} meses de garantía</li>` : ""}<li>Revisado en Talleres Juan Cruz</li><li>Entrega gratuita en toda Canarias</li><li>Puedes probarlo sin compromiso</li></ul>
+        <ul class="incluye">${c.garantiaMeses ? `<li><b>${c.garantiaMeses} meses</b> de garantía</li>` : ""}<li><b>Revisado</b> en nuestro taller, Talleres Juan Cruz</li><li><b>Entrega gratis</b> en toda Canarias</li><li><b>Pruébalo</b> sin compromiso</li></ul>
         <form class="interes" id="interes">
           <h2>¿Prefieres que te llamemos?</h2>
           <label>Nombre<input name="nombre" required autocomplete="name"></label>
@@ -480,17 +490,31 @@ function capas(el, pos, zoom) {
   el.querySelectorAll(".v-rail i").forEach((x, n) => x.classList.toggle("on", n <= i));
   return [i, t];
 }
+// El avance del scroll se sigue con un poco de inercia para que nada vaya a saltos
+let S = {}, bucle = false;
+function sigue(k, v) {
+  if (SIN_MOV.matches || S[k] == null) return (S[k] = v);
+  S[k] += (v - S[k]) * 0.16;
+  if (Math.abs(v - S[k]) < 0.0004) S[k] = v; else if (!bucle) { bucle = true; requestAnimationFrame(() => { bucle = false; alScroll(); }); }
+  return S[k];
+}
+function cierre() {
+  const el = document.getElementById("cierre"); if (!el || SIN_MOV.matches) return;
+  const p = sigue("cierre", avance(el)), e = suave(p / 0.85), f = el.querySelector(".cierre-foto"), m = Math.max(20, (innerWidth - 1248) / 2) * (1 - e);
+  f.style.clipPath = `inset(${24 * (1 - e)}px ${m}px 0 ${m}px round ${4 * (1 - e)}px)`;
+  f.firstElementChild.style.transform = `scale(${1.2 - 0.2 * e})`;
+}
 function viaje() {
   const el = document.getElementById("viaje"); if (!el || SIN_MOV.matches) return;
-  const n = el.querySelectorAll(".v-capa").length, pos = avance(el) * n * 0.9999, [i, t] = capas(el, pos, 0.16);
+  const n = el.querySelectorAll(".v-capa").length, pos = sigue("viaje", avance(el)) * n * 0.9999, [i, t] = capas(el, pos, 0.14);
   el.querySelectorAll(".v-parada").forEach((p) => {
-    const k = +p.dataset.i, o = k === i ? Math.min(k === 0 ? 1 : suave((t - 0.02) / 0.18), k === n - 1 ? 1 : 1 - suave((t - 0.72) / 0.2)) : 0;
+    const k = +p.dataset.i, x = suave((t - 0.72) / 0.28), o = k === i ? (k < n - 1 ? 1 - x : 1) : k === i + 1 ? x : 0;
     p.style.opacity = o; p.style.visibility = o > 0.02 ? "visible" : "hidden";
   });
 }
 function vuelta() {
   const el = document.getElementById("vuelta"); if (!el || SIN_MOV.matches) return;
-  const n = el.querySelectorAll(".v-capa").length, pos = avance(el) * n * 0.9999;
+  const n = el.querySelectorAll(".v-capa").length, pos = sigue("vuelta", avance(el)) * n * 0.9999;
   capas(el, pos, 0.08);
   el.querySelector(".v-pista").style.opacity = 1 - lim(pos * 3);
 }
@@ -500,10 +524,10 @@ function desfileMide() {
 }
 function desfile() {
   const el = document.getElementById("desfile"), c = document.getElementById("carrusel"); if (!el || SIN_MOV.matches) return;
-  const p = avance(el); c.scrollLeft = p * (c.scrollWidth - c.clientWidth);
+  const p = sigue("desfile", avance(el)); c.style.setProperty("--dx", `${-p * (c.scrollWidth - c.clientWidth)}px`);
   document.getElementById("desfile-i").style.transform = `scaleX(${p})`;
 }
-function alScroll() { lema(); viaje(); vuelta(); desfile(); }
+function alScroll() { lema(); viaje(); vuelta(); desfile(); cierre(); }
 window.addEventListener("resize", () => { desfileMide(); alScroll(); });
 let lemaPend = false;
 function lema() {
@@ -537,7 +561,7 @@ function pinta() {
   if (h.startsWith("coche-")) { ultimaFicha = h.slice(6); if (COCHES.some((x) => x.slug === ultimaFicha)) guarda("vistos", [ultimaFicha, ...lee("vistos", []).filter((x) => x !== ultimaFicha)].slice(0, 8)); }
   else if (ultimaFicha) { volver = document.querySelector(`[data-slug="${ultimaFicha}"]`); const im = volver && volver.querySelector("img"); if (im) im.style.viewTransitionName = "foto"; ultimaFicha = null; }
 
-  revelar(); desfileMide(); alScroll();
+  S = {}; revelar(); desfileMide(); alScroll();
   document.querySelectorAll("#carrusel img").forEach((im) => im.addEventListener("load", desfileMide, { once: true }));
   if (obs) obs.disconnect();
   const waB = document.getElementById("wa-ficha"), bm = document.getElementById("barra-movil");
@@ -563,7 +587,6 @@ function filtrosPanel(abre) { const f = document.getElementById("filtros"); if (
 function ir(hash) { if (location.hash === hash) pinta(); else location.hash = hash; }
 
 window.addEventListener("hashchange", navega);
-window.addEventListener("scroll", () => document.body.classList.toggle("bajado", scrollY > 60), { passive: true });
 document.addEventListener("submit", (e) => {
   e.preventDefault();
   if (e.target.id === "busca-form") { const q = document.getElementById("busca-q").value.trim(); buscaCerrar(); ir(hashDe({ ...VACIO, q })); }
