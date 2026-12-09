@@ -13,7 +13,8 @@ Web del concesionario hecha con Next.js. Funciona tal cual está: enseña los 34
 
 ### 1. Publicarla en Vercel
 1. En vercel.com, **Add New > Project** y elegir este repositorio. No hay que tocar ningún ajuste.
-2. Con eso la web ya está en línea con los coches iniciales, en una dirección `…vercel.app`.
+2. Con eso la web ya está en línea con los coches iniciales, en una dirección de prueba `…vercel.app`. La web antigua no se ve afectada.
+   Mientras esté en pruebas pide a Google que no la indexe, para no competir con la web antigua.
 
 ### 2. Crear el proyecto de Firebase (para el panel)
 1. En console.firebase.google.com, **Crear proyecto**.
@@ -31,7 +32,8 @@ Entrar en `/panel` con uno de los usuarios creados y pulsar **Cargar los 34 coch
 
 ### 5. Apuntar el dominio
 En Vercel, **Settings > Domains**, añadir `www.enriquecruzautomoviles.com` y seguir las instrucciones para cambiar los DNS donde esté registrado el dominio.
-La web antigua deja de verse en ese momento; las direcciones antiguas de los coches llevan solas a las nuevas.
+Después, en **Settings > Environment Variables**, crear `NEXT_PUBLIC_SITE_URL` con el valor `https://www.enriquecruzautomoviles.com` y volver a desplegar: es lo que permite que Google la indexe.
+La web antigua deja de verse al cambiar los DNS; las direcciones antiguas de los coches llevan solas a las nuevas.
 
 ## Lo que falta por completar
 - Datos legales marcados entre corchetes en `/aviso-legal`, `/privacidad` y `/cookies` (están en `lib/web.js`, en `LEGAL`).

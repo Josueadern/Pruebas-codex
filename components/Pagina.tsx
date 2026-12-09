@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { prepara, pagina } from "@/lib/web";
 import { cargaDatos } from "@/lib/datos";
-import { NOMBRE, SITIO, type Coche } from "@/lib/tipos";
+import { NOMBRE, PUBLICA, SITIO, type Coche } from "@/lib/tipos";
 import Arranque from "./Arranque";
 
 export async function monta(ruta: string) { const datos = await cargaDatos(); prepara(datos); return { datos, ...(pagina(ruta) as { html: string; titulo: string; descripcion: string; coche: Coche | null; falta: boolean }) }; }
@@ -10,7 +10,7 @@ export async function metadatos(ruta: string): Promise<Metadata> {
   const p = await monta(ruta), foto = p.coche?.fotos[0] || "/concesionario.jpg";
   return {
     title: p.titulo || { absolute: `${NOMBRE}: coches de ocasión con garantía en Tenerife` }, description: p.descripcion || undefined,
-    alternates: { canonical: "/" + ruta }, robots: ruta === "favoritos" || p.falta ? { index: false } : undefined,
+    alternates: { canonical: "/" + ruta }, ...((!PUBLICA || ruta === "favoritos" || p.falta) && { robots: { index: false, follow: PUBLICA } }),
     openGraph: { title: p.titulo || NOMBRE, description: p.descripcion || undefined, url: "/" + ruta, siteName: NOMBRE, locale: "es_ES", type: "website", images: [foto] },
   };
 }
