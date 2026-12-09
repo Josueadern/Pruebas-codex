@@ -1,0 +1,19 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Cualquiera ve los coches y los ajustes públicos; solo el equipo (con sesión iniciada en el panel) los cambia
+    match /coches/{id} { allow read: if true; allow write: if request.auth != null; }
+    match /ajustes/{id} { allow read: if true; allow write: if request.auth != null; }
+    // Un visitante puede dejar su nombre y teléfono; solo el equipo los lee
+    match /solicitudes/{id} {
+      allow create: if request.resource.data.keys().hasOnly(['nombre', 'telefono', 'coche', 'slug', 'fecha', 'atendida'])
+        && request.resource.data.nombre is string && request.resource.data.nombre.size() > 0 && request.resource.data.nombre.size() <= 80
+        && request.resource.data.telefono is string && request.resource.data.telefono.size() >= 6 && request.resource.data.telefono.size() <= 30
+        && request.resource.data.coche is string && request.resource.data.coche.size() <= 120
+        && request.resource.data.slug is string && request.resource.data.slug.size() <= 120
+        && request.resource.data.fecha is string && request.resource.data.fecha.size() <= 40
+        && request.resource.data.atendida == false;
+      allow read, update, delete: if request.auth != null;
+    }
+  }
+}
