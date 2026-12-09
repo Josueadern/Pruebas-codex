@@ -709,3 +709,42 @@ mark { display: inline-block; margin: .08em .1em .16em 0; padding: .02em .28em .
 .ficha .revela { transition-duration: .6s; }
 @media (min-width: 62rem) { .vuelta-rotulo { top: 5.5rem; } .vuelta-barra { top: 4.25rem; } }
 @media (prefers-reduced-motion: reduce) { .vuelta-rotulo, .vuelta-barra { display: none; } }
+
+/* ===== Tanda de auditoría general: toques, estados, legales y aviso ===== */
+.saltar { position: fixed; top: .5rem; left: .5rem; z-index: 100; padding: .7rem 1rem; background: #fff; color: var(--asfalto); font-weight: 700; border: 3px solid var(--rotulo); transform: translateY(-200%); }
+.saltar:focus { transform: none; }
+main:focus { outline: none; }
+.solo-lector { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+/* zonas de toque de 44 px en la ficha */
+.migas { align-items: center; margin-bottom: .5rem; }
+.migas a { display: inline-flex; align-items: center; min-height: 2.75rem; }
+.cartel-ficha .cuota { display: inline-flex; flex-wrap: wrap; align-items: center; gap: 0 .3em; min-height: 2.75rem; }
+/* estados */
+.sello-reservado { background: var(--asfalto); color: #fff; }
+.sello-vendido { background: #fff; color: var(--asfalto); box-shadow: inset 0 0 0 2px var(--asfalto); }
+.tarjeta.vendida .tarjeta-foto img { filter: grayscale(1); opacity: .75; }
+.tarjeta.vendida .precio { color: var(--grafito); text-decoration: line-through; text-decoration-thickness: 2px; }
+.tarjeta.vendida .cuota { display: none; }
+.aviso-estado { margin: 0 0 .25rem; padding: .8rem 1rem; background: var(--arena); border-left: 4px solid var(--asfalto); font-size: var(--t1); }
+/* vacíos */
+.vacio h1 { font-size: var(--t5); }
+.vacio-botones { display: flex; flex-wrap: wrap; gap: .75rem; }
+/* legales */
+.legal { max-width: 46rem; padding-block: var(--hueco); }
+.legal h1 { margin-bottom: .75rem; } .legal h2 { margin: 2rem 0 .5rem; font-size: var(--t4); } .legal p { color: var(--grafito); }
+.legal .pendiente, .pendiente { background: #fff3c4; color: #5c4400; padding: 0 .25em; }
+.pie-legales { display: flex; flex-wrap: wrap; gap: 0 1.25rem; }
+.pie-legales a { display: inline-flex; align-items: center; min-height: 2.75rem; color: #fff; }
+/* aviso de cookies */
+.aviso-cookies { position: fixed; z-index: 30; right: 1rem; bottom: 1rem; max-width: 26rem; display: flex; align-items: center; gap: 1rem; padding: .9rem 1rem; background: #fff; color: var(--asfalto); border-top: 4px solid var(--rotulo); box-shadow: 0 8px 30px rgb(0 0 0 / .22); font-size: var(--t1); }
+.aviso-cookies p { margin: 0; } .aviso-cookies a { color: inherit; font-weight: 650; } .aviso-cookies .boton { flex: none; min-height: 2.75rem; padding-inline: 1rem; }
+@media (max-width: 62rem) { .aviso-cookies { left: .75rem; right: .75rem; bottom: calc(4.4rem + env(safe-area-inset-bottom)); max-width: none; } }
+/* escritorio: el lema a la izquierda y las cuatro razones a la derecha, sin zona vacía */
+@media (min-width: 62rem) {
+  .confianza-escena > .ancho { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: clamp(2rem, 6vw, 6rem); align-items: center; }
+  .confianza-escena .lema { margin-bottom: 0; max-width: 14ch; }
+  .confianza-escena .pasos { grid-template-columns: 1fr 1fr; gap: 2.25rem 2.5rem; }
+}
+.aviso-cookies a { display: inline-flex; align-items: center; min-height: 2.75rem; }
+.cartel-ficha .cuota { display: inline-block; min-height: 0; padding-block: .7rem; }
+.cartel-ficha { padding-bottom: .4rem; }

@@ -1,5 +1,6 @@
 """Genera prototipo/index.html: versión navegable de una sola página con las fotos locales."""
 import json, os, re, shutil
+from PIL import Image
 os.makedirs("prototipo/f", exist_ok=True); k = 0
 d = json.load(open("data/coches.json", encoding="utf8"))
 def tipo(c):  # carrocería deducida del modelo; en la web real será un campo del panel
@@ -15,6 +16,10 @@ for i, c in enumerate(d):
     c["tipo"] = tipo(c)
     for src in ok:  # nombres correlativos para publicar
         k += 1; shutil.copyfile(src, f"prototipo/f/{k:03d}.jpg"); c["fotos"].append(f"f/{k:03d}.jpg")
+    # miniatura de la portada para listas y buscador
+    c["mini"] = f"f/m{i:02d}.jpg"; im = Image.open(ok[0]).convert("RGB"); im.thumbnail((480, 480)); im.save("prototipo/" + c["mini"], quality=72, optimize=True)
+# estados de EJEMPLO para enseñar cómo se ven; en la web real los marca el empleado en el panel
+d[27]["estado"], d[22]["estado"] = "vendido", "reservado"
 css = open("app/globals.css", encoding="utf8").read().replace('"Archivo Variable"', '"Archivo"')
 css += """
 .galeria-pista { display: flex; height: 100%; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; }
