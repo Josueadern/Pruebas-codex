@@ -1,0 +1,499 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Enrique Cruz Automóviles: prototipo de la nueva web</title>
+<meta name="claude:search" content="Prototipo navegable de la web de un concesionario de coches de ocasión. Tiene portada con buscador, catálogo con filtros por marca, precio, kilómetros, combustible y cambio, y fichas de vehículo con galería de fotos, características y calculadora de cuota. Diseño en rojo, negro y blanco. Web de compraventa de coches, car dealership website.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&display=swap">
+<style>:root {
+  --rotulo: #d3262b;      /* rojo del rótulo de la fachada */
+  --rotulo-osc: #a81c20;
+  --asfalto: #1a1c1f;
+  --acera: #eceeef;
+  --blanco: #fff;
+  --grafito: #555b62;
+  --linea: #d5d8da;
+  --fuente: "Archivo", system-ui, sans-serif;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body { margin: 0; font-family: var(--fuente); font-size: 1rem; line-height: 1.5; color: var(--asfalto); background: var(--acera); }
+img { display: block; max-width: 100%; }
+a { color: inherit; }
+h1, h2, h3, p, ul, dl, dd { margin: 0; }
+ul { padding: 0; list-style: none; }
+h1, h2 { font-stretch: 118%; font-weight: 750; line-height: 1.08; letter-spacing: -0.015em; text-wrap: balance; }
+h2 { font-size: clamp(1.5rem, 1.1rem + 1.6vw, 2.1rem); }
+:focus-visible { outline: 3px solid var(--rotulo); outline-offset: 2px; }
+.ancho { width: min(100% - 2.5rem, 78rem); margin-inline: auto; }
+.bloque { padding-block: clamp(2.5rem, 6vw, 4.5rem); }
+.bloque > h2, .bloque-cab { margin-bottom: 1.5rem; }
+.bloque-cab { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: .5rem 1.5rem; }
+.enlace { font-weight: 600; text-underline-offset: .25em; text-decoration-thickness: 2px; text-decoration-color: var(--rotulo); }
+.nota { margin-top: 1rem; font-size: .875rem; color: var(--grafito); max-width: 65ch; }
+
+/* Botones */
+.boton { display: inline-flex; justify-content: center; align-items: center; min-height: 3rem; padding: .7rem 1.4rem; border: 2px solid var(--rotulo); border-radius: 4px; background: var(--rotulo); color: #fff; font: inherit; font-weight: 650; text-decoration: none; cursor: pointer; }
+.boton:hover { background: var(--rotulo-osc); border-color: var(--rotulo-osc); }
+.boton-2 { background: transparent; color: var(--asfalto); border-color: var(--asfalto); }
+.boton-2:hover { background: var(--asfalto); border-color: var(--asfalto); color: #fff; }
+.ancho-total { width: 100%; }
+
+/* Campos */
+label { display: grid; gap: .35rem; font-size: .875rem; font-weight: 600; }
+select, input:not([type="range"]) { width: 100%; min-height: 2.9rem; padding: .5rem .75rem; border: 1px solid #9aa0a6; border-radius: 4px; background: #fff; color: var(--asfalto); font: inherit; font-weight: 400; }
+input[type="range"] { width: 100%; accent-color: var(--rotulo); }
+
+/* Cabecera: el rótulo rojo de la fachada y la barra negra */
+.rotulo { background: var(--rotulo); color: #fff; font-size: .9rem; }
+.rotulo-in { display: flex; justify-content: space-between; align-items: center; gap: 1rem; padding-block: .4rem; }
+.rotulo-tel { font-stretch: 118%; font-weight: 800; font-size: 1.05rem; text-decoration: none; letter-spacing: .01em; }
+.barra { background: #000; color: #fff; }
+.barra-in { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: .25rem 2rem; }
+.logo img { height: 4.25rem; width: auto; }
+.barra nav { display: flex; flex-wrap: wrap; gap: .25rem 1.6rem; padding-block: .75rem; }
+.barra nav a { font-weight: 550; text-decoration: none; padding-block: .25rem; border-bottom: 2px solid transparent; }
+.barra nav a:hover { border-color: var(--rotulo); }
+
+/* Portada */
+.portada { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); background: var(--blanco); }
+.portada-texto { align-self: center; padding: clamp(2rem, 5vw, 4.5rem) clamp(1.25rem, 4vw, 4rem); padding-left: max(1.25rem, calc((100vw - 78rem) / 2)); }
+.portada h1 { font-size: clamp(2rem, 1.2rem + 3.2vw, 3.6rem); font-stretch: 122%; font-weight: 800; }
+.portada-texto > p { margin-top: 1.25rem; font-size: 1.125rem; color: var(--grafito); max-width: 46ch; }
+.buscador { display: grid; grid-template-columns: 1fr 1fr auto; gap: .75rem; align-items: end; margin-top: 2rem; }
+.portada-foto { position: relative; display: block; min-height: 22rem; }
+.portada-foto img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 30% 50%; }
+
+/* El cartel de precio, como el del parabrisas */
+.cartel { display: grid; gap: .1rem; padding: .9rem 1.25rem 1rem; background: #fff; border-top: 8px solid var(--rotulo); box-shadow: 0 10px 30px rgb(0 0 0 / .28); color: var(--asfalto); }
+.cartel strong { font-stretch: 125%; font-weight: 850; font-size: clamp(1.9rem, 1.4rem + 1.8vw, 2.75rem); line-height: 1.05; font-variant-numeric: tabular-nums; letter-spacing: -0.02em; }
+.cartel-nombre { font-weight: 650; }
+.cartel-datos { font-size: .9rem; color: var(--grafito); }
+.portada-foto .cartel { position: absolute; left: clamp(1rem, 3vw, 2.5rem); bottom: clamp(1rem, 3vw, 2.5rem); }
+
+/* Tarjetas */
+.rejilla { display: grid; grid-template-columns: repeat(auto-fill, minmax(17.5rem, 1fr)); gap: 1.5rem 1.25rem; }
+.tarjeta { display: flex; flex-direction: column; background: #fff; text-decoration: none; border-radius: 4px; overflow: hidden; border-bottom: 3px solid transparent; }
+.tarjeta:hover { border-bottom-color: var(--rotulo); }
+.tarjeta-foto { position: relative; aspect-ratio: 4 / 3; background: var(--linea); }
+.tarjeta-foto img { width: 100%; height: 100%; object-fit: cover; }
+.sello { position: absolute; top: .75rem; left: .75rem; padding: .2rem .6rem; background: var(--asfalto); color: #fff; font-size: .8rem; font-weight: 650; border-radius: 2px; }
+.sello-fijo { position: static; display: inline-block; margin-bottom: .75rem; }
+.tarjeta-cuerpo { display: flex; flex-direction: column; gap: .5rem; padding: 1rem 1.1rem 1.1rem; flex: 1; }
+.tarjeta h3 { font-size: 1.1rem; font-weight: 500; line-height: 1.25; }
+.tarjeta h3 span, .ficha-der h1 span { font-weight: 800; }
+.tarjeta-datos { display: flex; flex-wrap: wrap; gap: .2rem 0; margin-left: calc(-.6rem - 1px); clip-path: inset(0 0 0 calc(.6rem + 1px)); font-size: .9rem; line-height: 1.2; color: var(--grafito); }
+.tarjeta-datos li { padding-inline: .6rem; border-left: 1px solid #9aa0a6; }
+.tarjeta-pie { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: .25rem 1rem; margin-top: auto; padding-top: .6rem; border-top: 1px solid var(--linea); }
+.precio { font-stretch: 122%; font-weight: 800; font-size: 1.5rem; font-variant-numeric: tabular-nums; letter-spacing: -0.015em; }
+.garantia { font-size: .8rem; color: var(--grafito); }
+
+/* Puertas de entrada por tipo */
+.puertas { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.25rem; }
+.puerta { position: relative; display: block; aspect-ratio: 5 / 4; overflow: hidden; border-radius: 4px; color: #fff; text-decoration: none; }
+.puerta img { width: 100%; height: 100%; object-fit: cover; }
+.puerta-texto { position: absolute; inset: auto 0 0 0; display: grid; padding: 3rem 1.25rem 1.1rem; background: linear-gradient(transparent, rgb(0 0 0 / .82)); }
+.puerta-texto strong { font-stretch: 122%; font-weight: 800; font-size: 1.6rem; }
+.puerta:hover strong { text-decoration: underline; text-decoration-color: var(--rotulo); text-underline-offset: .2em; }
+
+/* Confianza */
+.confianza { background: var(--asfalto); color: #fff; padding-block: clamp(3rem, 7vw, 5.5rem); }
+.confianza-in { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 7fr); gap: 2rem clamp(2rem, 6vw, 5rem); }
+.confianza ul { display: grid; grid-template-columns: 1fr 1fr; gap: 1.75rem 2.5rem; }
+.confianza li { padding-top: .9rem; border-top: 2px solid var(--rotulo); color: #c9cdd1; }
+.confianza li strong { display: block; margin-bottom: .2rem; color: #fff; font-size: 1.1rem; }
+
+.financia { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 1.5rem 3rem; }
+.financia p { margin-top: .75rem; max-width: 52ch; color: var(--grafito); }
+.financia-acciones { display: flex; flex-wrap: wrap; gap: .75rem; }
+
+/* Pie */
+footer { background: #000; color: #fff; }
+.pie { display: grid; grid-template-columns: 1fr 1fr; gap: 2.5rem; padding-block: clamp(2.5rem, 6vw, 4rem); }
+.pie-dir { margin-block: 1rem; font-size: 1.125rem; color: #c9cdd1; }
+.pie-datos { display: grid; gap: 1rem; align-content: start; }
+.pie-datos div { display: grid; grid-template-columns: 6.5rem 1fr; gap: 1rem; padding-bottom: 1rem; border-bottom: 1px solid #33373b; }
+.pie-datos dt { color: #9aa0a6; }
+.pie-datos a { text-underline-offset: .2em; overflow-wrap: anywhere; }
+.pie-legal { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .5rem 2rem; padding-block: 1.25rem; font-size: .85rem; color: #9aa0a6; }
+
+/* Catálogo */
+.catalogo { padding-block: 2rem 4rem; }
+.catalogo-cab { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: end; gap: 1rem 2rem; margin-bottom: 1.5rem; }
+.catalogo h1 { font-size: clamp(1.9rem, 1.3rem + 2.4vw, 3rem); }
+.pestanas { display: flex; flex-wrap: wrap; gap: .5rem; }
+.pestanas button { min-height: 2.6rem; padding: .4rem 1rem; border: 1px solid #9aa0a6; border-radius: 4px; background: #fff; color: var(--asfalto); font: inherit; font-weight: 600; cursor: pointer; }
+.pestanas button[aria-pressed="true"] { background: var(--asfalto); border-color: var(--asfalto); color: #fff; }
+.catalogo-cuerpo { display: grid; grid-template-columns: 15rem minmax(0, 1fr); gap: 2rem; align-items: start; }
+.filtros { position: sticky; top: 1rem; display: grid; gap: 1rem; padding: 1.25rem; background: #fff; border-radius: 4px; }
+.quitar { justify-self: start; padding: .25rem 0; border: 0; background: none; color: var(--rotulo-osc); font: inherit; font-weight: 650; text-decoration: underline; text-underline-offset: .2em; cursor: pointer; }
+.resultado-cab { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: .5rem 1rem; margin-bottom: 1rem; }
+.resultado-cab p { font-weight: 700; font-size: 1.1rem; }
+.orden { grid-template-columns: auto auto; align-items: center; gap: .6rem; }
+.orden select { min-height: 2.5rem; }
+.vacio { display: grid; justify-items: start; gap: 1rem; padding: 3rem 2rem; background: #fff; border-radius: 4px; }
+
+/* Ficha */
+.ficha { padding-block: 1.25rem 2rem; }
+.migas { display: flex; flex-wrap: wrap; gap: .25rem 0; margin-bottom: 1.25rem; font-size: .9rem; color: var(--grafito); }
+.migas > * + *::before { content: "/"; margin-inline: .6rem; color: #9aa0a6; }
+.ficha-cuerpo { display: grid; grid-template-columns: minmax(0, 1fr) 23rem; gap: 2.5rem; align-items: start; }
+.ficha-izq { display: grid; gap: 3rem; min-width: 0; }
+.ficha-izq h2 { margin-bottom: 1.25rem; }
+.ficha-der { position: sticky; top: 1rem; display: grid; gap: .75rem; padding: 1.5rem; background: #fff; border-radius: 4px; }
+.ficha-der h1 { font-size: 1.75rem; font-stretch: 112%; font-weight: 500; }
+.cartel-ficha { margin-block: .5rem; box-shadow: none; background: var(--acera); }
+.cartel-ficha .cartel-nombre { font-size: .9rem; font-weight: 500; color: var(--grafito); }
+.incluye { display: grid; gap: .4rem; margin-block: .5rem; font-size: .95rem; }
+.incluye li { padding-left: 1.4rem; background: linear-gradient(var(--rotulo), var(--rotulo)) 0 .55em / .6rem 3px no-repeat; }
+.interes { display: grid; gap: .75rem; padding-top: 1.25rem; border-top: 1px solid var(--linea); }
+.interes h2 { font-size: 1.1rem; font-stretch: 100%; letter-spacing: 0; }
+.aviso { padding: 1rem; background: var(--acera); border-left: 4px solid var(--rotulo); font-size: .95rem; }
+
+.galeria-principal { position: relative; aspect-ratio: 4 / 3; background: #000; border-radius: 4px; overflow: hidden; }
+.galeria-principal img { width: 100%; height: 100%; object-fit: contain; }
+.flecha { position: absolute; top: 50%; translate: 0 -50%; width: 3rem; height: 3rem; border: 0; border-radius: 50%; background: rgb(255 255 255 / .92); color: var(--asfalto); font-size: 2rem; line-height: 1; padding-bottom: .3rem; cursor: pointer; }
+.flecha-izq { left: .75rem; } .flecha-der { right: .75rem; }
+.contador { position: absolute; right: .75rem; bottom: .75rem; padding: .2rem .6rem; background: rgb(0 0 0 / .7); color: #fff; font-size: .85rem; border-radius: 2px; }
+.miniaturas { display: grid; grid-auto-flow: column; grid-auto-columns: 6.5rem; gap: .5rem; margin-top: .5rem; padding-bottom: .5rem; overflow-x: auto; }
+.miniaturas button { padding: 0; border: 3px solid transparent; border-radius: 4px; background: none; aspect-ratio: 4 / 3; overflow: hidden; cursor: pointer; opacity: .7; }
+.miniaturas button[aria-pressed="true"] { border-color: var(--rotulo); opacity: 1; }
+.miniaturas img { width: 100%; height: 100%; object-fit: cover; }
+
+.tabla { display: grid; grid-template-columns: repeat(auto-fill, minmax(15rem, 1fr)); column-gap: 2.5rem; }
+.tabla div { display: flex; justify-content: space-between; gap: 1rem; padding-block: .7rem; border-bottom: 1px solid var(--linea); }
+.tabla dt { color: var(--grafito); }
+.tabla dd { font-weight: 650; text-align: right; }
+
+.calc { padding: clamp(1.25rem, 3vw, 2rem); background: #fff; border-radius: 4px; }
+.calc-cuerpo { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 2rem; align-items: center; }
+.calc-campos { display: grid; gap: 1rem; }
+.calc-resultado { display: grid; gap: .25rem; padding: 1.5rem; background: var(--asfalto); color: #c9cdd1; border-top: 8px solid var(--rotulo); }
+.calc-resultado strong { color: #fff; font-stretch: 122%; font-weight: 850; font-size: clamp(1.6rem, 1.2rem + 1.5vw, 2.25rem); line-height: 1.1; font-variant-numeric: tabular-nums; }
+
+@media (max-width: 62rem) {
+  .portada { grid-template-columns: 1fr; }
+  .portada-foto { min-height: 0; aspect-ratio: 4 / 3; order: -1; }
+  .confianza-in, .pie, .ficha-cuerpo, .catalogo-cuerpo { grid-template-columns: 1fr; }
+  .ficha-der, .filtros { position: static; }
+  .ficha-der { order: -1; }
+  .filtros { grid-template-columns: repeat(auto-fit, minmax(9.5rem, 1fr)); }
+  .puertas { grid-template-columns: 1fr; }
+  .puerta { aspect-ratio: 16 / 9; }
+}
+@media (max-width: 40rem) {
+  .buscador, .calc-cuerpo, .confianza ul { grid-template-columns: 1fr; }
+  .rotulo-in span { font-size: .8rem; }
+  .logo img { height: 3.25rem; }
+  .barra nav { gap: .1rem 1.1rem; padding-top: 0; font-size: .95rem; }
+  .pie-datos div { grid-template-columns: 1fr; gap: .1rem; }
+}
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+.ficha-izq > *, .ficha-cuerpo > * { min-width: 0; }
+.pestanas a { display: inline-flex; align-items: center; min-height: 2.6rem; padding: .4rem 1rem; border: 1px solid #9aa0a6; border-radius: 4px; background: #fff; color: var(--asfalto); font-weight: 600; text-decoration: none; }
+.pestanas a[aria-pressed="true"] { background: var(--asfalto); border-color: var(--asfalto); color: #fff; }
+
+.galeria-pista { display: flex; height: 100%; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; }
+.galeria-pista::-webkit-scrollbar { display: none; }
+.galeria-pista img { flex: 0 0 100%; min-width: 0; scroll-snap-align: start; }
+[hidden] { display: none !important; }
+</style>
+</head>
+<body>
+<div id="app"></div>
+<script>const COCHES = [{"slug": "renault-express-12-900e-proximamente", "marca": "Renault", "modelo": "Express", "fecha": "2026-12-09", "categorias": ["furgonetas"], "proximamente": true, "precio": 12900, "anio": 2022, "km": 67000, "color": "Blanco", "cambio": "Manual", "combustible": "Diésel", "potencia": 95, "cilindrada": 1461, "traccion": "Delantera", "caja": "Manual 5 velocidades", "puertas": 4, "plazas": 2, "garantiaMeses": 12, "fotos": ["f/001.jpg", "f/002.jpg", "f/003.jpg", "f/004.jpg", "f/005.jpg"]}, {"slug": "opel-movano-l2h2-22-900e-proximamente", "marca": "Opel", "modelo": "Movano L2H2", "fecha": "2026-12-09", "categorias": ["furgonetas"], "proximamente": true, "precio": 22900, "anio": 2022, "km": 71000, "color": "Blanco", "cambio": "Manual", "combustible": "Diésel", "potencia": 120, "cilindrada": 2200, "traccion": "Delantera", "caja": "Manual 6 velocidades", "puertas": 4, "plazas": 3, "garantiaMeses": 12, "fotos": ["f/006.jpg", "f/007.jpg", "f/008.jpg", "f/009.jpg", "f/010.jpg", "f/011.jpg"]}, {"slug": "mercedes-benz-gla-250-e-33-900e-proximamente", "marca": "Mercedes-Benz", "modelo": "GLA 250 e", "fecha": "2026-12-09", "categorias": ["premium"], "proximamente": true, "precio": 33900, "anio": 2022, "km": 47000, "color": "Gris", "cambio": "Automático", "combustible": "Híbrido enchufable", "potencia": 218, "cilindrada": 1332, "traccion": "Delantera", "caja": "Automático 7 velocidades", "puertas": 5, "plazas": 5, "garantiaMeses": 24, "fotos": ["f/012.jpg", "f/013.jpg", "f/014.jpg", "f/015.jpg", "f/016.jpg", "f/017.jpg"]}, {"slug": "renault-express-12-490e-proximamente", "marca": "Renault", "modelo": "Express", "fecha": "2026-12-07", "categorias": ["furgonetas"], "proximamente": true, "precio": 12490, "anio": 2022, "km": 76000, "color": "Blanco", "cambio": "Manual", "combustible": "Diésel", "potencia": 75, "cilindrada": 1461, "traccion": "Delantera", "caja": "Manual 5 velocidades", "puertas": 4, "plazas": 2, "garantiaMeses": 12, "fotos": ["f/018.jpg", "f/019.jpg", "f/020.jpg", "f/021.jpg"]}, {"slug": "renault-kangoo-8-990e-proximamente", "marca": "Renault", "modelo": "Kangoo", "fecha": "2026-12-07", "categorias": ["furgonetas"], "proximamente": true, "precio": 8990, "anio": 2017, "km": 112000, "color": "Blanco", "cambio": "Manual", "combustible": "Diésel", "potencia": 90, "cilindrada": 1461, "traccion": "Delantera", "caja": "Manual 5 velocidades", "puertas": 3, "plazas": 2, "garantiaMeses": 12, "fotos": ["f/022.jpg", "f/023.jpg", "f/024.jpg", "f/025.jpg", "f/026.jpg"]}, {"slug": "volvo-xc90-t8-hibrido-enchufable-48-990e", "marca": "Volvo", "modelo": "XC90 T8 Híbrido Enchufable", "fecha": "2026-11-23", "categorias": [], "proximamente": false, "precio": 48990, "anio": 2021, "km": 47000, "color": "Azul", "cambio": "Automático", "combustible": "Híbrido enchufable", "potencia": 303, "cilindrada": 999, "traccion": "Delantera", "caja": "Automática 8 velocidades", "puertas": 5, "plazas": 7, "garantiaMeses": 24, "fotos": ["f/027.jpg", "f/028.jpg", "f/029.jpg", "f/030.jpg", "f/031.jpg", "f/032.jpg", "f/033.jpg", "f/034.jpg", "f/035.jpg", "f/036.jpg", "f/037.jpg"]}, {"slug": "ford-transit-connect-11-900e", "marca": "Ford", "modelo": "Transit Connect", "fecha": "2026-11-12", "categorias": ["furgonetas"], "proximamente": false, "precio": 11900, "anio": 2019, "km": 171000, "color": "Blanco", "cambio": "Manual", "combustible": "Gasolina", "potencia": 100, "cilindrada": 999, "traccion": "Delantera", "caja": "Manual 6 velocidades", "puertas": 4, "plazas": 3, "garantiaMeses": 12, "fotos": ["f/038.jpg", "f/039.jpg", "f/040.jpg", "f/041.jpg", "f/042.jpg", "f/043.jpg", "f/044.jpg", "f/045.jpg", "f/046.jpg", "f/047.jpg", "f/048.jpg"]}, {"slug": "hyundai-i20-1-2-mpi-klass-14-990e", "marca": "Hyundai", "modelo": "i20 1.2 MPI Klass", "fecha": "2026-11-06", "categorias": ["oportunidades"], "proximamente": false, "precio": 14990, "anio": 2023, "km": 54000, "color": "Granate", "cambio": "Manual", "combustible": "Gasolina", "potencia": 85, "cilindrada": 1200, "traccion": "Delantera", "caja": "Manual 6 velocidades", "puertas": 5, "plazas": 5, "garantiaMeses": 24, "fotos": ["f/049.jpg", "f/050.jpg", "f/051.jpg", "f/052.jpg", "f/053.jpg", "f/054.jpg", "f/055.jpg", "f/056.jpg", "f/057.jpg", "f/058.jpg"]}, {"slug": "seat-arona-17-900e-proximamente", "marca": "SEAT", "modelo": "Arona", "fecha": "2026-11-04", "categorias": ["oportunidades"], "proximamente": false, "precio": 17900, "anio": 2023, "km": 17000, "color": "Blanco", "cambio": "Manual", "combustible": "Gasolina", "potencia": 110, "cilindrada": 999, "traccion": "Delantera", "caja": "Manual 6 velocidades", "puertas": 5, "plazas": 5, "garantiaMeses": 24, "fotos": ["f/059.jpg", "f/060.jpg", "f/061.jpg", "f/062.jpg", "f/063.jpg", "f/064.jpg", "f/065.jpg", "f/066.jpg", "f/067.jpg", "f/068.jpg", "f/069.jpg", "f/070.jpg"]}, {"slug": "opel-vivaro-17-900e", "marca": "Opel", "modelo": "Vivaro", "fecha": "2026-11-04", "categorias": ["furgonetas"], "proximamente": false, "precio": 17900, "anio": 2021, "km": 87000, "color": "Blanco", "cambio": "Manual", "combustible": "Diésel", "potencia": 100, "cilindrada": 1500, "traccion": "Delantera", "caja": "6 velocidades", "puertas": 4, "plazas": 2, "garantiaMeses": 12, "fotos": ["f/071.jpg", "f/072.jpg", "f/073.jpg", "f/074.jpg", "f/075.jpg", "f/076.jpg", "f/077.jpg", "f/078.jpg", "f/079.jpg", "f/080.jpg", "f/081.jpg", "f/082.jpg"]}, {"slug": "mercedes-benz-gla-gla-250-e-31-900e", "marca": "Mercedes-Benz", "modelo": "GLA 250 e", "fecha": "2026-11-04", "categorias": ["premium"], "proximamente": true, "precio": 31900, "anio": 2022, "km": 54000, "color": "Negro", "cambio": "Automático", "combustible": "Híbrido enchufable", "potencia": 218, "cilindrada": 1332, "traccion": "Delantera", "caja": "Automático 7 velocidades", "puertas": 5, "plazas": 5, "garantiaMeses": 24, "fotos": ["f/083.jpg", "f/084.jpg", "f/085.jpg", "f/086.jpg"]}, {"slug": "volkswagen-polo-14-990e", "marca": "Volkswagen", "modelo": "Polo", "fecha": "2026-11-03", "categorias": ["oportunidades"], "proximamente": false, "precio": 14990, "anio": 2020, "km": 52000, "color": "Blanco", "cambio": "Manual", "combustible": "Gasolina", "potencia": 95, "cilindrada": 999, "traccion": "Delantera", "caja": "Manual 5 velocidades", "puertas": 5, "plazas": 5, "garantiaMeses": 24, "fotos": ["f/087.jpg", "f/088.jpg", "f/089.jpg", "f/090.jpg", "f/091.jpg", "f/092.jpg", "f/093.jpg", "f/094.jpg"]}, {"slug": "audi-q5-45-tsfi-s-line-quattro-s-tronic-38-900e-proximamente", "marca": "Audi", "modelo": "Q5 45 TFSI S Line Quattro S Tronic", "fecha": "2026-10-22", "categorias": ["premium"], "proximamente": false, "precio": 42990, "anio": 2022, "km": 52000, "color": "Gris", "cambio": "Automático", "combustible": "Híbrido", "potencia": 265, "cilindrada": 1984, "traccion": "Quattro", "caja": "Robotizado 8 velocidades", "puertas": 5, "plazas": 5, "garantiaMeses": 24, "fotos": ["f/095.jpg", "f/096.jpg", "f/097.jpg", "f/098.jpg", "f/099.jpg", "f/100.jpg", "f/101.jpg", "f/102.jpg", "f/103.jpg"]}, {"slug": "seat-ibiza-14-990e", "marca": "SEAT", "modelo": "Ibiza", "fecha": "2026-10-22", "categorias": ["oportunidades"], "proximamente": false, "precio": 14990, "anio": 2024, "km": 54000, "color": "Azul", "cambio": "Manual", "combustible": "Gasolina", "potencia": 115, "cilindrada": 999, "traccion": "Delantera", "caja": "Manual 5 velocidades", "puertas": 5, "plazas": 5, "garantiaMeses": 24, "fotos": ["f/104.jpg", "f/105.jpg", "f/106.jpg", "f/107.jpg", "f/108.jpg", "f/109.jpg", "f/110.jpg", "f/111.jpg", "f/112.jpg"]}, {"slug": "bmw-serie-3-330-xdrive-touring-48-990e-proximamente", "marca": "BMW", "modelo": "Serie 3 330 xDrive Touring", "fecha": "2026-10-19", "categorias": ["premium"], "proximamente": false, "precio": 48990, "anio": 2026, "km": 10500, "color": "Negro", "cambio": "Automático", "combustible": "Híbrido enchufable", "potencia": 292, "cilindrada": 1998, "traccion": "Trasera", "caja": "Automática", "puertas": 5, "plazas": 5, "garantiaMeses": 24, "fotos": ["f/113.jpg", "f/114.jpg", "f/115.jpg", "f/116.jpg", "f/117.jpg", "f/118.jpg", "f/119.jpg", "f/120.jpg", "f/121.jpg", "f/122.jpg", "f/123.jpg", "f/124.jpg", "f/125.jpg"]}, {"slug": "audi-q5-quattroultra-42-990e", "marca": "Audi", "modelo": "Q5 50 TFSI Quattro Ultra", "fecha": "2026-10-19", "categorias": ["premium"], "proximamente": false, "precio": 39900, "anio": 2023, "km": 32000, "color": "Gris", "cambio": "Automático", "combustible": "Híbrido enchufable", "potencia": 299, "cilindrada": 1984, "traccion": "Quattro matic", "caja": "Robotizado 8 velocidades", "puertas": 5, "plazas": 5, "garantiaMeses": 24, "fotos": ["f/126.jpg", "f/127.jpg", "f/128.jpg", "f/129.jpg", "f/130.jpg", "f/131.jpg", "f/132.jpg", "f/133.jpg", "f/134.jpg", "f/135.jpg"]}, {"slug": "audi-a6-quattro-s-tronic-39-990e", "marca": "Audi", "modelo": "A6 50 TFSI Quattro Ultra S Tronic", "fecha": "2026-10-19", "categorias": ["premium"], "proximamente": false, "precio": 36490, "anio": 2022, "km": 41500, "color": "Gris", "cambio": "Automático", "combustible": "Híbrido enchufable", "potencia": 299, "cilindrada": 1984, "traccion": "Quattro", "caja": "Robotizado 8 velocidades", "puertas": 5, "plazas": 5, "garantiaMeses": 24, "fotos": ["f/136.jpg", "f/137.jpg", "f/138.jpg", "f/139.jpg", "f/140.jpg", "f/141.jpg", "f/142.jpg", "f/143.jpg", "f/144.jpg", "f/145.jpg", "f/146.jpg", "f/147.jpg", "f/148.jpg"]}, {"slug": "peugeot-expert-7-plazas-24-900e", "marca": "Peugeot", "modelo": "Expert 9 Plazas", "fecha": "2026-10-19", "categorias": ["furgonetas"], "proximamente": false, "precio": 24900, "anio": 2022, "km": 73000, "color": "Blanco", "cambio": "Manual", "combustible": "Diésel", "potencia": 120, "cilindrada": 1499, "traccion": "Delantera", "caja": "6 velocidades", "puertas": 4, "plazas": 9, "garantiaMeses": 12, "fotos": ["f/149.jpg", "f/150.jpg", "f/151.jpg", "f/152.jpg", "f/153.jpg", "f/154.jpg", "f/155.jpg", "f/156.jpg", "f/157.jpg", "f/158.jpg", "f/159.jpg"]}, {"slug": "mercedes-vito-27-990e-precio-sujeto-a-promocion", "marca": "Mercedes-Benz", "modelo": "Vito V200D", "fecha": "2026-09-21", "categorias": ["furgonetas"], "proximamente": false, "precio": 28990, "anio": 2016, "km": 137500, "color": "Azul", "cambio": "Manual", "combustible": "Diésel", "potencia": 136, "cilindrada": 2143, "traccion": "Delantera", "caja": "Manual 6 velocidades", "puertas": 4, "plazas": 7, "garantiaMeses": 12, "fotos": ["f/160.jpg", "f/161.jpg", "f/162.jpg", "f/163.jpg", "f/164.jpg", "f/165.jpg", "f/166.jpg", "f/167.jpg", "f/168.jpg", "f/169.jpg", "f/170.jpg", "f/171.jpg", "f/172.jpg", "f/173.jpg", "f/174.jpg"]}, {"slug": "peugeot-rifter-16-900eprecio-sujeto-a-promocion", "marca": "Peugeot", "modelo": "Rifter", "fecha": "2026-09-16", "categorias": ["furgonetas", "oportunidades"], "proximamente": false, "precio": 15990, "anio": 2021, "km": 59000, "color": "Blanco", "cambio": "Manual", "combustible": "Diésel", "potencia": 100, "cilindrada": 1499, "traccion": "Delantera", "caja": "Manual 6 velocidades", "puertas": 5, "plazas": 5, "garantiaMeses": 24, "fotos": ["f/175.jpg", "f/176.jpg", "f/177.jpg", "f/178.jpg", "f/179.jpg", "f/180.jpg", "f/181.jpg", "f/182.jpg", "f/183.jpg", "f/184.jpg", "f/185.jpg", "f/186.jpg", "f/187.jpg", "f/188.jpg"]}, {"slug": "volvo-xc40-t5-hibrido-enchufable-26-990e-precio-sujeto-a-promocion", "marca": "Volvo", "modelo": "XC40 T5 Híbrido Enchufable", "fecha": "2026-08-12", "categorias": ["premium"], "proximamente": false, "precio": 26900, "anio": 2022, "km": 49500, "color": "Rojo", "cambio": "Automático", "combustible": "Híbrido enchufable", "potencia": 262, "cilindrada": 1500, "traccion": "Delantera", "caja": "Robotizado 6 velocidades", "puertas": 5, "plazas": 5, "garantiaMeses": 24, "fotos": ["f/189.jpg", "f/190.jpg", "f/191.jpg", "f/192.jpg", "f/193.jpg", "f/194.jpg", "f/195.jpg", "f/196.jpg", "f/197.jpg", "f/198.jpg", "f/199.jpg", "f/200.jpg", "f/201.jpg"]}, {"slug": "bmw-x3-xdrive-30e-33-900e-precio-sujeto-a-promocion", "marca": "BMW", "modelo": "X3 xDrive 30E", "fecha": "2026-08-04", "categorias": ["premium"], "proximamente": false, "precio": 31900, "anio": 2020, "km": 61000, "color": "Azul", "cambio": "Automático", "combustible": "Híbrido enchufable", "potencia": 292, "cilindrada": 1998, "traccion": "Integral 4×4", "caja": "Robotizado 8 velocidades", "puertas": 5, "plazas": 5, "garantiaMeses": 24, "fotos": ["f/202.jpg", "f/203.jpg", "f/204.jpg", "f/205.jpg", "f/206.jpg", "f/207.jpg", "f/208.jpg", "f/209.jpg", "f/210.jpg", "f/211.jpg", "f/212.jpg", "f/213.jpg", "f/214.jpg"]}, {"slug": "opel-movano-l2h2-20-900e-precio-sujeto-a-promocion", "marca": "Opel", "modelo": "Movano L2H2", "fecha": "2026-08-04", "categorias": ["furgonetas"], "proximamente": false, "precio": 21900, "anio": 2022, "km": 93000, "color": "Blanco", "cambio": "Manual", "combustible": "Diésel", "potencia": 120, "cilindrada": 2200, "traccion": "Delantera", "caja": "Manual 6 velocidades", "puertas": 4, "plazas": 3, "garantiaMeses": 12, "fotos": ["f/215.jpg", "f/216.jpg", "f/217.jpg", "f/218.jpg", "f/219.jpg", "f/220.jpg", "f/221.jpg", "f/222.jpg"]}, {"slug": "audi-q3-s-tronic-advance-28-990e-precio-sujeto-a-promocionproximamente", "marca": "Audi", "modelo": "Q3 S Tronic Advance", "fecha": "2026-07-28", "categorias": ["premium"], "proximamente": false, "precio": 28490, "anio": 2021, "km": 40000, "color": "Azul", "cambio": "Automático", "combustible": "Híbrido enchufable", "potencia": 245, "cilindrada": 1395, "traccion": "Delantera", "caja": "Robotizado 8 velocidades", "puertas": 5, "plazas": 5, "garantiaMeses": 24, "fotos": ["f/223.jpg", "f/224.jpg", "f/225.jpg", "f/226.jpg", "f/227.jpg", "f/228.jpg", "f/229.jpg", "f/230.jpg", "f/231.jpg", "f/232.jpg", "f/233.jpg", "f/234.jpg"]}, {"slug": "bmw-x3-xdrive-30e-37-900e-precio-sujeto-a-promocionproximamente", "marca": "BMW", "modelo": "X3 xDrive 30E", "fecha": "2026-07-27", "categorias": ["premium"], "proximamente": false, "precio": 31900, "anio": 2022, "km": 47000, "color": "Negro", "cambio": "Automático", "combustible": "Híbrido enchufable", "potencia": 292, "cilindrada": 1998, "traccion": "4X4 Permanente", "caja": "Robotizado 8 velocidades", "puertas": 5, "plazas": 5, "garantiaMeses": 24, "fotos": ["f/235.jpg", "f/236.jpg", "f/237.jpg", "f/238.jpg", "f/239.jpg", "f/240.jpg", "f/241.jpg", "f/242.jpg", "f/243.jpg"]}, {"slug": "bmw-serie-2-32-990e-precio-sujeto-a-promocion", "marca": "BMW", "modelo": "Serie 2", "fecha": "2026-06-26", "categorias": ["premium"], "proximamente": false, "precio": 32990, "anio": 2019, "km": 63000, "color": null, "cambio": "Manual", "combustible": "Diésel", "potencia": 150, "cilindrada": null, "traccion": null, "caja": null, "puertas": null, "plazas": null, "garantiaMeses": 24, "fotos": ["f/244.jpg", "f/245.jpg", "f/246.jpg", "f/247.jpg", "f/248.jpg", "f/249.jpg", "f/250.jpg", "f/251.jpg", "f/252.jpg", "f/253.jpg", "f/254.jpg", "f/255.jpg"]}, {"slug": "ford-trnasit-l3h2-9-plazas-28-500-precio-sujeto-a-promocion", "marca": "Ford", "modelo": "Transit L3H2 9 Plazas", "fecha": "2026-06-24", "categorias": ["furgonetas"], "proximamente": false, "precio": 27500, "anio": null, "km": 73000, "color": "Blanco", "cambio": "Manual", "combustible": "Diésel", "potencia": 130, "cilindrada": 2000, "traccion": "Delantera", "caja": "Manual 6 velocidades", "puertas": 5, "plazas": 9, "garantiaMeses": 12, "fotos": ["f/256.jpg", "f/257.jpg", "f/258.jpg", "f/259.jpg", "f/260.jpg", "f/261.jpg", "f/262.jpg", "f/263.jpg", "f/264.jpg", "f/265.jpg", "f/266.jpg", "f/267.jpg", "f/268.jpg", "f/269.jpg", "f/270.jpg", "f/271.jpg", "f/272.jpg"]}, {"slug": "renault-kangoo--7-900e-precio-sujeto-a-promocion", "marca": "Renault", "modelo": "Kangoo", "fecha": "2026-06-03", "categorias": ["furgonetas"], "proximamente": false, "precio": 8900, "anio": 2017, "km": 164000, "color": "Blanco", "cambio": "Manual", "combustible": "Diésel", "potencia": 75, "cilindrada": 1461, "traccion": "Delantera", "caja": "Manual 5 velocidades", "puertas": 3, "plazas": 2, "garantiaMeses": 12, "fotos": ["f/273.jpg", "f/274.jpg", "f/275.jpg", "f/276.jpg", "f/277.jpg", "f/278.jpg", "f/279.jpg", "f/280.jpg", "f/281.jpg", "f/282.jpg", "f/283.jpg"]}, {"slug": "bmw-serie-1-m-2-0-150cv-34-400eprecio-sujeto-a-promocion", "marca": "BMW", "modelo": "Serie 1-M 2.0 150CV", "fecha": "2026-03-17", "categorias": ["premium"], "proximamente": false, "precio": 29990, "anio": 2024, "km": 34000, "color": "Blanco", "cambio": "Automático", "combustible": "Híbrido", "potencia": 163, "cilindrada": 2000, "traccion": "Delantera", "caja": "6 velocidades", "puertas": 5, "plazas": 5, "garantiaMeses": 24, "fotos": ["f/284.jpg", "f/285.jpg", "f/286.jpg", "f/287.jpg", "f/288.jpg", "f/289.jpg", "f/290.jpg", "f/291.jpg", "f/292.jpg", "f/293.jpg", "f/294.jpg", "f/295.jpg", "f/296.jpg", "f/297.jpg", "f/298.jpg", "f/299.jpg", "f/300.jpg", "f/301.jpg"]}, {"slug": "mercedes-benz-clase-g-84-990e", "marca": "Mercedes-Benz", "modelo": "Clase G", "fecha": "2026-03-17", "categorias": ["premium"], "proximamente": false, "precio": 78900, "anio": 2017, "km": 120000, "color": "Gris", "cambio": "Automático", "combustible": "Diésel", "potencia": 245, "cilindrada": 3000, "traccion": "Delantera", "caja": "Robotizado 7 velocidades", "puertas": 5, "plazas": 5, "garantiaMeses": 12, "fotos": ["f/302.jpg", "f/303.jpg", "f/304.jpg", "f/305.jpg", "f/306.jpg", "f/307.jpg", "f/308.jpg", "f/309.jpg", "f/310.jpg", "f/311.jpg", "f/312.jpg", "f/313.jpg", "f/314.jpg", "f/315.jpg", "f/316.jpg", "f/317.jpg", "f/318.jpg"]}, {"slug": "mini-cooper-john-works-gp-47-990eprecio-sujeto-a-promocion", "marca": "MINI", "modelo": "Cooper John Works GP", "fecha": "2026-03-17", "categorias": ["premium"], "proximamente": false, "precio": 41990, "anio": 2020, "km": 45000, "color": "Gris", "cambio": "Automático", "combustible": "Gasolina", "potencia": 305, "cilindrada": 2000, "traccion": "Delantera", "caja": "Robotizado 8 velocidades", "puertas": 3, "plazas": 2, "garantiaMeses": 12, "fotos": ["f/319.jpg", "f/320.jpg", "f/321.jpg", "f/322.jpg", "f/323.jpg", "f/324.jpg", "f/325.jpg", "f/326.jpg", "f/327.jpg", "f/328.jpg", "f/329.jpg", "f/330.jpg", "f/331.jpg", "f/332.jpg"]}, {"slug": "peugeot-expert-3-plazas-17-900e-precio-sujeto-a-promocion", "marca": "Peugeot", "modelo": "Expert 3 Plazas", "fecha": "2026-03-17", "categorias": ["furgonetas"], "proximamente": false, "precio": 17900, "anio": 2021, "km": 86000, "color": "Blanco", "cambio": "Manual", "combustible": "Diésel", "potencia": 100, "cilindrada": 1500, "traccion": "Delantera", "caja": "6 velocidades", "puertas": 4, "plazas": 3, "garantiaMeses": 12, "fotos": ["f/333.jpg", "f/334.jpg", "f/335.jpg", "f/336.jpg", "f/337.jpg", "f/338.jpg", "f/339.jpg", "f/340.jpg", "f/341.jpg", "f/342.jpg"]}, {"slug": "renault-kangoo-1-5-95cv-18-500e-precio-sujeto-a-promocion", "marca": "Renault", "modelo": "Kangoo 1.5 95CV", "fecha": "2026-03-10", "categorias": ["furgonetas"], "proximamente": false, "precio": 17790, "anio": 2021, "km": 57000, "color": "Blanco", "cambio": "Manual", "combustible": "Diésel", "potencia": 95, "cilindrada": 1500, "traccion": "Delantera", "caja": "Manual 6 velocidades", "puertas": 5, "plazas": 5, "garantiaMeses": 24, "fotos": ["f/343.jpg", "f/344.jpg", "f/345.jpg", "f/346.jpg", "f/347.jpg", "f/348.jpg", "f/349.jpg", "f/350.jpg", "f/351.jpg", "f/352.jpg", "f/353.jpg", "f/354.jpg", "f/355.jpg", "f/356.jpg"]}, {"slug": "bmw-x2-sdrive18i-26-950e", "marca": "BMW", "modelo": "X2 sDrive18i", "fecha": "2024-10-21", "categorias": [], "proximamente": false, "precio": 27950, "anio": 2020, "km": 49000, "color": "Blanco", "cambio": "Automático", "combustible": "Gasolina", "potencia": 136, "cilindrada": 1499, "traccion": "Delantera", "caja": "Automática 6 velocidades", "puertas": 5, "plazas": 5, "garantiaMeses": 24, "fotos": ["f/357.jpg", "f/358.jpg", "f/359.jpg", "f/360.jpg", "f/361.jpg", "f/362.jpg", "f/363.jpg", "f/364.jpg", "f/365.jpg", "f/366.jpg", "f/367.jpg", "f/368.jpg", "f/369.jpg"]}];
+const TEL = "618 300 448", CATS = { premium: "Premium", furgonetas: "Furgonetas", oportunidades: "Oportunidades" };
+const miles = (n) => Math.round(n).toLocaleString("es-ES", { useGrouping: "always" });
+const euros = (n) => (n == null ? "Consultar" : miles(n) + " €");
+const kms = (n) => (n == null ? null : miles(n) + " km");
+const nombre = (c) => `${c.marca} ${c.modelo}`;
+const esc = (s) => String(s).replace(/[&<>"]/g, (m) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[m]));
+const wa = (t) => `https://wa.me/34618300448?text=${encodeURIComponent(t)}`;
+const VACIO = { marca: "", categoria: "", max: "", combustible: "", cambio: "", kmMax: "", orden: "recientes" };
+let F = { ...VACIO };
+const app = document.getElementById("app");
+
+const opciones = (lista, sel, primera) =>
+  `<option value="">${primera}</option>` + lista.map(([v, t]) => `<option value="${esc(v)}"${String(sel) === String(v) ? " selected" : ""}>${esc(t)}</option>`).join("");
+const PRECIOS = [10000, 15000, 20000, 30000, 40000, 50000].map((p) => [p, euros(p)]);
+const MARCAS = [...new Set(COCHES.map((c) => c.marca))].sort().map((m) => [m, m]);
+
+const datosLinea = (c) => `<ul class="tarjeta-datos">${[c.anio, kms(c.km), c.combustible, c.cambio].filter(Boolean).map((x) => `<li>${esc(x)}</li>`).join("")}</ul>`;
+const tarjeta = (c) => `
+  <a href="#coche-${c.slug}" class="tarjeta">
+    <div class="tarjeta-foto"><img src="${c.fotos[0]}" alt="${esc(nombre(c))}" loading="lazy">${c.proximamente ? '<span class="sello">Próximamente</span>' : ""}</div>
+    <div class="tarjeta-cuerpo">
+      <h3><span>${esc(c.marca)}</span> ${esc(c.modelo)}</h3>
+      ${datosLinea(c)}
+      <div class="tarjeta-pie"><strong class="precio">${euros(c.precio)}</strong>${c.garantiaMeses ? `<span class="garantia">${c.garantiaMeses} meses de garantía</span>` : ""}</div>
+    </div>
+  </a>`;
+
+const cabecera = () => `
+  <header>
+    <div class="rotulo"><div class="ancho rotulo-in"><a href="tel:+34618300448" class="rotulo-tel">${TEL}</a><span>Lunes a viernes, de 9:00 a 19:00</span></div></div>
+    <div class="barra"><div class="ancho barra-in">
+      <a href="#inicio" class="logo" aria-label="Enrique Cruz Automóviles, inicio"><img src="logo.jpg" alt="Enrique Cruz Automóviles" width="300" height="118"></a>
+      <nav aria-label="Principal">
+        <a href="#coches">Todos los coches</a><a href="#premium">Premium</a><a href="#furgonetas">Furgonetas</a>
+        <a href="#financiacion">Financiación</a><a href="#contacto">Dónde estamos</a>
+      </nav>
+    </div></div>
+  </header>`;
+
+const pie = () => `
+  <footer id="pie-contacto">
+    <div class="ancho pie">
+      <div>
+        <h2>Ven a ver los coches</h2>
+        <p class="pie-dir">Camino La Piconera, 1<br>San Miguel de Geneto<br>38296 San Cristóbal de La Laguna, Tenerife</p>
+        <a class="enlace" href="https://www.google.com/maps/search/?api=1&query=Enrique+Cruz+Autom%C3%B3viles+Camino+La+Piconera+1+La+Laguna" target="_blank" rel="noreferrer">Abrir en Google Maps</a>
+      </div>
+      <dl class="pie-datos">
+        <div><dt>Horario</dt><dd>Lunes a viernes, de 9:00 a 19:00</dd></div>
+        <div><dt>Teléfono</dt><dd><a href="tel:+34618300448">${TEL}</a></dd></div>
+        <div><dt>WhatsApp</dt><dd><a href="${wa("Hola, quiero información sobre vuestros coches.")}" target="_blank" rel="noreferrer">Escribir al ${TEL}</a></dd></div>
+        <div><dt>Correo</dt><dd><a href="mailto:enriquecruzautomoviles@gmail.com">enriquecruzautomoviles@gmail.com</a></dd></div>
+      </dl>
+    </div>
+    <div class="ancho pie-legal"><span>© ${new Date().getFullYear()} Enrique Cruz Automóviles</span><span>Prototipo de diseño. Los formularios todavía no envían datos.</span></div>
+  </footer>`;
+
+function inicio() {
+  const portada = COCHES.find((c) => c.slug.includes("clase-g")) || COCHES[0];
+  const recientes = COCHES.filter((c) => !c.proximamente).slice(0, 8);
+  const fotoDe = { premium: "serie-3-330", furgonetas: "opel-vivaro", oportunidades: "seat-arona" };
+  const puertas = Object.keys(CATS).map((k) => {
+    const l = COCHES.filter((c) => c.categorias.includes(k));
+    return { k, n: l.length, desde: Math.min(...l.map((c) => c.precio ?? Infinity)), foto: (l.find((c) => c.slug.includes(fotoDe[k])) || l[0]).fotos[0] };
+  });
+  return `
+  <section class="portada">
+    <div class="portada-texto">
+      <h1>Coches revisados en nuestro taller antes de salir a la venta</h1>
+      <p>${COCHES.length} coches y furgonetas en La Laguna, con hasta 24 meses de garantía y entrega gratuita en todas las Islas Canarias.</p>
+      <form class="buscador" id="buscador">
+        <label>Marca<select name="marca">${opciones(MARCAS, "", "Todas")}</select></label>
+        <label>Precio hasta<select name="max">${opciones(PRECIOS, "", "Sin límite")}</select></label>
+        <button class="boton">Ver coches</button>
+      </form>
+    </div>
+    <a href="#coche-${portada.slug}" class="portada-foto">
+      <img src="${portada.fotos[0]}" alt="${esc(nombre(portada))} delante del concesionario">
+      <span class="cartel"><span class="cartel-nombre">${esc(nombre(portada))}</span><span class="cartel-datos">${portada.anio}, ${kms(portada.km)}</span><strong>${euros(portada.precio)}</strong></span>
+    </a>
+  </section>
+  <section class="ancho bloque">
+    <div class="bloque-cab"><h2>Recién llegados</h2><a href="#coches" class="enlace">Ver los ${COCHES.length} coches</a></div>
+    <div class="rejilla">${recientes.map(tarjeta).join("")}</div>
+  </section>
+  <section class="ancho bloque">
+    <h2>Busca por lo que necesitas</h2>
+    <div class="puertas">${puertas.map((p) => `
+      <a href="#${p.k}" class="puerta"><img src="${p.foto}" alt="" loading="lazy">
+        <span class="puerta-texto"><strong>${CATS[p.k]}</strong><span>${p.n} vehículos, desde ${euros(p.desde)}</span></span></a>`).join("")}
+    </div>
+  </section>
+  <section class="confianza"><div class="ancho confianza-in">
+    <h2>Detrás de cada coche hay un taller con más de 60 años</h2>
+    <ul>
+      <li><strong>Taller propio</strong>Todos los vehículos pasan por Talleres Juan Cruz antes de anunciarse.</li>
+      <li><strong>Garantía de 12 o 24 meses</strong>Cada ficha indica la que corresponde a ese vehículo.</li>
+      <li><strong>Entrega en toda Canarias</strong>Te llevamos el coche a tu isla sin coste.</li>
+      <li><strong>Fotos reales</strong>Las fotos y los kilómetros son los del vehículo anunciado.</li>
+    </ul>
+  </div></section>
+  <section class="ancho bloque financia" id="sec-financiacion">
+    <div><h2>Financiación a hasta 8 años</h2><p>Nos encargamos de todos los trámites. Dinos qué coche te interesa y te preparamos una simulación sin compromiso.</p></div>
+    <div class="financia-acciones">
+      <a class="boton" href="${wa("Hola, quiero una simulación de financiación.")}" target="_blank" rel="noreferrer">Pedir simulación por WhatsApp</a>
+      <a class="boton boton-2" href="#coches">Elegir coche primero</a>
+    </div>
+  </section>`;
+}
+
+function filtrados() {
+  const r = COCHES.filter((c) =>
+    (!F.marca || c.marca === F.marca) && (!F.categoria || c.categorias.includes(F.categoria)) &&
+    (!F.max || (c.precio ?? Infinity) <= +F.max) && (!F.combustible || c.combustible === F.combustible) &&
+    (!F.cambio || c.cambio === F.cambio) && (!F.kmMax || (c.km ?? Infinity) <= +F.kmMax));
+  const por = {
+    recientes: (a, b) => b.fecha.localeCompare(a.fecha), barato: (a, b) => (a.precio ?? Infinity) - (b.precio ?? Infinity),
+    caro: (a, b) => (b.precio ?? 0) - (a.precio ?? 0), km: (a, b) => (a.km ?? Infinity) - (b.km ?? Infinity), nuevo: (a, b) => (b.anio ?? 0) - (a.anio ?? 0),
+  };
+  return r.sort(por[F.orden]);
+}
+function resultado() {
+  const l = filtrados();
+  const activos = Object.keys(VACIO).filter((k) => k !== "orden" && F[k]).length;
+  const q = document.getElementById("quitar"); if (q) { q.hidden = !activos; q.textContent = `Quitar filtros (${activos})`; }
+  document.getElementById("cuenta").textContent = l.length === 1 ? "1 coche" : `${l.length} coches`;
+  document.getElementById("lista").innerHTML = l.length
+    ? `<div class="rejilla">${l.map(tarjeta).join("")}</div>`
+    : `<div class="vacio"><p>Ningún coche cumple todos esos filtros ahora mismo.</p><button class="boton" data-quitar>Quitar filtros</button></div>`;
+}
+function catalogo() {
+  const comb = [...new Set(COCHES.map((c) => c.combustible).filter(Boolean))].sort().map((x) => [x, x]);
+  const KM = [25000, 50000, 75000, 100000, 150000].map((k) => [k, miles(k) + " km"]);
+  const pest = (k, t) => `<a href="#${k || "coches"}" role="button" aria-pressed="${F.categoria === k}">${t}</a>`;
+  return `
+  <div class="ancho catalogo">
+    <div class="catalogo-cab">
+      <h1>${F.categoria ? CATS[F.categoria] : "Todos los coches"}</h1>
+      <div class="pestanas" role="group" aria-label="Tipo de vehículo">${pest("", "Todos")}${Object.entries(CATS).map(([k, v]) => pest(k, v)).join("")}</div>
+    </div>
+    <div class="catalogo-cuerpo">
+      <aside class="filtros" aria-label="Filtros" id="filtros">
+        <label>Marca<select name="marca">${opciones(MARCAS, F.marca, "Todas")}</select></label>
+        <label>Precio hasta<select name="max">${opciones(PRECIOS, F.max, "Sin límite")}</select></label>
+        <label>Kilómetros hasta<select name="kmMax">${opciones(KM, F.kmMax, "Sin límite")}</select></label>
+        <label>Combustible<select name="combustible">${opciones(comb, F.combustible, "Todos")}</select></label>
+        <label>Cambio<select name="cambio">${opciones([["Manual", "Manual"], ["Automático", "Automático"]], F.cambio, "Todos")}</select></label>
+        <button class="quitar" id="quitar" data-quitar hidden></button>
+      </aside>
+      <div>
+        <div class="resultado-cab">
+          <p id="cuenta" aria-live="polite"></p>
+          <label class="orden">Ordenar por<select name="orden" id="orden">${[["recientes", "Más recientes"], ["barato", "Precio, de menor a mayor"], ["caro", "Precio, de mayor a menor"], ["km", "Menos kilómetros"], ["nuevo", "Año más reciente"]].map(([v, t]) => `<option value="${v}"${F.orden === v ? " selected" : ""}>${t}</option>`).join("")}</select></label>
+        </div>
+        <div id="lista"></div>
+      </div>
+    </div>
+  </div>`;
+}
+
+function ficha(c) {
+  const cat = c.categorias[0];
+  const datos = [["Año", c.anio], ["Kilómetros", kms(c.km)], ["Combustible", c.combustible], ["Cambio", c.cambio],
+    ["Potencia", c.potencia && `${c.potencia} CV`], ["Cilindrada", c.cilindrada && `${miles(c.cilindrada)} cc`], ["Caja de cambios", c.caja],
+    ["Tracción", c.traccion], ["Color", c.color], ["Puertas", c.puertas], ["Plazas", c.plazas], ["Garantía", c.garantiaMeses && `${c.garantiaMeses} meses`]].filter(([, v]) => v);
+  const parecidos = COCHES.filter((x) => x.slug !== c.slug && (cat ? x.categorias.includes(cat) : true))
+    .sort((a, b) => Math.abs((a.precio ?? 0) - (c.precio ?? 0)) - Math.abs((b.precio ?? 0) - (c.precio ?? 0))).slice(0, 3);
+  const n = c.fotos.length;
+  return `
+  <div class="ancho ficha">
+    <nav class="migas" aria-label="Estás en"><a href="#coches">Todos los coches</a>${cat ? `<a href="#${cat}">${CATS[cat]}</a>` : ""}<span aria-current="page">${esc(nombre(c))}</span></nav>
+    <div class="ficha-cuerpo">
+      <div class="ficha-izq">
+        <div class="galeria" id="galeria" tabindex="0" aria-label="Fotos del vehículo">
+          <div class="galeria-principal">
+            <div class="galeria-pista" id="pista">${c.fotos.map((f, i) => `<img src="${f}" alt="${esc(nombre(c))}, foto ${i + 1} de ${n}"${i ? ' loading="lazy"' : ""}>`).join("")}</div>
+            ${n > 1 ? `<button class="flecha flecha-izq" data-ir="-1" aria-label="Foto anterior">‹</button><button class="flecha flecha-der" data-ir="1" aria-label="Foto siguiente">›</button><span class="contador" id="contador">1 de ${n}</span>` : ""}
+          </div>
+          ${n > 1 ? `<div class="miniaturas">${c.fotos.map((f, i) => `<button data-foto="${i}" aria-label="Ver foto ${i + 1}" aria-pressed="${i === 0}"><img src="${f}" alt="" loading="lazy"></button>`).join("")}</div>` : ""}
+        </div>
+        <section>
+          <h2>Características</h2>
+          <dl class="tabla">${datos.map(([k, v]) => `<div><dt>${k}</dt><dd>${esc(v)}</dd></div>`).join("")}</dl>
+          <p class="nota">Las fotos, el modelo y los kilómetros corresponden al vehículo anunciado, salvo error tipográfico.</p>
+        </section>
+        ${c.precio ? `
+        <section class="calc" id="calc" data-precio="${c.precio}">
+          <h2>Calcula tu cuota</h2>
+          <div class="calc-cuerpo">
+            <div class="calc-campos">
+              <label>Entrada: <b id="c-entrada-t"></b><input type="range" id="c-entrada" min="0" max="${Math.floor((c.precio * 0.8) / 500) * 500}" step="500" value="${Math.round((c.precio * 0.2) / 500) * 500}"></label>
+              <label>Plazo<select id="c-meses">${[24, 36, 48, 60, 72, 84, 96].map((m) => `<option value="${m}"${m === 72 ? " selected" : ""}>${m} meses (${m / 12} años)</option>`).join("")}</select></label>
+              <label>Interés anual de ejemplo (%)<input type="number" id="c-tin" min="0" max="20" step="0.01" value="8.99"></label>
+            </div>
+            <div class="calc-resultado" aria-live="polite"><span>Cuota aproximada</span><strong id="c-cuota"></strong><span id="c-detalle"></span></div>
+          </div>
+          <p class="nota">Cálculo orientativo con un interés de ejemplo. La cuota real depende de la financiera y te la confirmamos sin compromiso.</p>
+        </section>` : ""}
+      </div>
+      <aside class="ficha-der">
+        ${c.proximamente ? '<span class="sello sello-fijo">Próximamente</span>' : ""}
+        <h1><span>${esc(c.marca)}</span> ${esc(c.modelo)}</h1>
+        ${datosLinea(c)}
+        <div class="cartel cartel-ficha"><span class="cartel-nombre">Precio al contado o financiado</span><strong>${euros(c.precio)}</strong></div>
+        <a class="boton ancho-total" target="_blank" rel="noreferrer" href="${wa(`Hola, he visto el ${nombre(c)}${c.anio ? ` de ${c.anio}` : ""} en vuestra web y quiero más información.`)}">Preguntar por WhatsApp</a>
+        <a class="boton boton-2 ancho-total" href="tel:+34618300448">Llamar al ${TEL}</a>
+        <ul class="incluye">${c.garantiaMeses ? `<li>${c.garantiaMeses} meses de garantía</li>` : ""}<li>Revisado en Talleres Juan Cruz</li><li>Entrega gratuita en toda Canarias</li><li>Puedes probarlo sin compromiso</li></ul>
+        <form class="interes" id="interes">
+          <h2>¿Prefieres que te llamemos?</h2>
+          <label>Nombre<input name="nombre" required autocomplete="name"></label>
+          <label>Teléfono<input name="telefono" type="tel" required autocomplete="tel"></label>
+          <button class="boton boton-2 ancho-total">Pedir que me llamen</button>
+        </form>
+      </aside>
+    </div>
+    ${parecidos.length ? `<section class="bloque"><h2>Otros coches parecidos</h2><div class="rejilla">${parecidos.map(tarjeta).join("")}</div></section>` : ""}
+  </div>`;
+}
+
+function calcula() {
+  const el = document.getElementById("calc"); if (!el) return;
+  const precio = +el.dataset.precio, entrada = +document.getElementById("c-entrada").value;
+  const meses = +document.getElementById("c-meses").value, tin = +document.getElementById("c-tin").value || 0;
+  const imp = precio - entrada, i = tin / 100 / 12;
+  const cuota = i === 0 ? imp / meses : (imp * i) / (1 - Math.pow(1 + i, -meses));
+  document.getElementById("c-entrada-t").textContent = euros(entrada);
+  document.getElementById("c-cuota").textContent = `${miles(cuota)} € al mes`;
+  document.getElementById("c-detalle").textContent = `Financias ${euros(imp)} en ${meses} meses`;
+}
+function fotoActual() { const p = document.getElementById("pista"); return p ? Math.round(p.scrollLeft / p.clientWidth) : 0; }
+function irFoto(i) {
+  const p = document.getElementById("pista"); if (!p) return;
+  const n = p.children.length; i = (i + n) % n;
+  p.scrollTo({ left: i * p.clientWidth, behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
+}
+function marcaFoto() {
+  const i = fotoActual(), c = document.getElementById("contador"), p = document.getElementById("pista");
+  if (c) c.textContent = `${i + 1} de ${p.children.length}`;
+  document.querySelectorAll("[data-foto]").forEach((b) => b.setAttribute("aria-pressed", +b.dataset.foto === i));
+}
+
+function pinta(conservaFiltros) {
+  const h = (location.hash || "#inicio").slice(1);
+  let cuerpo, ancla = null;
+  if (h.startsWith("coche-")) {
+    const c = COCHES.find((x) => x.slug === h.slice(6));
+    cuerpo = c ? ficha(c) : `<div class="ancho catalogo"><div class="vacio"><p>Ese coche ya no está disponible.</p><a class="boton" href="#coches">Ver todos los coches</a></div></div>`;
+  } else if (h === "coches" || CATS[h]) {
+    if (!conservaFiltros) F = { ...VACIO, orden: F.orden };
+    F.categoria = CATS[h] ? h : "";
+    cuerpo = catalogo();
+  } else { cuerpo = inicio(); if (h === "financiacion") ancla = "sec-financiacion"; if (h === "contacto") ancla = "pie-contacto"; }
+  app.innerHTML = cabecera() + `<main>${cuerpo}</main>` + pie();
+  if (document.getElementById("lista")) resultado();
+  calcula();
+  const p = document.getElementById("pista"); if (p) p.addEventListener("scroll", marcaFoto, { passive: true });
+  const a = ancla && document.getElementById(ancla);
+  if (a) a.scrollIntoView(); else window.scrollTo(0, 0);
+}
+
+let conserva = false;
+window.addEventListener("hashchange", () => { pinta(conserva); conserva = false; });
+document.addEventListener("submit", (e) => {
+  e.preventDefault();
+  if (e.target.id === "buscador") {
+    F = { ...VACIO, marca: e.target.marca.value, max: e.target.max.value };
+    conserva = true; location.hash = "coches";
+  } else if (e.target.id === "interes") {
+    e.target.outerHTML = '<p class="aviso" role="status">En el prototipo este formulario todavía no envía nada. En la web final recibiréis la solicitud en el panel y por correo.</p>';
+  }
+});
+document.addEventListener("change", (e) => {
+  if (e.target.closest("#filtros") || e.target.id === "orden") { F[e.target.name] = e.target.value; resultado(); }
+  if (e.target.closest("#calc")) calcula();
+});
+document.addEventListener("input", (e) => { if (e.target.closest("#calc")) calcula(); });
+document.addEventListener("click", (e) => {
+  const t = e.target.closest("[data-quitar],[data-ir],[data-foto],a[href='#contacto'],a[href='#financiacion']"); if (!t) return;
+  if (t.matches("[data-quitar]")) { const cat = F.categoria; F = { ...VACIO, orden: F.orden, categoria: cat }; pintaFiltros(); }
+  else if (t.dataset.ir) irFoto(fotoActual() + +t.dataset.ir);
+  else if (t.dataset.foto) irFoto(+t.dataset.foto);
+  else if (t.getAttribute("href") === location.hash) { e.preventDefault(); pinta(); }
+});
+function pintaFiltros() { document.querySelectorAll("#filtros select").forEach((s) => (s.value = F[s.name])); resultado(); }
+document.addEventListener("keydown", (e) => {
+  if (!e.target.closest || !e.target.closest("#galeria")) return;
+  if (e.key === "ArrowRight") irFoto(fotoActual() + 1);
+  if (e.key === "ArrowLeft") irFoto(fotoActual() - 1);
+});
+pinta();
+</script>
+</body>
+</html>

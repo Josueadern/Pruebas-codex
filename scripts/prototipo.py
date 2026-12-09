@@ -1,0 +1,36 @@
+"""Genera prototipo/index.html: versión navegable de una sola página con las fotos locales."""
+import json, os, re, shutil
+os.makedirs("prototipo/f", exist_ok=True); k = 0
+d = json.load(open("data/coches.json", encoding="utf8"))
+for i, c in enumerate(d):
+    c["slug"] = re.sub(r"[^a-z0-9-]+", "-", c["slug"])
+    ok = [f"prototipo/fotos/{i}-{n}.jpg" for n in range(len(c["fotos"])) if os.path.exists(f"prototipo/fotos/{i}-{n}.jpg")]
+    c["fotos"] = []
+    for src in ok:  # nombres correlativos para publicar
+        k += 1; shutil.copyfile(src, f"prototipo/f/{k:03d}.jpg"); c["fotos"].append(f"f/{k:03d}.jpg")
+css = open("app/globals.css", encoding="utf8").read().replace('"Archivo Variable"', '"Archivo"')
+css += """
+.galeria-pista { display: flex; height: 100%; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; }
+.galeria-pista::-webkit-scrollbar { display: none; }
+.galeria-pista img { flex: 0 0 100%; min-width: 0; scroll-snap-align: start; }
+[hidden] { display: none !important; }
+"""
+js = open("scripts/prototipo.js", encoding="utf8").read().replace("__DATOS__", json.dumps(d, ensure_ascii=False))
+html = f"""<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Enrique Cruz Automóviles: prototipo de la nueva web</title>
+<meta name="claude:search" content="Prototipo navegable de la web de un concesionario de coches de ocasión. Tiene portada con buscador, catálogo con filtros por marca, precio, kilómetros, combustible y cambio, y fichas de vehículo con galería de fotos, características y calculadora de cuota. Diseño en rojo, negro y blanco. Web de compraventa de coches, car dealership website.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&display=swap">
+<style>{css}</style>
+</head>
+<body>
+<div id="app"></div>
+<script>{js}</script>
+</body>
+</html>"""
+open("prototipo/index.html", "w", encoding="utf8").write(html)
+print(len(html), sum(len(c["fotos"]) for c in d))

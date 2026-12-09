@@ -183,3 +183,5 @@ footer { background: #000; color: #fff; }
 }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
 .ficha-izq > *, .ficha-cuerpo > * { min-width: 0; }
+.pestanas a { display: inline-flex; align-items: center; min-height: 2.6rem; padding: .4rem 1rem; border: 1px solid #9aa0a6; border-radius: 4px; background: #fff; color: var(--asfalto); font-weight: 600; text-decoration: none; }
+.pestanas a[aria-pressed="true"] { background: var(--asfalto); border-color: var(--asfalto); color: #fff; }
