@@ -199,6 +199,101 @@ footer { background: #000; color: #fff; }
 .galeria-pista::-webkit-scrollbar { display: none; }
 .galeria-pista img { flex: 0 0 100%; min-width: 0; scroll-snap-align: start; }
 [hidden] { display: none !important; }
+
+/* ===== Paquete premium ===== */
+header { display: contents; }
+.barra { position: sticky; top: 0; z-index: 20; view-transition-name: barra; }
+.logo img { transition: height .25s; }
+.bajado .logo img { height: 3rem; }
+.filtros, .ficha-der { top: 5rem; }
+::view-transition-group(*) { animation-duration: .38s; animation-timing-function: cubic-bezier(.2, .7, .2, 1); }
+::view-transition-old(foto), ::view-transition-new(foto) { height: 100%; object-fit: cover; }
+.galeria-principal { view-transition-name: foto; }
+.galeria-pista img { cursor: zoom-in; }
+
+/* Portada: relevo de destacados */
+.portada-foto { overflow: hidden; background: #000; }
+.hero-slide { position: absolute; inset: 0; opacity: 0; visibility: hidden; transition: opacity .9s, visibility 0s .9s; color: inherit; }
+.hero-slide.activo { opacity: 1; visibility: visible; transition: opacity .9s; z-index: 1; }
+.hero-slide img { transform: scale(1.06); transition: transform 6s linear; }
+.hero-slide.activo img { transform: scale(1); }
+.hero-slide .cartel { transform: translateY(1.5rem); opacity: 0; transition: transform .6s .25s cubic-bezier(.2, .7, .2, 1), opacity .5s .25s; }
+.hero-slide.activo .cartel { transform: none; opacity: 1; }
+.hero-puntos { position: absolute; z-index: 2; right: clamp(1rem, 3vw, 2.5rem); bottom: clamp(1rem, 3vw, 2.5rem); display: flex; gap: .4rem; padding-inline: .6rem; background: rgb(0 0 0 / .55); }
+.hero-puntos button { width: 2.75rem; height: 2.75rem; padding: 0; border: 0; background: none; cursor: pointer; display: grid; align-items: center; }
+.hero-puntos i { display: block; height: 4px; background: rgb(255 255 255 / .45); overflow: hidden; }
+.hero-puntos i::after { content: ""; display: block; height: 100%; width: 0; background: #fff; }
+.hero-puntos [aria-pressed="true"] i::after { width: 100%; transition: width 5s linear; }
+
+/* Entrada de la portada, una sola vez */
+@keyframes sube { from { opacity: 0; transform: translateY(1.5rem); } }
+@keyframes descubre { from { clip-path: inset(0 0 0 100%); } to { clip-path: inset(0); } }
+.entra .portada h1, .entra .portada-texto > p, .entra .buscador { animation: sube .7s cubic-bezier(.2, .7, .2, 1) both; }
+.entra .portada-texto > p { animation-delay: .12s; }
+.entra .buscador { animation-delay: .24s; }
+.entra .portada-foto { animation: descubre 1s .1s cubic-bezier(.6, 0, .2, 1) both; }
+
+/* Selección Premium en oscuro */
+.premium { background: #000; color: #fff; padding-block: clamp(3rem, 7vw, 5.5rem); }
+.premium .bloque-cab { align-items: end; margin-bottom: 1.75rem; }
+.premium .bloque-cab p { margin-top: .5rem; color: #9aa0a6; }
+.carrusel-ctl { display: flex; gap: .5rem; }
+.carrusel-ctl button { width: 3rem; height: 3rem; border: 1px solid #5b6168; border-radius: 50%; background: none; color: #fff; font-size: 1.7rem; line-height: 1; padding-bottom: .25rem; cursor: pointer; }
+.carrusel-ctl button:hover { background: #fff; color: #000; border-color: #fff; }
+.carrusel { display: flex; gap: 1.25rem; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; padding-inline: max(1.25rem, calc((100vw - 78rem) / 2)); scroll-padding-inline: max(1.25rem, calc((100vw - 78rem) / 2)); margin-bottom: 1.75rem; }
+.carrusel::-webkit-scrollbar { display: none; }
+.tarjeta-premium { position: relative; flex: 0 0 min(82vw, 34rem); min-width: 0; aspect-ratio: 4 / 3; overflow: hidden; scroll-snap-align: start; color: #fff; text-decoration: none; }
+.tarjeta-premium img { width: 100%; height: 100%; object-fit: cover; transition: transform .6s cubic-bezier(.2, .7, .2, 1); }
+.tarjeta-premium:hover img { transform: scale(1.04); }
+.tp-texto { position: absolute; inset: auto 0 0 0; display: grid; gap: .1rem; padding: 4rem 1.5rem 1.25rem; background: linear-gradient(transparent, rgb(0 0 0 / .88)); }
+.tp-nombre { font-size: 1.2rem; } .tp-nombre b { font-weight: 800; }
+.tp-datos { font-size: .9rem; color: #c9cdd1; }
+.tp-texto strong { margin-top: .35rem; font-stretch: 125%; font-weight: 850; font-size: 1.9rem; line-height: 1.05; font-variant-numeric: tabular-nums; }
+.tp-texto strong::before { content: ""; display: block; width: 2.5rem; height: 4px; margin-bottom: .6rem; background: var(--rotulo); transition: width .4s; }
+.tarjeta-premium:hover strong::before { width: 5rem; }
+.premium .enlace { color: #fff; }
+.puertas { grid-template-columns: repeat(2, 1fr); }
+.puerta { aspect-ratio: 16 / 9; }
+
+/* Tarjetas vivas */
+.tarjeta-foto { overflow: hidden; }
+.tarjeta-foto .sobre { position: absolute; inset: 0; opacity: 0; transition: opacity .35s; }
+.tiras { position: absolute; inset: auto .6rem .6rem .6rem; display: flex; gap: 4px; }
+.tiras i { flex: 1; height: 3px; background: rgb(255 255 255 / .5); }
+.tiras i.on { background: #fff; }
+.tarjeta { transition: transform .25s cubic-bezier(.2, .7, .2, 1), box-shadow .25s; }
+.tarjeta:hover { transform: translateY(-4px); box-shadow: 0 14px 30px rgb(26 28 31 / .14); }
+
+/* Visor a pantalla completa */
+.visor { position: fixed; inset: 0; z-index: 50; background: #000; animation: aparece .25s; }
+@keyframes aparece { from { opacity: 0; } }
+.visor-pista { display: flex; height: 100%; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; }
+.visor-pista::-webkit-scrollbar { display: none; }
+.visor-pista > div { flex: 0 0 100%; min-width: 0; scroll-snap-align: start; display: grid; place-items: center; padding: 3.5rem 0; }
+.visor-pista img { max-width: 100%; max-height: 100%; object-fit: contain; }
+.visor-cerrar { position: absolute; top: .75rem; right: .75rem; width: 3rem; height: 3rem; border: 0; border-radius: 50%; background: rgb(255 255 255 / .92); color: #000; font-size: 1.8rem; line-height: 1; cursor: pointer; }
+.visor .contador { left: 50%; right: auto; translate: -50% 0; }
+
+/* Barra fija en móvil */
+.barra-movil { display: none; }
+@media (max-width: 62rem) {
+  .barra-movil { position: fixed; inset: auto 0 0 0; z-index: 30; display: flex; justify-content: space-between; align-items: center; gap: 1rem; padding: .6rem 1.25rem calc(.6rem + env(safe-area-inset-bottom)); background: #fff; border-top: 4px solid var(--rotulo); box-shadow: 0 -8px 24px rgb(0 0 0 / .15); transform: translateY(110%); transition: transform .3s cubic-bezier(.2, .7, .2, 1); }
+  .barra-movil.visible { transform: none; }
+  .barra-movil div { display: grid; min-width: 0; }
+  .barra-movil span { font-size: .8rem; color: var(--grafito); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .barra-movil strong { font-stretch: 122%; font-weight: 850; font-size: 1.35rem; line-height: 1.1; }
+  .puertas { grid-template-columns: 1fr; }
+}
+@media (max-width: 40rem) {
+  .barra { position: static; }
+  .hero-puntos { top: .75rem; bottom: auto; right: .75rem; }
+  .hero-puntos button { width: 1.75rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .entra .portada h1, .entra .portada-texto > p, .entra .buscador, .entra .portada-foto, .visor { animation: none; }
+  .hero-slide, .hero-slide img, .hero-slide .cartel, .tarjeta, .tarjeta-premium img, .barra-movil, .hero-puntos i::after { transition: none !important; }
+  .hero-slide img { transform: none; }
+}
 </style>
 </head>
 <body>
@@ -221,8 +316,8 @@ const PRECIOS = [10000, 15000, 20000, 30000, 40000, 50000].map((p) => [p, euros(
 const MARCAS = [...new Set(COCHES.map((c) => c.marca))].sort().map((m) => [m, m]);
 
 const datosLinea = (c) => `<ul class="tarjeta-datos">${[c.anio, kms(c.km), c.combustible, c.cambio].filter(Boolean).map((x) => `<li>${esc(x)}</li>`).join("")}</ul>`;
-const tarjeta = (c) => `
-  <a href="#coche-${c.slug}" class="tarjeta">
+const tarjeta = (c, vt) => `
+  <a href="#coche-${c.slug}" class="tarjeta" data-slug="${c.slug}"${vt ? ` style="view-transition-name:c-${COCHES.indexOf(c)}"` : ""}>
     <div class="tarjeta-foto"><img src="${c.fotos[0]}" alt="${esc(nombre(c))}" loading="lazy">${c.proximamente ? '<span class="sello">Próximamente</span>' : ""}</div>
     <div class="tarjeta-cuerpo">
       <h3><span>${esc(c.marca)}</span> ${esc(c.modelo)}</h3>
@@ -262,10 +357,11 @@ const pie = () => `
   </footer>`;
 
 function inicio() {
-  const portada = COCHES.find((c) => c.slug.includes("clase-g")) || COCHES[0];
-  const recientes = COCHES.filter((c) => !c.proximamente).slice(0, 8);
-  const fotoDe = { premium: "serie-3-330", furgonetas: "opel-vivaro", oportunidades: "seat-arona" };
-  const puertas = Object.keys(CATS).map((k) => {
+  const destacados = ["clase-g", "serie-3-330", "xc90", "mini-cooper"].map((k) => COCHES.find((c) => c.slug.includes(k))).filter(Boolean);
+  const recientes = COCHES.filter((c) => !c.proximamente && !c.categorias.includes("premium")).slice(0, 4);
+  const premium = COCHES.filter((c) => c.categorias.includes("premium") && !c.proximamente);
+  const fotoDe = { furgonetas: "opel-vivaro", oportunidades: "seat-arona" };
+  const puertas = Object.keys(fotoDe).map((k) => {
     const l = COCHES.filter((c) => c.categorias.includes(k));
     return { k, n: l.length, desde: Math.min(...l.map((c) => c.precio ?? Infinity)), foto: (l.find((c) => c.slug.includes(fotoDe[k])) || l[0]).fotos[0] };
   });
@@ -280,14 +376,32 @@ function inicio() {
         <button class="boton">Ver coches</button>
       </form>
     </div>
-    <a href="#coche-${portada.slug}" class="portada-foto">
-      <img src="${portada.fotos[0]}" alt="${esc(nombre(portada))} delante del concesionario">
-      <span class="cartel"><span class="cartel-nombre">${esc(nombre(portada))}</span><span class="cartel-datos">${portada.anio}, ${kms(portada.km)}</span><strong>${euros(portada.precio)}</strong></span>
-    </a>
+    <div class="portada-foto" id="hero">
+      ${destacados.map((c, i) => `
+      <a href="#coche-${c.slug}" class="hero-slide${i ? "" : " activo"}" data-slug="${c.slug}"${i ? ' tabindex="-1"' : ""}>
+        <img src="${c.fotos[0]}" alt="${esc(nombre(c))} delante del concesionario">
+        <span class="cartel"><span class="cartel-nombre">${esc(nombre(c))}</span><span class="cartel-datos">${c.anio}, ${kms(c.km)}</span><strong>${euros(c.precio)}</strong></span>
+      </a>`).join("")}
+      <div class="hero-puntos" role="group" aria-label="Coches destacados">${destacados.map((c, i) => `<button data-hero="${i}" aria-label="Ver ${esc(nombre(c))}" aria-pressed="${!i}"><i></i></button>`).join("")}</div>
+    </div>
   </section>
   <section class="ancho bloque">
     <div class="bloque-cab"><h2>Recién llegados</h2><a href="#coches" class="enlace">Ver los ${COCHES.length} coches</a></div>
     <div class="rejilla">${recientes.map(tarjeta).join("")}</div>
+  </section>
+  <section class="premium">
+    <div class="ancho bloque-cab">
+      <div><h2>Selección Premium</h2><p>Audi, BMW, Mercedes-Benz, Volvo y MINI con hasta 24 meses de garantía.</p></div>
+      <div class="carrusel-ctl"><button data-carrusel="-1" aria-label="Anteriores">‹</button><button data-carrusel="1" aria-label="Siguientes">›</button></div>
+    </div>
+    <div class="carrusel" id="carrusel" tabindex="0" aria-label="Coches Premium">
+      ${premium.map((c) => `
+      <a href="#coche-${c.slug}" class="tarjeta-premium" data-slug="${c.slug}">
+        <img src="${c.fotos[0]}" alt="${esc(nombre(c))}" loading="lazy">
+        <span class="tp-texto"><span class="tp-nombre"><b>${esc(c.marca)}</b> ${esc(c.modelo)}</span><span class="tp-datos">${[c.anio, kms(c.km), c.combustible].filter(Boolean).join(", ")}</span><strong>${euros(c.precio)}</strong></span>
+      </a>`).join("")}
+    </div>
+    <div class="ancho"><a href="#premium" class="enlace">Ver toda la gama Premium</a></div>
   </section>
   <section class="ancho bloque">
     <h2>Busca por lo que necesitas</h2>
@@ -325,13 +439,14 @@ function filtrados() {
   };
   return r.sort(por[F.orden]);
 }
-function resultado() {
+function resultado(animar) {
+  if (animar && document.startViewTransition && !SIN_MOV.matches) return document.startViewTransition(() => resultado(false));
   const l = filtrados();
   const activos = Object.keys(VACIO).filter((k) => k !== "orden" && F[k]).length;
   const q = document.getElementById("quitar"); if (q) { q.hidden = !activos; q.textContent = `Quitar filtros (${activos})`; }
   document.getElementById("cuenta").textContent = l.length === 1 ? "1 coche" : `${l.length} coches`;
   document.getElementById("lista").innerHTML = l.length
-    ? `<div class="rejilla">${l.map(tarjeta).join("")}</div>`
+    ? `<div class="rejilla">${l.map((c) => tarjeta(c, true)).join("")}</div>`
     : `<div class="vacio"><p>Ningún coche cumple todos esos filtros ahora mismo.</p><button class="boton" data-quitar>Quitar filtros</button></div>`;
 }
 function catalogo() {
@@ -372,6 +487,7 @@ function ficha(c) {
   const parecidos = COCHES.filter((x) => x.slug !== c.slug && (cat ? x.categorias.includes(cat) : true))
     .sort((a, b) => Math.abs((a.precio ?? 0) - (c.precio ?? 0)) - Math.abs((b.precio ?? 0) - (c.precio ?? 0))).slice(0, 3);
   const n = c.fotos.length;
+  const waCoche = wa(`Hola, he visto el ${nombre(c)}${c.anio ? ` de ${c.anio}` : ""} en vuestra web y quiero más información.`);
   return `
   <div class="ancho ficha">
     <nav class="migas" aria-label="Estás en"><a href="#coches">Todos los coches</a>${cat ? `<a href="#${cat}">${CATS[cat]}</a>` : ""}<span aria-current="page">${esc(nombre(c))}</span></nav>
@@ -408,7 +524,7 @@ function ficha(c) {
         <h1><span>${esc(c.marca)}</span> ${esc(c.modelo)}</h1>
         ${datosLinea(c)}
         <div class="cartel cartel-ficha"><span class="cartel-nombre">Precio al contado o financiado</span><strong>${euros(c.precio)}</strong></div>
-        <a class="boton ancho-total" target="_blank" rel="noreferrer" href="${wa(`Hola, he visto el ${nombre(c)}${c.anio ? ` de ${c.anio}` : ""} en vuestra web y quiero más información.`)}">Preguntar por WhatsApp</a>
+        <a class="boton ancho-total" id="wa-ficha" target="_blank" rel="noreferrer" href="${waCoche}">Preguntar por WhatsApp</a>
         <a class="boton boton-2 ancho-total" href="tel:+34618300448">Llamar al ${TEL}</a>
         <ul class="incluye">${c.garantiaMeses ? `<li>${c.garantiaMeses} meses de garantía</li>` : ""}<li>Revisado en Talleres Juan Cruz</li><li>Entrega gratuita en toda Canarias</li><li>Puedes probarlo sin compromiso</li></ul>
         <form class="interes" id="interes">
@@ -419,7 +535,14 @@ function ficha(c) {
         </form>
       </aside>
     </div>
-    ${parecidos.length ? `<section class="bloque"><h2>Otros coches parecidos</h2><div class="rejilla">${parecidos.map(tarjeta).join("")}</div></section>` : ""}
+    ${parecidos.length ? `<section class="bloque"><h2>Otros coches parecidos</h2><div class="rejilla">${parecidos.map((x) => tarjeta(x)).join("")}</div></section>` : ""}
+  </div>
+  <div class="barra-movil" id="barra-movil"><div><span>${esc(nombre(c))}</span><strong>${euros(c.precio)}</strong></div><a class="boton" target="_blank" rel="noreferrer" href="${waCoche}">WhatsApp</a></div>
+  <div class="visor" id="visor" role="dialog" aria-modal="true" aria-label="Fotos de ${esc(nombre(c))}" hidden>
+    <div class="visor-pista" id="visor-pista">${c.fotos.map((f, i) => `<div><img data-src="${f}" alt="${esc(nombre(c))}, foto ${i + 1} de ${n}"></div>`).join("")}</div>
+    <button class="visor-cerrar" data-cerrar aria-label="Cerrar fotos">×</button>
+    ${n > 1 ? `<button class="flecha flecha-izq" data-visor="-1" aria-label="Foto anterior">‹</button><button class="flecha flecha-der" data-visor="1" aria-label="Foto siguiente">›</button>` : ""}
+    <span class="contador" id="visor-contador"></span>
   </div>`;
 }
 
@@ -430,7 +553,7 @@ function calcula() {
   const imp = precio - entrada, i = tin / 100 / 12;
   const cuota = i === 0 ? imp / meses : (imp * i) / (1 - Math.pow(1 + i, -meses));
   document.getElementById("c-entrada-t").textContent = euros(entrada);
-  document.getElementById("c-cuota").textContent = `${miles(cuota)} € al mes`;
+  cuenta(document.getElementById("c-cuota"), cuota);
   document.getElementById("c-detalle").textContent = `Financias ${euros(imp)} en ${meses} meses`;
 }
 function fotoActual() { const p = document.getElementById("pista"); return p ? Math.round(p.scrollLeft / p.clientWidth) : 0; }
@@ -445,6 +568,35 @@ function marcaFoto() {
   document.querySelectorAll("[data-foto]").forEach((b) => b.setAttribute("aria-pressed", +b.dataset.foto === i));
 }
 
+const SIN_MOV = matchMedia("(prefers-reduced-motion: reduce)");
+let ultimaFicha = null, heroT = null, obs = null, cuentaAnim = null;
+function cuenta(el, hasta) {
+  const desde = +el.dataset.v || hasta; el.dataset.v = hasta;
+  cancelAnimationFrame(cuentaAnim);
+  if (SIN_MOV.matches || desde === hasta) { el.textContent = `${miles(hasta)} € al mes`; return; }
+  const t0 = performance.now();
+  const paso = (t) => { const k = Math.min(1, (t - t0) / 350), e = 1 - Math.pow(1 - k, 3);
+    el.textContent = `${miles(desde + (hasta - desde) * e)} € al mes`; if (k < 1) cuentaAnim = requestAnimationFrame(paso); };
+  cuentaAnim = requestAnimationFrame(paso);
+}
+function heroIr(i) {
+  const s = [...document.querySelectorAll(".hero-slide")]; if (!s.length) return;
+  i = (i + s.length) % s.length;
+  s.forEach((x, n) => { x.classList.toggle("activo", n === i); x.tabIndex = n === i ? 0 : -1; });
+  document.querySelectorAll("[data-hero]").forEach((b, n) => b.setAttribute("aria-pressed", n === i));
+}
+function heroAuto() {
+  clearInterval(heroT);
+  const h = document.getElementById("hero"); if (!h || SIN_MOV.matches) return;
+  heroT = setInterval(() => {
+    if (h.matches(":hover, :focus-within") || document.hidden) return;
+    heroIr([...h.querySelectorAll(".hero-slide")].findIndex((x) => x.classList.contains("activo")) + 1);
+  }, 5000);
+}
+function navega() {
+  const hacer = () => { pinta(conserva); conserva = false; };
+  if (document.startViewTransition && !SIN_MOV.matches) document.startViewTransition(hacer); else hacer();
+}
 function pinta(conservaFiltros) {
   const h = (location.hash || "#inicio").slice(1);
   let cuerpo, ancla = null;
@@ -452,12 +604,20 @@ function pinta(conservaFiltros) {
     const c = COCHES.find((x) => x.slug === h.slice(6));
     cuerpo = c ? ficha(c) : `<div class="ancho catalogo"><div class="vacio"><p>Ese coche ya no está disponible.</p><a class="boton" href="#coches">Ver todos los coches</a></div></div>`;
   } else if (h === "coches" || CATS[h]) {
-    if (!conservaFiltros) F = { ...VACIO, orden: F.orden };
+    if (!conservaFiltros && !ultimaFicha) F = { ...VACIO, orden: F.orden };  // al volver de una ficha se conservan los filtros
     F.categoria = CATS[h] ? h : "";
     cuerpo = catalogo();
   } else { cuerpo = inicio(); if (h === "financiacion") ancla = "sec-financiacion"; if (h === "contacto") ancla = "pie-contacto"; }
   app.innerHTML = cabecera() + `<main>${cuerpo}</main>` + pie();
+  document.body.style.overflow = "";
   if (document.getElementById("lista")) resultado();
+  // la foto de la tarjeta y la galería de la ficha comparten nombre para que una se convierta en la otra
+  if (h.startsWith("coche-")) ultimaFicha = h.slice(6);
+  else if (ultimaFicha) { const im = document.querySelector(`[data-slug="${ultimaFicha}"] img`); if (im) im.style.viewTransitionName = "foto"; ultimaFicha = null; }
+  heroAuto();
+  if (obs) obs.disconnect();
+  const waB = document.getElementById("wa-ficha"), bm = document.getElementById("barra-movil");
+  if (waB && bm && "IntersectionObserver" in window) { obs = new IntersectionObserver(([e]) => bm.classList.toggle("visible", !e.isIntersecting && e.boundingClientRect.top < 0)); obs.observe(waB); }
   calcula();
   const p = document.getElementById("pista"); if (p) p.addEventListener("scroll", marcaFoto, { passive: true });
   const a = ancla && document.getElementById(ancla);
@@ -465,7 +625,8 @@ function pinta(conservaFiltros) {
 }
 
 let conserva = false;
-window.addEventListener("hashchange", () => { pinta(conserva); conserva = false; });
+window.addEventListener("hashchange", navega);
+window.addEventListener("scroll", () => document.body.classList.toggle("bajado", scrollY > 60), { passive: true });
 document.addEventListener("submit", (e) => {
   e.preventDefault();
   if (e.target.id === "buscador") {
@@ -476,19 +637,81 @@ document.addEventListener("submit", (e) => {
   }
 });
 document.addEventListener("change", (e) => {
-  if (e.target.closest("#filtros") || e.target.id === "orden") { F[e.target.name] = e.target.value; resultado(); }
+  if (e.target.closest("#filtros") || e.target.id === "orden") { F[e.target.name] = e.target.value; resultado(true); }
   if (e.target.closest("#calc")) calcula();
 });
 document.addEventListener("input", (e) => { if (e.target.closest("#calc")) calcula(); });
+function visorAbrir(i) {
+  const v = document.getElementById("visor"), p = document.getElementById("visor-pista"); if (!v) return;
+  p.querySelectorAll("img[data-src]").forEach((im) => { im.src = im.dataset.src; im.removeAttribute("data-src"); });
+  v.hidden = false; document.body.style.overflow = "hidden";
+  p.scrollTo({ left: i * p.clientWidth, behavior: "auto" }); visorMarca();
+  v.querySelector("[data-cerrar]").focus();
+}
+function visorActual() { const p = document.getElementById("visor-pista"); return Math.round(p.scrollLeft / p.clientWidth); }
+function visorMarca() { const p = document.getElementById("visor-pista"); document.getElementById("visor-contador").textContent = `${visorActual() + 1} de ${p.children.length}`; }
+function visorIr(i) { const p = document.getElementById("visor-pista"), n = p.children.length; p.scrollTo({ left: ((i + n) % n) * p.clientWidth, behavior: SIN_MOV.matches ? "auto" : "smooth" }); }
+function visorCerrar() {
+  const v = document.getElementById("visor"); if (!v || v.hidden) return;
+  const i = visorActual(); v.hidden = true; document.body.style.overflow = "";
+  const p = document.getElementById("pista"); p.scrollTo({ left: i * p.clientWidth, behavior: "auto" }); document.getElementById("galeria").focus();
+}
+document.addEventListener("scroll", (e) => { if (e.target.id === "visor-pista") visorMarca(); }, true);
 document.addEventListener("click", (e) => {
-  const t = e.target.closest("[data-quitar],[data-ir],[data-foto],a[href='#contacto'],a[href='#financiacion']"); if (!t) return;
+  const enlace = e.target.closest("a[data-slug]");
+  if (enlace) { document.querySelectorAll("[data-slug] img").forEach((im) => (im.style.viewTransitionName = "")); const im = enlace.querySelector("img"); if (im) im.style.viewTransitionName = "foto"; }
+  if (e.target.closest("#pista") && e.target.tagName === "IMG") return visorAbrir(fotoActual());
+  const u = e.target.closest("[data-hero],[data-carrusel],[data-visor],[data-cerrar]");
+  if (u) {
+    if (u.dataset.hero) heroIr(+u.dataset.hero);
+    else if (u.dataset.carrusel) { const c = document.getElementById("carrusel"); c.scrollBy({ left: +u.dataset.carrusel * c.clientWidth * 0.8, behavior: SIN_MOV.matches ? "auto" : "smooth" }); }
+    else if (u.dataset.visor) visorIr(visorActual() + +u.dataset.visor);
+    else visorCerrar();
+    return;
+  }
+  const t = e.target.closest("[data-quitar],[data-ir],[data-foto],nav a,a.logo"); if (!t) return;
   if (t.matches("[data-quitar]")) { const cat = F.categoria; F = { ...VACIO, orden: F.orden, categoria: cat }; pintaFiltros(); }
   else if (t.dataset.ir) irFoto(fotoActual() + +t.dataset.ir);
   else if (t.dataset.foto) irFoto(+t.dataset.foto);
-  else if (t.getAttribute("href") === location.hash) { e.preventDefault(); pinta(); }
+  else if (t.getAttribute("href") === location.hash) { e.preventDefault(); document.body.classList.add("entra"); setTimeout(() => document.body.classList.remove("entra"), 2000);
+pinta(); }
 });
-function pintaFiltros() { document.querySelectorAll("#filtros select").forEach((s) => (s.value = F[s.name])); resultado(); }
+function pintaFiltros() { document.querySelectorAll("#filtros select").forEach((s) => (s.value = F[s.name])); resultado(true); }
+// Las tarjetas enseñan más fotos al pasar el ratón
+let ciclo = null;
+function cicloFin() {
+  if (!ciclo) return; clearInterval(ciclo.t);
+  ciclo.base.src = ciclo.fotos[0]; ciclo.sobre.remove(); ciclo.tiras.remove(); ciclo = null;
+}
+document.addEventListener("mouseover", (e) => {
+  const caja = e.target.closest && e.target.closest(".tarjeta-foto");
+  if (ciclo && ciclo.caja !== caja) cicloFin();
+  if (!caja || ciclo || !matchMedia("(hover: hover)").matches) return;
+  const c = COCHES.find((x) => x.slug === caja.closest("[data-slug]").dataset.slug), fotos = c.fotos.slice(0, 5);
+  if (fotos.length < 2) return;
+  const base = caja.querySelector("img"), sobre = document.createElement("img"), tiras = document.createElement("span");
+  sobre.className = "sobre"; sobre.alt = ""; tiras.className = "tiras"; tiras.innerHTML = fotos.map((_, i) => `<i${i ? "" : ' class="on"'}></i>`).join("");
+  caja.append(sobre, tiras);
+  let i = 0;
+  const paso = () => {
+    i = (i + 1) % fotos.length; const pre = new Image();
+    pre.onload = () => { if (!ciclo || ciclo.caja !== caja) return; sobre.src = fotos[i]; sobre.style.opacity = 1;
+      [...tiras.children].forEach((x, n) => x.classList.toggle("on", n === i));
+      setTimeout(() => { if (ciclo && ciclo.caja === caja) { base.src = fotos[i]; sobre.style.opacity = 0; } }, 380); };
+    pre.src = fotos[i];
+  };
+  ciclo = { caja, base, sobre, tiras, fotos, t: setInterval(paso, 1300) }; setTimeout(() => ciclo && ciclo.caja === caja && i === 0 && paso(), 350);
+});
 document.addEventListener("keydown", (e) => {
+  const v = document.getElementById("visor");
+  if (v && !v.hidden) {
+    if (e.key === "Escape") visorCerrar();
+    if (e.key === "ArrowRight") visorIr(visorActual() + 1);
+    if (e.key === "ArrowLeft") visorIr(visorActual() - 1);
+    if (e.key === "Tab") { const f = [...v.querySelectorAll("button")], i = f.indexOf(document.activeElement); e.preventDefault(); f[(i + (e.shiftKey ? -1 : 1) + f.length) % f.length].focus(); }
+    return;
+  }
+  if (e.target.id === "carrusel") { const c = e.target; if (e.key === "ArrowRight") c.scrollBy({ left: 300, behavior: "smooth" }); if (e.key === "ArrowLeft") c.scrollBy({ left: -300, behavior: "smooth" }); return; }
   if (!e.target.closest || !e.target.closest("#galeria")) return;
   if (e.key === "ArrowRight") irFoto(fotoActual() + 1);
   if (e.key === "ArrowLeft") irFoto(fotoActual() - 1);

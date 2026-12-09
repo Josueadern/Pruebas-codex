@@ -15,6 +15,7 @@ css += """
 .galeria-pista img { flex: 0 0 100%; min-width: 0; scroll-snap-align: start; }
 [hidden] { display: none !important; }
 """
+css += open("scripts/prototipo-premium.css", encoding="utf8").read()
 js = open("scripts/prototipo.js", encoding="utf8").read().replace("__DATOS__", json.dumps(d, ensure_ascii=False))
 html = f"""<!DOCTYPE html>
 <html lang="es">
