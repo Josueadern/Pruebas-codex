@@ -521,3 +521,86 @@ body.oscuro, .oscuro .resultado-cab, .oscuro .aviso { background: var(--noche); 
   .v-rail { top: 30%; }
 }
 .v-pista { white-space: nowrap; }
+
+/* ===== Séptima tanda: todo cuadrado. Una escala de letra, un ritmo de espacios, una tarjeta, un tema ===== */
+:root { --t1: .875rem; --t2: 1rem; --t3: 1.125rem; --t4: 1.5rem; --t5: clamp(1.5rem, 1.1rem + 1.6vw, 2.1rem); --t6: clamp(2rem, 1.2rem + 3.2vw, 3.5rem); --hueco: clamp(2.5rem, 6vw, 4.5rem); }
+
+/* escala de letra: seis tamaños */
+.garantia, .cuota, .tarjeta-datos, .lista .tarjeta-datos, .rotulo-in span, .contador, .mini small, .cartel-datos, .tp-datos, .migas, .pie-legal, .nota, .sello, .lista .sello, .tarjeta-tipo, .v-datos, .cartel-ficha .cartel-nombre, .incluye, .barra-movil span, label, .nav-movil > *, .compara tbody th, .orden, .aviso, .pendiente, .busca-n + .mini small { font-size: var(--t1); }
+body, .boton, .rapidos a, .pestanas a, .chips button, .enlace, .faq-r, .confianza li, .tabla, .pie-nav a, .red, .mini, .lista h3, .financia p, .premium .bloque-cab p, .vacio, .calc-resultado, .vuelta-nombre { font-size: var(--t2); }
+.tarjeta h3, .rotulo-tel, .buscador-falso, .resultado-cab p, .confianza li strong, .interes h2, .faq summary, .pie-dir, .cartel-nombre, .busca input, .lista .precio, .mini strong, .v-datos strong, .barra-movil strong, #busca-res h2, .cerca, .filtros-cab h2 { font-size: var(--t3); }
+.precio, .puerta-texto strong, .ficha-der h1, .calc-resultado strong, .compara tbody tr:first-child td { font-size: var(--t4); }
+h2, .lema, .v-frase, .cartel strong, .v-parada .cartel strong, .vuelta-texto strong { font-size: var(--t5); }
+h1, .catalogo h1, .portada2 h1 { font-size: var(--t6); }
+#busca-res h2, .interes h2, .filtros-cab h2 { font-stretch: 100%; }
+
+/* un solo ritmo de espacios */
+.bloque, .confianza, .pie, .premium:not(.desfile) { padding-block: var(--hueco); }
+.catalogo, .ficha { padding-block: 1.5rem var(--hueco); }
+.bloque + .bloque, .bloque-vistos + .bloque { padding-top: 0; }
+.bloque-vistos { padding-bottom: var(--hueco); }
+.bloque > h2, .bloque-cab, .faq h2, .ficha-izq h2 { margin-bottom: 1.5rem; }
+.bloque-cab { align-items: center; }
+.premium .bloque-cab { align-items: end; }
+
+/* Portada en dos piezas: texto sobre la página, foto entera debajo */
+.portada2 { padding-block: clamp(1.5rem, 4vw, 3rem); }
+.p2 { display: grid; gap: 1.25rem; }
+.p2 > * { min-width: 0; }
+.v-datos { margin-top: 1.1rem; padding-block: 0; border: 0; gap: 0; }
+.v-datos li { padding-inline: 1rem; border-left: 1px solid var(--linea); } .v-datos li:first-child { padding-left: 0; border: 0; }
+.buscador-falso { max-width: none; margin-top: 0; }
+.entra .p2 > * { animation: sube .7s cubic-bezier(.2, .7, .2, 1) both; } .entra .p2 > :last-child { animation-delay: .12s; }
+@media (min-width: 62rem) { .p2 { grid-template-columns: minmax(0, 6fr) minmax(0, 5fr); gap: 4rem; align-items: end; } }
+.viaje { height: calc((var(--n) * 70 + 60) * 1vh); height: calc((var(--n) * 70 + 60) * 1svh); }
+.viaje .v-velo { display: none; }
+/* la frase, en una franja pegada al borde inferior de la foto */
+.v-parada { left: 0; right: 0; bottom: 0; max-width: none; grid-template-columns: minmax(0, 1fr); gap: .75rem; padding: 1.1rem max(1.25rem, calc((100vw - 78rem) / 2)) 1.25rem; border-top: 6px solid var(--rotulo); border-radius: 0; box-shadow: none; transform: none !important; }
+.v-parada .cartel { padding-top: .75rem; }
+.v-parada:first-of-type { opacity: 1; visibility: visible; }
+@media (min-width: 62rem) {
+  .v-parada { grid-template-columns: minmax(0, 1fr) minmax(20rem, 26rem); align-items: center; gap: 3rem; padding-block: 1.5rem; }
+  .v-parada .cartel { padding: 0 0 0 2rem; border-top: 0; border-left: 1px solid var(--linea); }
+}
+
+/* una sola tarjeta de coche en toda la web */
+.tarjeta-tipo { color: var(--grafito); line-height: 1.2; } .tarjeta-tipo b { margin-left: .4rem; padding: .05rem .45rem; border-radius: 2px; background: var(--asfalto); color: #fff; font-weight: 650; }
+.tarjeta h3 { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; min-height: 2.5em; }
+.tarjeta-datos { min-height: 2.5em; align-content: start; }
+.tarjeta-cuerpo { gap: .45rem; }
+.tarjeta-pie { align-items: end; }
+.lista h3, .lista .tarjeta-datos { min-height: 0; } .lista .tarjeta-tipo { display: none; }
+.tarjeta-foto img, .mini img { object-position: 50% 78%; }
+.tarjeta-foto > img { transform: scale(1.22); transform-origin: 50% 88%; }
+.carrusel { gap: 1.25rem; align-items: stretch; }
+.carrusel .tarjeta { flex: 0 0 min(76vw, 20rem); scroll-snap-align: start; }
+.carrusel .tarjeta:hover { transform: none; box-shadow: none; }
+.desfile-escena { gap: 0; }
+
+/* misma forma para todo lo que filtra */
+.pestanas a, .pestanas button { border-radius: 2rem; padding-inline: 1.1rem; }
+.puerta-texto { justify-content: normal; justify-items: start; }
+.puerta { border-radius: 4px; }
+.lema { max-width: 20ch; margin-bottom: 2.5rem; }
+
+/* recorrido de la ficha: franja inferior en escritorio; en móvil ya está la barra de precio */
+.vuelta-texto { left: 0; right: 0; bottom: 0; max-width: none; grid-template-columns: minmax(0, 1fr) auto auto; align-items: center; gap: 2rem; padding: 1.25rem max(1.25rem, calc((100vw - 78rem) / 2)); background: #fff; color: var(--asfalto); border-top: 6px solid var(--rotulo); border-radius: 0; box-shadow: none; }
+.vuelta-texto .boton { margin: 0; } .vuelta-nombre { max-width: none; }
+.vuelta .v-pista, .vuelta .v-rail { display: none; }
+
+.barra-tel { display: none; }
+@media (max-width: 62rem) { .vuelta-texto { display: none; } }
+@media (max-width: 40rem) {
+  .rotulo { display: none; }
+  .barra-in { flex-wrap: nowrap; padding-block: .3rem; }
+  .barra-tel { display: inline-flex; align-items: center; gap: .45rem; min-height: 2.75rem; padding-inline: .9rem 1rem; border-radius: 2rem; background: var(--rotulo); color: #fff; font-stretch: 112%; font-weight: 750; text-decoration: none; white-space: nowrap; }
+  .barra-tel svg { width: 1.15rem; height: 1.15rem; }
+  .v-parada { bottom: calc(4rem + env(safe-area-inset-bottom)); padding: .9rem 1.25rem 1rem; }
+  .p2 .rapidos { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; margin-inline: -1.25rem; padding-inline: 1.25rem; }
+  .p2 .rapidos::-webkit-scrollbar { display: none; }
+  .v-datos li { padding-inline: .7rem; }
+}
+@media (prefers-reduced-motion: reduce) { .tarjeta-foto > img { transition: none; } }
+.carrusel { align-items: flex-start; }
+.carrusel .tarjeta { color: var(--asfalto); }
+.lista .tarjeta h3 { font-size: var(--t2); }

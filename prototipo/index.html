@@ -722,6 +722,89 @@ body.oscuro, .oscuro .resultado-cab, .oscuro .aviso { background: var(--noche); 
   .v-rail { top: 30%; }
 }
 .v-pista { white-space: nowrap; }
+
+/* ===== Séptima tanda: todo cuadrado. Una escala de letra, un ritmo de espacios, una tarjeta, un tema ===== */
+:root { --t1: .875rem; --t2: 1rem; --t3: 1.125rem; --t4: 1.5rem; --t5: clamp(1.5rem, 1.1rem + 1.6vw, 2.1rem); --t6: clamp(2rem, 1.2rem + 3.2vw, 3.5rem); --hueco: clamp(2.5rem, 6vw, 4.5rem); }
+
+/* escala de letra: seis tamaños */
+.garantia, .cuota, .tarjeta-datos, .lista .tarjeta-datos, .rotulo-in span, .contador, .mini small, .cartel-datos, .tp-datos, .migas, .pie-legal, .nota, .sello, .lista .sello, .tarjeta-tipo, .v-datos, .cartel-ficha .cartel-nombre, .incluye, .barra-movil span, label, .nav-movil > *, .compara tbody th, .orden, .aviso, .pendiente, .busca-n + .mini small { font-size: var(--t1); }
+body, .boton, .rapidos a, .pestanas a, .chips button, .enlace, .faq-r, .confianza li, .tabla, .pie-nav a, .red, .mini, .lista h3, .financia p, .premium .bloque-cab p, .vacio, .calc-resultado, .vuelta-nombre { font-size: var(--t2); }
+.tarjeta h3, .rotulo-tel, .buscador-falso, .resultado-cab p, .confianza li strong, .interes h2, .faq summary, .pie-dir, .cartel-nombre, .busca input, .lista .precio, .mini strong, .v-datos strong, .barra-movil strong, #busca-res h2, .cerca, .filtros-cab h2 { font-size: var(--t3); }
+.precio, .puerta-texto strong, .ficha-der h1, .calc-resultado strong, .compara tbody tr:first-child td { font-size: var(--t4); }
+h2, .lema, .v-frase, .cartel strong, .v-parada .cartel strong, .vuelta-texto strong { font-size: var(--t5); }
+h1, .catalogo h1, .portada2 h1 { font-size: var(--t6); }
+#busca-res h2, .interes h2, .filtros-cab h2 { font-stretch: 100%; }
+
+/* un solo ritmo de espacios */
+.bloque, .confianza, .pie, .premium:not(.desfile) { padding-block: var(--hueco); }
+.catalogo, .ficha { padding-block: 1.5rem var(--hueco); }
+.bloque + .bloque, .bloque-vistos + .bloque { padding-top: 0; }
+.bloque-vistos { padding-bottom: var(--hueco); }
+.bloque > h2, .bloque-cab, .faq h2, .ficha-izq h2 { margin-bottom: 1.5rem; }
+.bloque-cab { align-items: center; }
+.premium .bloque-cab { align-items: end; }
+
+/* Portada en dos piezas: texto sobre la página, foto entera debajo */
+.portada2 { padding-block: clamp(1.5rem, 4vw, 3rem); }
+.p2 { display: grid; gap: 1.25rem; }
+.p2 > * { min-width: 0; }
+.v-datos { margin-top: 1.1rem; padding-block: 0; border: 0; gap: 0; }
+.v-datos li { padding-inline: 1rem; border-left: 1px solid var(--linea); } .v-datos li:first-child { padding-left: 0; border: 0; }
+.buscador-falso { max-width: none; margin-top: 0; }
+.entra .p2 > * { animation: sube .7s cubic-bezier(.2, .7, .2, 1) both; } .entra .p2 > :last-child { animation-delay: .12s; }
+@media (min-width: 62rem) { .p2 { grid-template-columns: minmax(0, 6fr) minmax(0, 5fr); gap: 4rem; align-items: end; } }
+.viaje { height: calc((var(--n) * 70 + 60) * 1vh); height: calc((var(--n) * 70 + 60) * 1svh); }
+.viaje .v-velo { display: none; }
+/* la frase, en una franja pegada al borde inferior de la foto */
+.v-parada { left: 0; right: 0; bottom: 0; max-width: none; grid-template-columns: minmax(0, 1fr); gap: .75rem; padding: 1.1rem max(1.25rem, calc((100vw - 78rem) / 2)) 1.25rem; border-top: 6px solid var(--rotulo); border-radius: 0; box-shadow: none; transform: none !important; }
+.v-parada .cartel { padding-top: .75rem; }
+.v-parada:first-of-type { opacity: 1; visibility: visible; }
+@media (min-width: 62rem) {
+  .v-parada { grid-template-columns: minmax(0, 1fr) minmax(20rem, 26rem); align-items: center; gap: 3rem; padding-block: 1.5rem; }
+  .v-parada .cartel { padding: 0 0 0 2rem; border-top: 0; border-left: 1px solid var(--linea); }
+}
+
+/* una sola tarjeta de coche en toda la web */
+.tarjeta-tipo { color: var(--grafito); line-height: 1.2; } .tarjeta-tipo b { margin-left: .4rem; padding: .05rem .45rem; border-radius: 2px; background: var(--asfalto); color: #fff; font-weight: 650; }
+.tarjeta h3 { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; min-height: 2.5em; }
+.tarjeta-datos { min-height: 2.5em; align-content: start; }
+.tarjeta-cuerpo { gap: .45rem; }
+.tarjeta-pie { align-items: end; }
+.lista h3, .lista .tarjeta-datos { min-height: 0; } .lista .tarjeta-tipo { display: none; }
+.tarjeta-foto img, .mini img { object-position: 50% 78%; }
+.tarjeta-foto > img { transform: scale(1.22); transform-origin: 50% 88%; }
+.carrusel { gap: 1.25rem; align-items: stretch; }
+.carrusel .tarjeta { flex: 0 0 min(76vw, 20rem); scroll-snap-align: start; }
+.carrusel .tarjeta:hover { transform: none; box-shadow: none; }
+.desfile-escena { gap: 0; }
+
+/* misma forma para todo lo que filtra */
+.pestanas a, .pestanas button { border-radius: 2rem; padding-inline: 1.1rem; }
+.puerta-texto { justify-content: normal; justify-items: start; }
+.puerta { border-radius: 4px; }
+.lema { max-width: 20ch; margin-bottom: 2.5rem; }
+
+/* recorrido de la ficha: franja inferior en escritorio; en móvil ya está la barra de precio */
+.vuelta-texto { left: 0; right: 0; bottom: 0; max-width: none; grid-template-columns: minmax(0, 1fr) auto auto; align-items: center; gap: 2rem; padding: 1.25rem max(1.25rem, calc((100vw - 78rem) / 2)); background: #fff; color: var(--asfalto); border-top: 6px solid var(--rotulo); border-radius: 0; box-shadow: none; }
+.vuelta-texto .boton { margin: 0; } .vuelta-nombre { max-width: none; }
+.vuelta .v-pista, .vuelta .v-rail { display: none; }
+
+.barra-tel { display: none; }
+@media (max-width: 62rem) { .vuelta-texto { display: none; } }
+@media (max-width: 40rem) {
+  .rotulo { display: none; }
+  .barra-in { flex-wrap: nowrap; padding-block: .3rem; }
+  .barra-tel { display: inline-flex; align-items: center; gap: .45rem; min-height: 2.75rem; padding-inline: .9rem 1rem; border-radius: 2rem; background: var(--rotulo); color: #fff; font-stretch: 112%; font-weight: 750; text-decoration: none; white-space: nowrap; }
+  .barra-tel svg { width: 1.15rem; height: 1.15rem; }
+  .v-parada { bottom: calc(4rem + env(safe-area-inset-bottom)); padding: .9rem 1.25rem 1rem; }
+  .p2 .rapidos { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; margin-inline: -1.25rem; padding-inline: 1.25rem; }
+  .p2 .rapidos::-webkit-scrollbar { display: none; }
+  .v-datos li { padding-inline: .7rem; }
+}
+@media (prefers-reduced-motion: reduce) { .tarjeta-foto > img { transition: none; } }
+.carrusel { align-items: flex-start; }
+.carrusel .tarjeta { color: var(--asfalto); }
+.lista .tarjeta h3 { font-size: var(--t2); }
 </style>
 </head>
 <body>
@@ -734,7 +817,7 @@ const kms = (n) => (n == null ? null : miles(n) + " km");
 const nombre = (c) => `${c.marca} ${c.modelo}`;
 const esc = (s) => String(s).replace(/[&<>"]/g, (m) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[m]));
 const wa = (t) => `https://wa.me/34618300448?text=${encodeURIComponent(t)}`;
-const LEMA = "Cada coche pasa por nuestro taller antes de llegar a tus manos. Por eso lo entregamos con garantía y en cualquier isla de Canarias.";
+const LEMA = "Cada coche pasa por nuestro taller antes de llegar a tus manos.";
 const FAQ = [
   ["¿Qué garantía tienen los coches?", "Cada vehículo se entrega con 12 o 24 meses de garantía. La ficha de cada coche indica cuál le corresponde."],
   ["¿Entregáis en otras islas?", "Sí. La entrega es gratuita en todas las Islas Canarias."],
@@ -825,6 +908,7 @@ const tarjeta = (c, vt) => `
     <a href="#coche-${c.slug}" class="tarjeta-enlace" data-slug="${c.slug}">
       <div class="tarjeta-foto"><img src="${c.fotos[0]}" alt="${esc(nombre(c))}" loading="lazy" onload="this.classList.add('ok')">${c.proximamente ? '<span class="sello">Próximamente</span>' : ""}</div>
       <div class="tarjeta-cuerpo">
+        <p class="tarjeta-tipo">${esc(c.tipo)}${c.categorias.includes("premium") ? " <b>Premium</b>" : ""}</p>
         <h3><span>${esc(c.marca)}</span> ${esc(c.modelo)}</h3>
         ${datosLinea(c)}
         <div class="tarjeta-pie"><div><strong class="precio">${euros(c.precio)}</strong>${c.precio ? `<span class="cuota">o desde ${miles(cuotaDe(c))} € al mes</span>` : ""}</div>${c.garantiaMeses ? `<span class="garantia">${c.garantiaMeses} meses de garantía</span>` : ""}</div>
@@ -841,6 +925,7 @@ const cabecera = () => `
     <div class="rotulo"><div class="ancho rotulo-in"><a href="tel:+34618300448" class="rotulo-tel">${TEL}</a><span>Lunes a viernes, de 9:00 a 19:00</span></div></div>
     <div class="barra"><div class="ancho barra-in">
       <a href="#inicio" class="logo" aria-label="Enrique Cruz Automóviles, inicio"><img src="logo.jpg" alt="Enrique Cruz Automóviles" width="300" height="118"></a>
+      <a href="tel:+34618300448" class="barra-tel">${ICO.tel}${TEL}</a>
       <nav aria-label="Principal">
         <button class="nav-buscar" data-busca>${ICO.lupa}Buscar</button>
         <a href="#coches">Todos los coches</a><a href="#premium">Premium</a><a href="#furgonetas">Furgonetas</a>
@@ -891,8 +976,7 @@ const pie = () => `
 
 function inicio() {
   const busca = (k) => COCHES.find((c) => c.slug.includes(k));
-  const fachada = busca("clase-g") || COCHES[0];
-  const paradas = [["Revisados en taller propio, con hasta 24 meses de garantía", "serie-3-330"], ["Entrega gratuita en todas las islas", "xc90"]]
+  const paradas = [["Revisados en taller propio y con garantía", "clase-g"], ["Entrega gratuita en todas las islas", "xc90"]]
     .map(([f, k]) => [f, busca(k)]).filter(([, c]) => c);
   const recientes = COCHES.filter((c) => !c.proximamente && !c.categorias.includes("premium")).slice(0, 4);
   const premium = COCHES.filter((c) => c.categorias.includes("premium") && !c.proximamente);
@@ -902,24 +986,24 @@ function inicio() {
     return { k, n: l.length, desde: Math.min(...l.map((c) => c.precio ?? Infinity)), foto: (l.find((c) => c.slug.includes(fotoDe[k])) || l[0]).fotos[0] };
   });
   return `
-  <section class="viaje" id="viaje" style="--n:${paradas.length + 1}">
+  <section class="portada2"><div class="ancho p2">
+    <div>
+      <h1>Coches revisados en nuestro taller</h1>
+      <ul class="v-datos"><li><strong>${COCHES.length}</strong>coches y furgonetas</li><li><strong>24 meses</strong>de garantía máxima</li><li><strong>Gratis</strong>entrega en Canarias</li></ul>
+    </div>
+    <div>
+      <button class="buscador-falso" data-busca>${ICO.lupa}<span>¿Qué coche buscas?</span><b>Buscar</b></button>
+      ${rapidos()}
+    </div>
+  </div></section>
+  <section class="viaje" id="viaje" style="--n:${paradas.length}">
     <div class="viaje-escena">
-      <div class="v-capa" style="opacity:1"><img src="${fachada.fotos[0]}" alt="Fachada de Enrique Cruz Automóviles con un ${esc(nombre(fachada))}" style="object-position:38% 50%;transform-origin:55% 30%"></div>
-      ${paradas.map(([, c]) => `<div class="v-capa"><img src="${c.fotos[0]}" alt="${esc(nombre(c))}"></div>`).join("")}
-      <div class="v-velo"></div>
-      <div class="v-hero" id="v-hero">
-        <h1>Coches revisados en nuestro taller</h1>
-        <ul class="v-datos"><li><strong>${COCHES.length}</strong>coches y furgonetas en La Laguna</li><li><strong>24 meses</strong>de garantía, como máximo</li><li><strong>Gratis</strong>la entrega en toda Canarias</li></ul>
-        <button class="buscador-falso" data-busca>${ICO.lupa}<span>¿Qué coche buscas?</span><b>Buscar</b></button>
-        ${rapidos()}
-      </div>
+      ${paradas.map(([, c], i) => `<div class="v-capa"${i ? "" : ' style="opacity:1"'}><img src="${c.fotos[0]}" alt="${esc(nombre(c))}"${i ? "" : ' style="object-position:38% 50%"'}></div>`).join("")}
       ${paradas.map(([frase, c], i) => `
-      <div class="v-parada" data-i="${i + 1}">
+      <div class="v-parada" data-i="${i}">
         <p class="v-frase">${frase}</p>
         <a href="#coche-${c.slug}" class="cartel" data-slug="${c.slug}"><span class="cartel-nombre">${esc(nombre(c))}</span><span class="cartel-datos">${c.anio}, ${kms(c.km)}</span><strong>${euros(c.precio)}</strong></a>
       </div>`).join("")}
-      <div class="v-rail" aria-hidden="true">${[0, ...paradas].map(() => "<i></i>").join("")}</div>
-      <div class="v-pista" id="v-pista" aria-hidden="true">Baja para entrar<i></i></div>
     </div>
   </section>
   ${vistos().length ? `<section class="ancho bloque bloque-vistos"><h2>Vistos recientemente</h2><div class="fila-mini">${vistos().slice(0, 6).map(mini).join("")}</div></section>` : ""}
@@ -940,11 +1024,7 @@ function inicio() {
       <div class="desfile-barra" aria-hidden="true"><i id="desfile-i"></i></div>
     </div>
     <div class="carrusel" id="carrusel" tabindex="0" aria-label="Coches Premium">
-      ${premium.slice(0, 8).map((c) => `
-      <a href="#coche-${c.slug}" class="tarjeta-premium" data-slug="${c.slug}">
-        <img src="${c.fotos[0]}" alt="${esc(nombre(c))}" loading="lazy">
-        <span class="tp-texto"><span class="tp-nombre"><b>${esc(c.marca)}</b> ${esc(c.modelo)}</span><span class="tp-datos">${[c.anio, kms(c.km), c.combustible].filter(Boolean).join(", ")}</span><strong>${euros(c.precio)}</strong></span>
-      </a>`).join("")}
+      ${premium.slice(0, 8).map((c) => tarjeta(c)).join("")}
     </div>
     <div class="ancho"><a href="#premium" class="enlace">Ver toda la gama Premium</a></div>
   </div></section>
@@ -1214,13 +1294,10 @@ function capas(el, pos, zoom) {
 function viaje() {
   const el = document.getElementById("viaje"); if (!el || SIN_MOV.matches) return;
   const n = el.querySelectorAll(".v-capa").length, pos = avance(el) * n * 0.9999, [i, t] = capas(el, pos, 0.16);
-  const h = document.getElementById("v-hero"), oh = i === 0 ? 1 - suave(t / 0.45) : 0;
-  h.style.opacity = oh; h.style.transform = `translateY(${-(1 - oh) * 50}px)`; h.style.visibility = oh > 0.02 ? "visible" : "hidden";
   el.querySelectorAll(".v-parada").forEach((p) => {
-    const k = +p.dataset.i, o = k === i ? Math.min(suave((t - 0.05) / 0.2), k === n - 1 ? 1 : 1 - suave((t - 0.68) / 0.2)) : 0;
-    p.style.opacity = o; p.style.visibility = o > 0.02 ? "visible" : "hidden"; p.style.transform = `translateY(${(1 - o) * 36}px)`;
+    const k = +p.dataset.i, o = k === i ? Math.min(k === 0 ? 1 : suave((t - 0.02) / 0.18), k === n - 1 ? 1 : 1 - suave((t - 0.72) / 0.2)) : 0;
+    p.style.opacity = o; p.style.visibility = o > 0.02 ? "visible" : "hidden";
   });
-  document.getElementById("v-pista").style.opacity = 1 - lim(pos * 3);
 }
 function vuelta() {
   const el = document.getElementById("vuelta"); if (!el || SIN_MOV.matches) return;
@@ -1270,8 +1347,7 @@ function pinta() {
   let volver = null;
   if (h.startsWith("coche-")) { ultimaFicha = h.slice(6); if (COCHES.some((x) => x.slug === ultimaFicha)) guarda("vistos", [ultimaFicha, ...lee("vistos", []).filter((x) => x !== ultimaFicha)].slice(0, 8)); }
   else if (ultimaFicha) { volver = document.querySelector(`[data-slug="${ultimaFicha}"]`); const im = volver && volver.querySelector("img"); if (im) im.style.viewTransitionName = "foto"; ultimaFicha = null; }
-  const cFicha = h.startsWith("coche-") && COCHES.find((x) => x.slug === h.slice(6));
-  document.body.classList.toggle("oscuro", base === "premium" || !!(cFicha && cFicha.categorias.includes("premium")));
+
   revelar(); desfileMide(); alScroll();
   document.querySelectorAll("#carrusel img").forEach((im) => im.addEventListener("load", desfileMide, { once: true }));
   if (obs) obs.disconnect();

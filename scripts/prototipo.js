@@ -6,7 +6,7 @@ const kms = (n) => (n == null ? null : miles(n) + " km");
 const nombre = (c) => `${c.marca} ${c.modelo}`;
 const esc = (s) => String(s).replace(/[&<>"]/g, (m) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[m]));
 const wa = (t) => `https://wa.me/34618300448?text=${encodeURIComponent(t)}`;
-const LEMA = "Cada coche pasa por nuestro taller antes de llegar a tus manos. Por eso lo entregamos con garantía y en cualquier isla de Canarias.";
+const LEMA = "Cada coche pasa por nuestro taller antes de llegar a tus manos.";
 const FAQ = [
   ["¿Qué garantía tienen los coches?", "Cada vehículo se entrega con 12 o 24 meses de garantía. La ficha de cada coche indica cuál le corresponde."],
   ["¿Entregáis en otras islas?", "Sí. La entrega es gratuita en todas las Islas Canarias."],
@@ -97,6 +97,7 @@ const tarjeta = (c, vt) => `
     <a href="#coche-${c.slug}" class="tarjeta-enlace" data-slug="${c.slug}">
       <div class="tarjeta-foto"><img src="${c.fotos[0]}" alt="${esc(nombre(c))}" loading="lazy" onload="this.classList.add('ok')">${c.proximamente ? '<span class="sello">Próximamente</span>' : ""}</div>
       <div class="tarjeta-cuerpo">
+        <p class="tarjeta-tipo">${esc(c.tipo)}${c.categorias.includes("premium") ? " <b>Premium</b>" : ""}</p>
         <h3><span>${esc(c.marca)}</span> ${esc(c.modelo)}</h3>
         ${datosLinea(c)}
         <div class="tarjeta-pie"><div><strong class="precio">${euros(c.precio)}</strong>${c.precio ? `<span class="cuota">o desde ${miles(cuotaDe(c))} € al mes</span>` : ""}</div>${c.garantiaMeses ? `<span class="garantia">${c.garantiaMeses} meses de garantía</span>` : ""}</div>
@@ -113,6 +114,7 @@ const cabecera = () => `
     <div class="rotulo"><div class="ancho rotulo-in"><a href="tel:+34618300448" class="rotulo-tel">${TEL}</a><span>Lunes a viernes, de 9:00 a 19:00</span></div></div>
     <div class="barra"><div class="ancho barra-in">
       <a href="#inicio" class="logo" aria-label="Enrique Cruz Automóviles, inicio"><img src="logo.jpg" alt="Enrique Cruz Automóviles" width="300" height="118"></a>
+      <a href="tel:+34618300448" class="barra-tel">${ICO.tel}${TEL}</a>
       <nav aria-label="Principal">
         <button class="nav-buscar" data-busca>${ICO.lupa}Buscar</button>
         <a href="#coches">Todos los coches</a><a href="#premium">Premium</a><a href="#furgonetas">Furgonetas</a>
@@ -163,8 +165,7 @@ const pie = () => `
 
 function inicio() {
   const busca = (k) => COCHES.find((c) => c.slug.includes(k));
-  const fachada = busca("clase-g") || COCHES[0];
-  const paradas = [["Revisados en taller propio, con hasta 24 meses de garantía", "serie-3-330"], ["Entrega gratuita en todas las islas", "xc90"]]
+  const paradas = [["Revisados en taller propio y con garantía", "clase-g"], ["Entrega gratuita en todas las islas", "xc90"]]
     .map(([f, k]) => [f, busca(k)]).filter(([, c]) => c);
   const recientes = COCHES.filter((c) => !c.proximamente && !c.categorias.includes("premium")).slice(0, 4);
   const premium = COCHES.filter((c) => c.categorias.includes("premium") && !c.proximamente);
@@ -174,24 +175,24 @@ function inicio() {
     return { k, n: l.length, desde: Math.min(...l.map((c) => c.precio ?? Infinity)), foto: (l.find((c) => c.slug.includes(fotoDe[k])) || l[0]).fotos[0] };
   });
   return `
-  <section class="viaje" id="viaje" style="--n:${paradas.length + 1}">
+  <section class="portada2"><div class="ancho p2">
+    <div>
+      <h1>Coches revisados en nuestro taller</h1>
+      <ul class="v-datos"><li><strong>${COCHES.length}</strong>coches y furgonetas</li><li><strong>24 meses</strong>de garantía máxima</li><li><strong>Gratis</strong>entrega en Canarias</li></ul>
+    </div>
+    <div>
+      <button class="buscador-falso" data-busca>${ICO.lupa}<span>¿Qué coche buscas?</span><b>Buscar</b></button>
+      ${rapidos()}
+    </div>
+  </div></section>
+  <section class="viaje" id="viaje" style="--n:${paradas.length}">
     <div class="viaje-escena">
-      <div class="v-capa" style="opacity:1"><img src="${fachada.fotos[0]}" alt="Fachada de Enrique Cruz Automóviles con un ${esc(nombre(fachada))}" style="object-position:38% 50%;transform-origin:55% 30%"></div>
-      ${paradas.map(([, c]) => `<div class="v-capa"><img src="${c.fotos[0]}" alt="${esc(nombre(c))}"></div>`).join("")}
-      <div class="v-velo"></div>
-      <div class="v-hero" id="v-hero">
-        <h1>Coches revisados en nuestro taller</h1>
-        <ul class="v-datos"><li><strong>${COCHES.length}</strong>coches y furgonetas en La Laguna</li><li><strong>24 meses</strong>de garantía, como máximo</li><li><strong>Gratis</strong>la entrega en toda Canarias</li></ul>
-        <button class="buscador-falso" data-busca>${ICO.lupa}<span>¿Qué coche buscas?</span><b>Buscar</b></button>
-        ${rapidos()}
-      </div>
+      ${paradas.map(([, c], i) => `<div class="v-capa"${i ? "" : ' style="opacity:1"'}><img src="${c.fotos[0]}" alt="${esc(nombre(c))}"${i ? "" : ' style="object-position:38% 50%"'}></div>`).join("")}
       ${paradas.map(([frase, c], i) => `
-      <div class="v-parada" data-i="${i + 1}">
+      <div class="v-parada" data-i="${i}">
         <p class="v-frase">${frase}</p>
         <a href="#coche-${c.slug}" class="cartel" data-slug="${c.slug}"><span class="cartel-nombre">${esc(nombre(c))}</span><span class="cartel-datos">${c.anio}, ${kms(c.km)}</span><strong>${euros(c.precio)}</strong></a>
       </div>`).join("")}
-      <div class="v-rail" aria-hidden="true">${[0, ...paradas].map(() => "<i></i>").join("")}</div>
-      <div class="v-pista" id="v-pista" aria-hidden="true">Baja para entrar<i></i></div>
     </div>
   </section>
   ${vistos().length ? `<section class="ancho bloque bloque-vistos"><h2>Vistos recientemente</h2><div class="fila-mini">${vistos().slice(0, 6).map(mini).join("")}</div></section>` : ""}
@@ -212,11 +213,7 @@ function inicio() {
       <div class="desfile-barra" aria-hidden="true"><i id="desfile-i"></i></div>
     </div>
     <div class="carrusel" id="carrusel" tabindex="0" aria-label="Coches Premium">
-      ${premium.slice(0, 8).map((c) => `
-      <a href="#coche-${c.slug}" class="tarjeta-premium" data-slug="${c.slug}">
-        <img src="${c.fotos[0]}" alt="${esc(nombre(c))}" loading="lazy">
-        <span class="tp-texto"><span class="tp-nombre"><b>${esc(c.marca)}</b> ${esc(c.modelo)}</span><span class="tp-datos">${[c.anio, kms(c.km), c.combustible].filter(Boolean).join(", ")}</span><strong>${euros(c.precio)}</strong></span>
-      </a>`).join("")}
+      ${premium.slice(0, 8).map((c) => tarjeta(c)).join("")}
     </div>
     <div class="ancho"><a href="#premium" class="enlace">Ver toda la gama Premium</a></div>
   </div></section>
@@ -486,13 +483,10 @@ function capas(el, pos, zoom) {
 function viaje() {
   const el = document.getElementById("viaje"); if (!el || SIN_MOV.matches) return;
   const n = el.querySelectorAll(".v-capa").length, pos = avance(el) * n * 0.9999, [i, t] = capas(el, pos, 0.16);
-  const h = document.getElementById("v-hero"), oh = i === 0 ? 1 - suave(t / 0.45) : 0;
-  h.style.opacity = oh; h.style.transform = `translateY(${-(1 - oh) * 50}px)`; h.style.visibility = oh > 0.02 ? "visible" : "hidden";
   el.querySelectorAll(".v-parada").forEach((p) => {
-    const k = +p.dataset.i, o = k === i ? Math.min(suave((t - 0.05) / 0.2), k === n - 1 ? 1 : 1 - suave((t - 0.68) / 0.2)) : 0;
-    p.style.opacity = o; p.style.visibility = o > 0.02 ? "visible" : "hidden"; p.style.transform = `translateY(${(1 - o) * 36}px)`;
+    const k = +p.dataset.i, o = k === i ? Math.min(k === 0 ? 1 : suave((t - 0.02) / 0.18), k === n - 1 ? 1 : 1 - suave((t - 0.72) / 0.2)) : 0;
+    p.style.opacity = o; p.style.visibility = o > 0.02 ? "visible" : "hidden";
   });
-  document.getElementById("v-pista").style.opacity = 1 - lim(pos * 3);
 }
 function vuelta() {
   const el = document.getElementById("vuelta"); if (!el || SIN_MOV.matches) return;
@@ -542,8 +536,7 @@ function pinta() {
   let volver = null;
   if (h.startsWith("coche-")) { ultimaFicha = h.slice(6); if (COCHES.some((x) => x.slug === ultimaFicha)) guarda("vistos", [ultimaFicha, ...lee("vistos", []).filter((x) => x !== ultimaFicha)].slice(0, 8)); }
   else if (ultimaFicha) { volver = document.querySelector(`[data-slug="${ultimaFicha}"]`); const im = volver && volver.querySelector("img"); if (im) im.style.viewTransitionName = "foto"; ultimaFicha = null; }
-  const cFicha = h.startsWith("coche-") && COCHES.find((x) => x.slug === h.slice(6));
-  document.body.classList.toggle("oscuro", base === "premium" || !!(cFicha && cFicha.categorias.includes("premium")));
+
   revelar(); desfileMide(); alScroll();
   document.querySelectorAll("#carrusel img").forEach((im) => im.addEventListener("load", desfileMide, { once: true }));
   if (obs) obs.disconnect();
