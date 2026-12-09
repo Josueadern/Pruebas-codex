@@ -640,3 +640,22 @@ mark { background: linear-gradient(transparent 60%, rgb(211 38 43 / .3) 0); colo
   .cierre { height: auto; } .cierre-escena { position: relative; height: auto; } .cierre-foto { aspect-ratio: 16 / 9; flex: none; clip-path: none; } .cierre-foto img { transform: none; }
   .desfile .carrusel .tarjeta { transform: none; }
 }
+
+/* ===== Novena tanda: mensajes. El resaltado deja de ser un subrayado y pasa a ser un rótulo en relieve ===== */
+mark { display: inline-block; margin: .08em .1em .16em 0; padding: .02em .28em .06em; background: var(--rotulo); color: #fff; box-shadow: .1em .1em 0 var(--asfalto); transform: rotate(-1.2deg); white-space: nowrap; }
+.v-frase mark { margin-top: .2em; }
+.ventajas { display: grid; gap: .55rem; margin-top: 1.25rem; font-size: var(--t2); color: var(--grafito); }
+.ventajas li { display: flex; align-items: baseline; gap: .65rem; }
+.ventajas li::before { content: ""; flex: none; width: 1.15rem; height: 1.15rem; translate: 0 .2rem; border-radius: 3px; background: var(--rotulo) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23fff' stroke-width='3.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m5 12.5 4.500 4.500L19 7.500'/%3E%3C/svg%3E") center / 82% no-repeat; box-shadow: 2px 2px 0 var(--asfalto); }
+.ventajas b { color: var(--asfalto); font-weight: 750; }
+.buscador-falso { box-shadow: 5px 5px 0 var(--asfalto); margin-bottom: .35rem; }
+.buscador-falso:active { box-shadow: 1px 1px 0 var(--asfalto); translate: 4px 4px; }
+.puerta-texto b { color: var(--asfalto); font-weight: 700; }
+.faq-r b { color: var(--asfalto); font-weight: 700; }
+@media (min-width: 62rem) { .ventajas { grid-auto-flow: column; justify-content: start; gap: 2rem; } .ventajas li { max-width: 15rem; } }
+
+.ventajas li { display: block; position: relative; padding-left: 1.8rem; }
+.ventajas li::before { position: absolute; left: 0; top: .1rem; translate: none; }
+.buscador-falso span { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; min-width: 0; }
+@media (min-width: 62rem) { .ventajas li { max-width: 13rem; } }
+@media (min-width: 62rem) { .ventajas li { max-width: 16rem; } }

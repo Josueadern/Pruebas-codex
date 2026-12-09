@@ -3,19 +3,20 @@ const TEL = "618 300 448", CATS = { premium: "Premium", furgonetas: "Furgonetas"
 const miles = (n) => Math.round(n).toLocaleString("es-ES", { useGrouping: "always" });
 const euros = (n) => (n == null ? "Consultar" : miles(n) + " €");
 const kms = (n) => (n == null ? null : miles(n) + " km");
+const anios = (m) => (m === 12 ? "1 año" : m === 24 ? "2 años" : `${m} meses`);
 const nombre = (c) => `${c.marca} ${c.modelo}`;
 const esc = (s) => String(s).replace(/[&<>"]/g, (m) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[m]));
 const wa = (t) => `https://wa.me/34618300448?text=${encodeURIComponent(t)}`;
 const LEMA = "Cada coche pasa por nuestro taller antes de llegar a tus manos.";
 const FAQ = [
-  ["¿Qué garantía tienen los coches?", "Cada vehículo se entrega con 12 o 24 meses de garantía. La ficha de cada coche indica cuál le corresponde."],
-  ["¿Entregáis en otras islas?", "Sí. La entrega es gratuita en todas las Islas Canarias."],
-  ["¿Puedo financiar la compra?", "Sí, con plazos de hasta 8 años. Nos encargamos de los trámites y te preparamos una simulación sin compromiso."],
-  ["¿Puedo probar el coche antes de decidir?", "Sí, puedes probarlo sin compromiso. Estamos en Camino La Piconera, 1, en San Miguel de Geneto (La Laguna), de lunes a viernes de 9:00 a 19:00."],
-  ["¿Quién revisa los vehículos?", "Todos pasan por nuestro taller propio, Talleres Juan Cruz, con más de 60 años de experiencia."],
+  ["¿Qué garantía tienen los coches?", "Todos se entregan con garantía: <b>1 o 2 años</b>, según el coche. En la ficha de cada uno verás la que le corresponde."],
+  ["¿Entregáis en otras islas?", "Sí, y <b>sin coste</b>. Te llevamos el coche a cualquier isla de Canarias."],
+  ["¿Puedo financiar la compra?", "Sí, <b>hasta en 8 años</b>. Nos ocupamos del papeleo y te preparamos una simulación sin compromiso antes de que decidas nada."],
+  ["¿Puedo probar el coche antes de decidir?", "Claro. Ven a verlo y <b>pruébalo sin compromiso</b>: Camino La Piconera, 1, San Miguel de Geneto (La Laguna), de lunes a viernes de 9:00 a 19:00."],
+  ["¿Quién revisa los coches?", "Nuestro propio taller, Talleres Juan Cruz, con <b>más de 60 años de oficio</b>. Ningún coche se anuncia sin pasar antes por él."],
   ["¿Aceptáis mi coche actual como parte del pago?", ""],
-  ["¿Puedo reservar un coche que sale como «Próximamente»?", ""],
-  ["¿Qué documentación necesito para comprar o financiar?", ""],
+  ["¿Puedo reservar un coche que todavía no ha llegado?", ""],
+  ["¿Qué papeles necesito para comprar o financiar?", ""],
 ];
 const VACIO = { q: "", marca: "", categoria: "", tipo: "", max: "", cuota: "", combustible: "", cambio: "", kmMax: "", anio: "", plazas: "", disp: "", orden: "recientes" };
 let F = { ...VACIO };
@@ -61,7 +62,7 @@ const OPC = {
 };
 const CAMPOS = { marca: "Marca", tipo: "Tipo de vehículo", max: "Precio", cuota: "Cuota mensual", combustible: "Combustible", cambio: "Cambio", kmMax: "Kilómetros", anio: "Año", plazas: "Plazas" };
 const ORDENES = [["recientes", "Más recientes"], ["barato", "Precio, de menor a mayor"], ["caro", "Precio, de mayor a menor"], ["km", "Menos kilómetros"], ["nuevo", "Año más reciente"]];
-const etiqueta = (k) => (k === "q" ? `«${F.q}»` : k === "disp" ? "Solo disponibles" : (OPC[k].find(([v]) => String(v) === String(F[k])) || [0, F[k]])[1]);
+const etiqueta = (k) => (k === "q" ? `«${F.q}»` : k === "disp" ? "Disponibles hoy" : (OPC[k].find(([v]) => String(v) === String(F[k])) || [0, F[k]])[1]);
 const activos = () => Object.keys(VACIO).filter((k) => !["orden", "categoria"].includes(k) && F[k]);
 
 // Los filtros viajan en la dirección para poder compartir una búsqueda: #coches--marca-bmw--max-20000
@@ -90,17 +91,17 @@ const ICO = {
   rejilla: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h16v7H4zM4 14h16v6H4z"/></svg>',
   lista: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h5v5H4zM4 14h5v5H4zM12 6h8M12 9h5M12 15h8M12 18h5"/></svg>',
 };
-const botonFav = (c, texto) => `<button class="fav${texto ? " fav-texto" : ""}" data-fav="${c.slug}" aria-pressed="${esFav(c)}" aria-label="Guardar ${esc(nombre(c))} en favoritos">${ICO.cora}${texto ? `<span>${esFav(c) ? "Guardado" : "Guardar"}</span>` : ""}</button>`;
+const botonFav = (c, texto) => `<button class="fav${texto ? " fav-texto" : ""}" data-fav="${c.slug}" aria-pressed="${esFav(c)}" aria-label="Guardar ${esc(nombre(c))} en favoritos">${ICO.cora}${texto ? `<span>${esFav(c) ? "Guardado en favoritos" : "Guardar en favoritos"}</span>` : ""}</button>`;
 const datosLinea = (c) => `<ul class="tarjeta-datos">${[c.anio, kms(c.km), c.combustible, c.cambio].filter(Boolean).map((x) => `<li>${esc(x)}</li>`).join("")}</ul>`;
 const tarjeta = (c, vt) => `
   <div class="tarjeta"${vt ? ` style="view-transition-name:c-${COCHES.indexOf(c)}"` : ""}>
     <a href="#coche-${c.slug}" class="tarjeta-enlace" data-slug="${c.slug}">
-      <div class="tarjeta-foto"><img src="${c.fotos[0]}" alt="${esc(nombre(c))}" loading="lazy" onload="this.classList.add('ok')">${c.proximamente ? '<span class="sello">Próximamente</span>' : ""}</div>
+      <div class="tarjeta-foto"><img src="${c.fotos[0]}" alt="${esc(nombre(c))}" loading="lazy" onload="this.classList.add('ok')">${c.proximamente ? '<span class="sello">Llega pronto</span>' : ""}</div>
       <div class="tarjeta-cuerpo">
         <p class="tarjeta-tipo">${esc(c.tipo)}${c.categorias.includes("premium") ? " <b>Premium</b>" : ""}</p>
         <h3><span>${esc(c.marca)}</span> ${esc(c.modelo)}</h3>
         ${datosLinea(c)}
-        <div class="tarjeta-pie"><div><strong class="precio">${euros(c.precio)}</strong>${c.precio ? `<span class="cuota">o desde ${miles(cuotaDe(c))} € al mes</span>` : ""}</div>${c.garantiaMeses ? `<span class="garantia">${c.garantiaMeses} meses de garantía</span>` : ""}</div>
+        <div class="tarjeta-pie"><div><strong class="precio">${euros(c.precio)}</strong>${c.precio ? `<span class="cuota">o desde ${miles(cuotaDe(c))} €/mes</span>` : ""}</div>${c.garantiaMeses ? `<span class="garantia">${anios(c.garantiaMeses)} de garantía</span>` : ""}</div>
       </div>
     </a>
     ${botonFav(c)}
@@ -165,7 +166,7 @@ const pie = () => `
 
 function inicio() {
   const busca = (k) => COCHES.find((c) => c.slug.includes(k));
-  const paradas = [["Más de 60 años de taller propio. <mark>Sabemos lo que vendemos.</mark>", "clase-g"], ["Te lo llevamos a tu isla. <mark>Gratis.</mark>", "xc90"]]
+  const paradas = [["Más de <mark>60 años</mark> de taller propio. Sabemos lo que vendemos.", "clase-g"], ["Te lo llevamos a tu isla. <mark>Gratis</mark>", "xc90"]]
     .map(([f, k]) => [f, busca(k)]).filter(([, c]) => c);
   const recientes = COCHES.filter((c) => !c.proximamente && !c.categorias.includes("premium")).slice(0, 4);
   const premium = COCHES.filter((c) => c.categorias.includes("premium") && !c.proximamente);
@@ -177,11 +178,11 @@ function inicio() {
   return `
   <section class="portada2"><div class="ancho p2">
     <div>
-      <h1>Tu próximo coche, <mark>revisado y con garantía</mark></h1>
-      <ul class="v-datos"><li><strong>${COCHES.length}</strong>coches y furgonetas</li><li><strong>24 meses</strong>de garantía máxima</li><li><strong>Gratis</strong>entrega en Canarias</li></ul>
+      <h1>Tu próximo coche, revisado y <mark>con garantía</mark></h1>
+      <ul class="ventajas"><li><b>Hasta 2 años de garantía</b> en todos los coches</li><li><b>Entrega gratis</b> en cualquier isla</li><li><b>Financiación</b> hasta en 8 años</li></ul>
     </div>
     <div>
-      <button class="buscador-falso" data-busca>${ICO.lupa}<span>¿Qué coche buscas?</span><b>Buscar</b></button>
+      <button class="buscador-falso" data-busca>${ICO.lupa}<span>Marca, modelo o tipo</span><b>Buscar</b></button>
       ${rapidos()}
     </div>
   </div></section>
@@ -195,33 +196,33 @@ function inicio() {
       </div>`).join("")}</div>
     </div>
   </section>
-  ${vistos().length ? `<section class="ancho bloque bloque-vistos"><h2>Vistos recientemente</h2><div class="fila-mini">${vistos().slice(0, 6).map(mini).join("")}</div></section>` : ""}
+  ${vistos().length ? `<section class="ancho bloque bloque-vistos"><h2>Sigue donde lo dejaste</h2><div class="fila-mini">${vistos().slice(0, 6).map(mini).join("")}</div></section>` : ""}
   <section class="ancho bloque">
-    <div class="bloque-cab"><h2>Recién llegados</h2><a href="#coches" class="enlace">Ver los ${COCHES.length} coches</a></div>
+    <div class="bloque-cab"><h2>Acaban de llegar</h2><a href="#coches" class="enlace">Ver los ${COCHES.length} coches</a></div>
     <div class="rejilla revela">${recientes.map((c) => tarjeta(c)).join("")}</div>
   </section>
   <section class="ancho bloque">
-    <h2>Busca por lo que necesitas</h2>
+    <h2>¿Para trabajar o para el día a día?</h2>
     <div class="puertas revela">${puertas.map((p) => `
       <a href="#${p.k}" class="puerta"><img src="${p.foto}" alt="" loading="lazy">
-        <span class="puerta-texto"><strong>${CATS[p.k]}</strong><span>${p.n} vehículos, desde ${euros(p.desde)}</span></span></a>`).join("")}
+        <span class="puerta-texto"><strong>${CATS[p.k]}</strong><span>${p.k === "furgonetas" ? "De carga y de pasajeros" : "Los mejores precios de la casa"}. <b>${p.n} desde ${euros(p.desde)}</b></span></span></a>`).join("")}
     </div>
   </section>
   <section class="premium desfile" id="desfile"><div class="desfile-escena">
     <div class="ancho bloque-cab">
-      <div><h2>Selección Premium</h2><p>Audi, BMW, Mercedes-Benz, Volvo y MINI con hasta 24 meses de garantía.</p></div>
+      <div><h2>Gama Premium</h2><p>Audi, BMW, Mercedes-Benz, Volvo y MINI. Revisados uno a uno y con hasta 2 años de garantía.</p></div>
       <div class="desfile-barra" aria-hidden="true"><i id="desfile-i"></i></div>
     </div>
     <div class="carrusel" id="carrusel" tabindex="0" aria-label="Coches Premium">
       ${premium.slice(0, 8).map((c) => tarjeta(c)).join("")}
     </div>
-    <div class="ancho"><a href="#premium" class="enlace">Ver toda la gama Premium</a></div>
+    <div class="ancho"><a href="#premium" class="enlace">Ver los ${premium.length + COCHES.filter((c) => c.categorias.includes("premium") && c.proximamente).length} Premium</a></div>
   </div></section>
   <section class="confianza"><div class="ancho">
     <p class="lema" id="lema" aria-label="${LEMA}">${LEMA.split(" ").map((w) => `<span aria-hidden="true">${w}</span>`).join(" ")}</p>
     <ul class="revela">
       <li><strong>Taller propio</strong>Talleres Juan Cruz revisa cada coche antes de anunciarlo. Más de 60 años de oficio.</li>
-      <li><strong>12 o 24 meses de garantía</strong>Por escrito. La ficha de cada coche dice cuál le corresponde.</li>
+      <li><strong>1 o 2 años de garantía</strong>Incluida en el precio. La ficha de cada coche dice cuál le corresponde.</li>
       <li><strong>Entrega gratis en tu isla</strong>Te llevamos el coche a cualquier isla de Canarias sin coste.</li>
       <li><strong>Lo que ves es lo que hay</strong>Las fotos y los kilómetros son los del coche anunciado.</li>
     </ul>
@@ -233,16 +234,16 @@ function inicio() {
     </div>
   </section>
   <section class="ancho bloque financia revela" id="sec-financiacion">
-    <div><h2>Págalo a tu ritmo, <mark>hasta en 8 años</mark></h2><p>Nos encargamos de todos los trámites. Dinos qué coche te interesa y te preparamos una simulación <b>sin compromiso</b>.</p></div>
+    <div><h2>Págalo a tu ritmo, hasta en 8 años</h2><p>Dinos qué coche te gusta y te decimos <b>cuánto pagarías al mes</b>. Del papeleo nos ocupamos nosotros, y preguntar <b>no te compromete a nada</b>.</p></div>
     <div class="financia-acciones">
-      <a class="boton boton-wa" href="${wa("Hola, quiero una simulación de financiación.")}" target="_blank" rel="noreferrer">${ICO.wa}Pedir simulación por WhatsApp</a>
-      <a class="boton boton-2" href="#coches">Elegir coche primero</a>
+      <a class="boton boton-wa" href="${wa("Hola, quiero una simulación de financiación.")}" target="_blank" rel="noreferrer">${ICO.wa}Pedir mi cuota por WhatsApp</a>
+      <a class="boton boton-2" href="#coches">Ver los coches</a>
     </div>
   </section>
   <section class="cierre" id="cierre"><div class="cierre-escena">
     <div class="cierre-foto"><img src="${(busca("serie-3-330") || COCHES[0]).fotos[0]}" alt="Entrada del concesionario Enrique Cruz Automóviles" loading="lazy"></div>
     <div class="cierre-banda"><div class="ancho cierre-in">
-      <div><h2>Ven a verlo <mark>en persona</mark></h2><p><b>Camino La Piconera, 1.</b> San Miguel de Geneto, La Laguna. De lunes a viernes, de 9:00 a 19:00. Puedes <b>probar el coche sin compromiso</b>.</p></div>
+      <div><h2>Ven, míralo y pruébalo</h2><p><b>Camino La Piconera, 1.</b> San Miguel de Geneto, La Laguna. De lunes a viernes, de 9:00 a 19:00. <b>Probarlo no te compromete a nada.</b></p></div>
       <div class="financia-acciones">
         <a class="boton" href="https://www.google.com/maps/search/?api=1&query=Enrique+Cruz+Autom%C3%B3viles+Camino+La+Piconera+1+La+Laguna" target="_blank" rel="noreferrer">Cómo llegar</a>
         <a class="boton boton-2" href="tel:+34618300448">Llamar al ${TEL}</a>
@@ -301,7 +302,7 @@ function catalogo() {
         <div class="filtros-cab"><h2>Filtros</h2><button data-cierra-filtros aria-label="Cerrar filtros">×</button></div>
         <label>Buscar<input type="search" name="q" value="${esc(F.q)}" placeholder="Marca, modelo…" autocomplete="off"></label>
         ${Object.keys(CAMPOS).map((k) => `<label>${CAMPOS[k]}<select name="${k}">${opciones(OPC[k], F[k], k === "marca" ? "Todas" : "Cualquiera")}</select></label>`).join("")}
-        <label class="casilla"><input type="checkbox" name="disp"${F.disp ? " checked" : ""}>Solo disponibles ya</label>
+        <label class="casilla"><input type="checkbox" name="disp"${F.disp ? " checked" : ""}>Solo los que puedo ver hoy</label>
         <div class="filtros-pie"><button class="boton ancho-total" id="ver-n" data-cierra-filtros></button></div>
       </aside>
       <div>
@@ -321,13 +322,13 @@ function catalogo() {
 function favoritos() {
   const l = favs(), cmp = l.slice(0, 4);
   const filas = [["Precio", (c) => euros(c.precio)], ["Cuota orientativa", (c) => (c.precio ? `${miles(cuotaDe(c))} € al mes` : "")], ["Año", (c) => c.anio], ["Kilómetros", (c) => kms(c.km)], ["Combustible", (c) => c.combustible],
-    ["Cambio", (c) => c.cambio], ["Potencia", (c) => c.potencia && `${c.potencia} CV`], ["Tipo", (c) => c.tipo], ["Plazas", (c) => c.plazas], ["Garantía", (c) => c.garantiaMeses && `${c.garantiaMeses} meses`]];
+    ["Cambio", (c) => c.cambio], ["Potencia", (c) => c.potencia && `${c.potencia} CV`], ["Tipo", (c) => c.tipo], ["Plazas", (c) => c.plazas], ["Garantía", (c) => c.garantiaMeses && anios(c.garantiaMeses)]];
   return `
   <div class="ancho catalogo">
     <div class="catalogo-cab"><h1>Tus favoritos</h1></div>
     ${l.length ? `<div class="rejilla">${l.map((c) => tarjeta(c)).join("")}</div>` : `<div class="vacio"><p>Todavía no has guardado ningún coche. Toca el corazón de un coche para tenerlo aquí y compararlo con otros.</p><a class="boton" href="#coches">Ver todos los coches</a></div>`}
     ${cmp.length > 1 ? `
-    <section class="bloque"><h2>Compáralos</h2>
+    <section class="bloque"><h2>Compáralos dato a dato</h2>
       <div class="compara" tabindex="0" role="region" aria-label="Comparación de favoritos"><table>
         <thead><tr><th></th>${cmp.map((c) => `<th><a href="#coche-${c.slug}"><img src="${c.fotos[0]}" alt="" loading="lazy"><b>${esc(c.marca)}</b> ${esc(c.modelo)}</a></th>`).join("")}</tr></thead>
         <tbody>${filas.map(([t, f]) => `<tr><th>${t}</th>${cmp.map((c) => `<td>${esc(f(c) || "Sin dato")}</td>`).join("")}</tr>`).join("")}</tbody>
@@ -341,7 +342,7 @@ function ficha(c) {
   const cat = c.categorias[0];
   const datos = [["Año", c.anio], ["Kilómetros", kms(c.km)], ["Combustible", c.combustible], ["Cambio", c.cambio],
     ["Potencia", c.potencia && `${c.potencia} CV`], ["Cilindrada", c.cilindrada && `${miles(c.cilindrada)} cc`], ["Caja de cambios", c.caja],
-    ["Tracción", c.traccion], ["Color", c.color], ["Puertas", c.puertas], ["Plazas", c.plazas], ["Garantía", c.garantiaMeses && `${c.garantiaMeses} meses`]].filter(([, v]) => v);
+    ["Tracción", c.traccion], ["Color", c.color], ["Puertas", c.puertas], ["Plazas", c.plazas], ["Garantía", c.garantiaMeses && anios(c.garantiaMeses)]].filter(([, v]) => v);
   const lejos = (x) => Math.abs((x.precio ?? 0) - (c.precio ?? 0)) + (x.tipo === c.tipo ? 0 : 8000) + (x.categorias.includes(cat) ? 0 : 4000);
   const parecidos = COCHES.filter((x) => x.slug !== c.slug).sort((a, b) => lejos(a) - lejos(b)).slice(0, 4);
   const n = c.fotos.length;
@@ -376,7 +377,7 @@ function ficha(c) {
         <section>
           <h2>Características</h2>
           <dl class="tabla">${datos.map(([k, v]) => `<div><dt>${k}</dt><dd>${esc(v)}</dd></div>`).join("")}</dl>
-          <p class="nota">Las fotos, el modelo y los kilómetros corresponden al vehículo anunciado, salvo error tipográfico.</p>
+          <p class="nota">Las fotos y los kilómetros son los de este coche, no los de uno parecido.</p>
         </section>
         ${c.precio ? `
         <section class="calc" id="calc" data-precio="${c.precio}">
@@ -393,25 +394,25 @@ function ficha(c) {
         </section>` : ""}
       </div>
       <aside class="ficha-der">
-        ${c.proximamente ? '<span class="sello sello-fijo">Próximamente</span>' : ""}
+        ${c.proximamente ? '<span class="sello sello-fijo">Llega pronto</span>' : ""}
         <h1><span>${esc(c.marca)}</span> ${esc(c.modelo)}</h1>
         ${datosLinea(c)}
-        <div class="cartel cartel-ficha"><span class="cartel-nombre">Precio al contado o financiado</span><strong>${euros(c.precio)}</strong>${c.precio ? `<a href="#calc" data-baja="calc" class="cuota">o desde ${miles(cuotaDe(c))} € al mes. Calcula tu cuota</a>` : ""}</div>
+        <div class="cartel cartel-ficha"><span class="cartel-nombre">Precio final, al contado o financiado</span><strong>${euros(c.precio)}</strong>${c.precio ? `<a href="#calc" data-baja="calc" class="cuota">o desde ${miles(cuotaDe(c))} €/mes. Calcula tu cuota</a>` : ""}</div>
         <a class="boton boton-wa ancho-total" id="wa-ficha" target="_blank" rel="noreferrer" href="${waCoche}">${ICO.wa}Preguntar por WhatsApp</a>
         <a class="boton boton-2 ancho-total" href="tel:+34618300448">Llamar al ${TEL}</a>
         ${botonFav(c, true)}
-        <ul class="incluye">${c.garantiaMeses ? `<li><b>${c.garantiaMeses} meses</b> de garantía</li>` : ""}<li><b>Revisado</b> en nuestro taller, Talleres Juan Cruz</li><li><b>Entrega gratis</b> en toda Canarias</li><li><b>Pruébalo</b> sin compromiso</li></ul>
+        <ul class="incluye">${c.garantiaMeses ? `<li><b>${anios(c.garantiaMeses)} de garantía</b> incluida en el precio</li>` : ""}<li><b>Revisado</b> en nuestro taller antes de ponerlo a la venta</li><li><b>Entrega gratis</b> en cualquier isla</li><li><b>Pruébalo</b> antes de decidir, sin compromiso</li></ul>
         <form class="interes" id="interes">
-          <h2>¿Prefieres que te llamemos?</h2>
+          <h2>¿Te llamamos nosotros?</h2>
           <label>Nombre<input name="nombre" required autocomplete="name"></label>
           <label>Teléfono<input name="telefono" type="tel" required autocomplete="tel"></label>
-          <button class="boton boton-2 ancho-total">Pedir que me llamen</button>
+          <button class="boton boton-2 ancho-total">Quiero que me llamen</button>
         </form>
       </aside>
     </div>
   </div>
   ${vuelta}
-  ${parecidos.length ? `<section class="ancho bloque"><div class="bloque-cab"><h2>Coches parecidos</h2><a class="enlace" href="${hashDe({ ...VACIO, tipo: c.tipo })}">Ver todos los de tipo ${esc(c.tipo)}</a></div><div class="rejilla">${parecidos.map((x) => tarjeta(x)).join("")}</div></section>` : ""}
+  ${parecidos.length ? `<section class="ancho bloque"><div class="bloque-cab"><h2>También te pueden encajar</h2><a class="enlace" href="${hashDe({ ...VACIO, tipo: c.tipo })}">Ver todos los de tipo ${esc(c.tipo)}</a></div><div class="rejilla">${parecidos.map((x) => tarjeta(x)).join("")}</div></section>` : ""}
   <div class="barra-movil" id="barra-movil"><div><span>${esc(nombre(c))}</span><strong>${euros(c.precio)}</strong></div><a class="boton boton-wa" target="_blank" rel="noreferrer" href="${waCoche}">${ICO.wa}WhatsApp</a></div>
   <div class="visor" id="visor" role="dialog" aria-modal="true" aria-label="Fotos de ${esc(nombre(c))}" hidden>
     <div class="visor-pista" id="visor-pista">${c.fotos.map((f, i) => `<div><img title="Toca para ampliar" data-src="${f}" alt="${esc(nombre(c))}, foto ${i + 1} de ${n}"></div>`).join("")}</div>
@@ -632,7 +633,7 @@ document.addEventListener("click", (e) => {
     else if (x.matches("[data-busca-cerrar]")) buscaCerrar();
     else if (x.dataset.fav) {
       const sl = x.dataset.fav, l = lee("favs", []), ya = l.includes(sl); guarda("favs", ya ? l.filter((y) => y !== sl) : [...l, sl]);
-      document.querySelectorAll(`[data-fav="${sl}"]`).forEach((b) => { b.setAttribute("aria-pressed", !ya); const t = b.querySelector("span"); if (t) t.textContent = ya ? "Guardar" : "Guardado"; });
+      document.querySelectorAll(`[data-fav="${sl}"]`).forEach((b) => { b.setAttribute("aria-pressed", !ya); const t = b.querySelector("span"); if (t) t.textContent = ya ? "Guardar en favoritos" : "Guardado en favoritos"; });
       cuentaFavs(); if (location.hash === "#favoritos") pinta();
     }
     else if (x.dataset.fuera) { F[x.dataset.fuera] = ""; pintaFiltros(); }
