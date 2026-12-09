@@ -6,6 +6,17 @@ const kms = (n) => (n == null ? null : miles(n) + " km");
 const nombre = (c) => `${c.marca} ${c.modelo}`;
 const esc = (s) => String(s).replace(/[&<>"]/g, (m) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[m]));
 const wa = (t) => `https://wa.me/34618300448?text=${encodeURIComponent(t)}`;
+const LEMA = "Cada coche pasa por nuestro taller antes de llegar a tus manos. Por eso lo entregamos con garantía y en cualquier isla de Canarias.";
+const FAQ = [
+  ["¿Qué garantía tienen los coches?", "Cada vehículo se entrega con 12 o 24 meses de garantía. La ficha de cada coche indica cuál le corresponde."],
+  ["¿Entregáis en otras islas?", "Sí. La entrega es gratuita en todas las Islas Canarias."],
+  ["¿Puedo financiar la compra?", "Sí, con plazos de hasta 8 años. Nos encargamos de los trámites y te preparamos una simulación sin compromiso."],
+  ["¿Puedo probar el coche antes de decidir?", "Sí, puedes probarlo sin compromiso. Estamos en Camino La Piconera, 1, en San Miguel de Geneto (La Laguna), de lunes a viernes de 9:00 a 19:00."],
+  ["¿Quién revisa los vehículos?", "Todos pasan por nuestro taller propio, Talleres Juan Cruz, con más de 60 años de experiencia."],
+  ["¿Aceptáis mi coche actual como parte del pago?", ""],
+  ["¿Puedo reservar un coche que sale como «Próximamente»?", ""],
+  ["¿Qué documentación necesito para comprar o financiar?", ""],
+];
 const VACIO = { marca: "", categoria: "", max: "", combustible: "", cambio: "", kmMax: "", orden: "recientes" };
 let F = { ...VACIO };
 const app = document.getElementById("app");
@@ -18,7 +29,7 @@ const MARCAS = [...new Set(COCHES.map((c) => c.marca))].sort().map((m) => [m, m]
 const datosLinea = (c) => `<ul class="tarjeta-datos">${[c.anio, kms(c.km), c.combustible, c.cambio].filter(Boolean).map((x) => `<li>${esc(x)}</li>`).join("")}</ul>`;
 const tarjeta = (c, vt) => `
   <a href="#coche-${c.slug}" class="tarjeta" data-slug="${c.slug}"${vt ? ` style="view-transition-name:c-${COCHES.indexOf(c)}"` : ""}>
-    <div class="tarjeta-foto"><img src="${c.fotos[0]}" alt="${esc(nombre(c))}" loading="lazy">${c.proximamente ? '<span class="sello">Próximamente</span>' : ""}</div>
+    <div class="tarjeta-foto"><img src="${c.fotos[0]}" alt="${esc(nombre(c))}" loading="lazy" onload="this.classList.add('ok')">${c.proximamente ? '<span class="sello">Próximamente</span>' : ""}</div>
     <div class="tarjeta-cuerpo">
       <h3><span>${esc(c.marca)}</span> ${esc(c.modelo)}</h3>
       ${datosLinea(c)}
@@ -90,7 +101,7 @@ function inicio() {
     <div class="rejilla">${recientes.map(tarjeta).join("")}</div>
   </section>
   <section class="premium">
-    <div class="ancho bloque-cab">
+    <div class="ancho bloque-cab revela">
       <div><h2>Selección Premium</h2><p>Audi, BMW, Mercedes-Benz, Volvo y MINI con hasta 24 meses de garantía.</p></div>
       <div class="carrusel-ctl"><button data-carrusel="-1" aria-label="Anteriores">‹</button><button data-carrusel="1" aria-label="Siguientes">›</button></div>
     </div>
@@ -105,21 +116,27 @@ function inicio() {
   </section>
   <section class="ancho bloque">
     <h2>Busca por lo que necesitas</h2>
-    <div class="puertas">${puertas.map((p) => `
+    <div class="puertas revela">${puertas.map((p) => `
       <a href="#${p.k}" class="puerta"><img src="${p.foto}" alt="" loading="lazy">
         <span class="puerta-texto"><strong>${CATS[p.k]}</strong><span>${p.n} vehículos, desde ${euros(p.desde)}</span></span></a>`).join("")}
     </div>
   </section>
-  <section class="confianza"><div class="ancho confianza-in">
-    <h2>Detrás de cada coche hay un taller con más de 60 años</h2>
-    <ul>
+  <section class="confianza"><div class="ancho">
+    <p class="lema" id="lema" aria-label="${LEMA}">${LEMA.split(" ").map((w) => `<span aria-hidden="true">${w}</span>`).join(" ")}</p>
+    <ul class="revela">
       <li><strong>Taller propio</strong>Todos los vehículos pasan por Talleres Juan Cruz antes de anunciarse.</li>
       <li><strong>Garantía de 12 o 24 meses</strong>Cada ficha indica la que corresponde a ese vehículo.</li>
       <li><strong>Entrega en toda Canarias</strong>Te llevamos el coche a tu isla sin coste.</li>
       <li><strong>Fotos reales</strong>Las fotos y los kilómetros son los del vehículo anunciado.</li>
     </ul>
   </div></section>
-  <section class="ancho bloque financia" id="sec-financiacion">
+  <section class="ancho bloque faq">
+    <h2 class="revela">Preguntas frecuentes</h2>
+    <div class="faq-lista">${FAQ.map(([q, a]) => `
+      <details class="revela"><summary>${q}</summary><div class="faq-r"><p>${a || '<span class="pendiente">Respuesta pendiente de confirmar con el concesionario.</span>'}</p></div></details>`).join("")}
+    </div>
+  </section>
+  <section class="ancho bloque financia revela" id="sec-financiacion">
     <div><h2>Financiación a hasta 8 años</h2><p>Nos encargamos de todos los trámites. Dinos qué coche te interesa y te preparamos una simulación sin compromiso.</p></div>
     <div class="financia-acciones">
       <a class="boton" href="${wa("Hola, quiero una simulación de financiación.")}" target="_blank" rel="noreferrer">Pedir simulación por WhatsApp</a>
@@ -293,6 +310,24 @@ function heroAuto() {
     heroIr([...h.querySelectorAll(".hero-slide")].findIndex((x) => x.classList.contains("activo")) + 1);
   }, 5000);
 }
+let obsRev = null;
+function revelar() {
+  if (obsRev) obsRev.disconnect();
+  const els = document.querySelectorAll(".revela");
+  if (SIN_MOV.matches || !("IntersectionObserver" in window)) return els.forEach((e) => e.classList.add("visto"));
+  obsRev = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add("visto"); obsRev.unobserve(e.target); } }), { rootMargin: "0px 0px -12% 0px" });
+  els.forEach((e) => obsRev.observe(e));
+}
+let lemaPend = false;
+function lema() {
+  const el = document.getElementById("lema"); if (!el) return;
+  const w = el.children, r = el.getBoundingClientRect(), vh = innerHeight;
+  // las palabras se encienden mientras el párrafo cruza del 85 % al 35 % de la pantalla
+  const k = SIN_MOV.matches ? 1 : Math.max(0, Math.min(1, (vh * 0.85 - r.top) / (vh * 0.5 + r.height * 0.6)));
+  const n = Math.round(k * w.length);
+  for (let i = 0; i < w.length; i++) w[i].classList.toggle("on", i < n);
+}
+window.addEventListener("scroll", () => { if (lemaPend) return; lemaPend = true; requestAnimationFrame(() => { lemaPend = false; lema(); }); }, { passive: true });
 function navega() {
   const hacer = () => { pinta(conserva); conserva = false; };
   if (document.startViewTransition && !SIN_MOV.matches) document.startViewTransition(hacer); else hacer();
@@ -314,7 +349,7 @@ function pinta(conservaFiltros) {
   // la foto de la tarjeta y la galería de la ficha comparten nombre para que una se convierta en la otra
   if (h.startsWith("coche-")) ultimaFicha = h.slice(6);
   else if (ultimaFicha) { const im = document.querySelector(`[data-slug="${ultimaFicha}"] img`); if (im) im.style.viewTransitionName = "foto"; ultimaFicha = null; }
-  heroAuto();
+  heroAuto(); revelar(); lema();
   if (obs) obs.disconnect();
   const waB = document.getElementById("wa-ficha"), bm = document.getElementById("barra-movil");
   if (waB && bm && "IntersectionObserver" in window) { obs = new IntersectionObserver(([e]) => bm.classList.toggle("visible", !e.isIntersecting && e.boundingClientRect.top < 0)); obs.observe(waB); }

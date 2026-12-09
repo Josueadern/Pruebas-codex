@@ -93,3 +93,45 @@ header { display: contents; }
   .hero-slide, .hero-slide img, .hero-slide .cartel, .tarjeta, .tarjeta-premium img, .barra-movil, .hero-puntos i::after { transition: none !important; }
   .hero-slide img { transform: none; }
 }
+
+/* ===== Segunda tanda: lema, preguntas, apariciones y siluetas ===== */
+.lema { max-width: 24ch; margin-bottom: clamp(2.5rem, 6vw, 4.5rem); font-stretch: 118%; font-weight: 750; font-size: clamp(1.9rem, 1.1rem + 3.4vw, 3.75rem); line-height: 1.1; letter-spacing: -0.015em; text-wrap: balance; }
+.lema span { color: rgb(255 255 255 / .28); transition: color .45s cubic-bezier(.2, .7, .2, 1); }
+.lema span.on { color: #fff; }
+.confianza ul { grid-template-columns: repeat(4, 1fr); }
+
+.faq h2 { margin-bottom: 1.5rem; }
+.faq-lista { max-width: 52rem; border-top: 2px solid var(--asfalto); }
+.faq details { border-bottom: 1px solid var(--linea); }
+.faq summary { display: flex; justify-content: space-between; align-items: center; gap: 1.5rem; padding: 1.1rem 0; font-size: 1.125rem; font-weight: 650; cursor: pointer; list-style: none; }
+.faq summary::-webkit-details-marker { display: none; }
+.faq summary::after { content: ""; flex: none; width: .7rem; height: .7rem; margin-right: .4rem; border-right: 3px solid var(--rotulo); border-bottom: 3px solid var(--rotulo); transform: rotate(45deg); transition: transform .3s cubic-bezier(.2, .7, .2, 1); }
+.faq details[open] summary::after { transform: rotate(-135deg); }
+.faq summary:hover { color: var(--rotulo-osc); }
+.faq-r { padding: 0 2.5rem 1.25rem 0; color: var(--grafito); max-width: 65ch; }
+.faq details[open] .faq-r { animation: sube .35s cubic-bezier(.2, .7, .2, 1); }
+.pendiente { display: inline-block; padding: .15rem .6rem; background: #fff3cd; color: #6b4e00; font-size: .9rem; font-weight: 600; }
+
+.revela { opacity: 0; transform: translateY(1.75rem); transition: opacity .7s cubic-bezier(.2, .7, .2, 1), transform .7s cubic-bezier(.2, .7, .2, 1); }
+.revela.visto { opacity: 1; transform: none; }
+.faq-lista .revela:nth-child(n+2) { transition-delay: .05s; }
+.confianza ul.revela li { opacity: 0; transform: translateY(1rem); transition: opacity .6s, transform .6s cubic-bezier(.2, .7, .2, 1); }
+.confianza ul.revela.visto li { opacity: 1; transform: none; }
+.confianza ul.revela li:nth-child(2) { transition-delay: .1s; } .confianza ul.revela li:nth-child(3) { transition-delay: .2s; } .confianza ul.revela li:nth-child(4) { transition-delay: .3s; }
+
+.boton, .pestanas a, .carrusel-ctl button, .flecha { transition: background-color .2s, color .2s, border-color .2s, transform .12s; }
+.boton:active, .pestanas a:active, .carrusel-ctl button:active { transform: scale(.97); }
+
+@keyframes brillo { to { background-position: -200% 0; } }
+.tarjeta-foto { background: linear-gradient(100deg, #dfe2e4 40%, #f1f3f4 50%, #dfe2e4 60%) 0 0 / 200% 100%; animation: brillo 1.4s linear infinite; }
+.tarjeta-foto:has(img.ok) { animation: none; background: var(--linea); }
+.tarjeta-foto > img:not(.sobre) { opacity: 0; transition: opacity .4s; }
+.tarjeta-foto > img.ok { opacity: 1; }
+
+@media (max-width: 62rem) { .confianza ul { grid-template-columns: 1fr 1fr; } }
+@media (max-width: 40rem) { .confianza ul { grid-template-columns: 1fr; } }
+@media (prefers-reduced-motion: reduce) {
+  .revela, .confianza ul.revela li { opacity: 1; transform: none; transition: none; }
+  .lema span { transition: none; } .tarjeta-foto { animation: none; } .tarjeta-foto > img:not(.sobre) { opacity: 1; transition: none; }
+  .faq details[open] .faq-r { animation: none; }
+}
