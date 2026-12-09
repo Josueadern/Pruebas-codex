@@ -350,8 +350,9 @@ function ficha(c) {
   const waCoche = wa(c.proximamente ? `Hola, he visto en vuestra web que va a llegar un ${nombre(c)}${c.anio ? ` de ${c.anio}` : ""}. Avisadme cuando esté, por favor.` : `Hola, he visto el ${nombre(c)}${c.anio ? ` de ${c.anio}` : ""} en vuestra web y quiero más información.`);
   const pedir = c.proximamente ? "Avísame cuando llegue" : "Preguntar por WhatsApp";
   const claves = [["Año", c.anio], ["Kilómetros", kms(c.km)], ["Combustible", c.combustible], ["Cambio", c.cambio]].filter(([, v]) => v);
-  const esPremium = c.categorias.includes("premium"), giro = c.fotos.slice(0, 6);
-  const vuelta = esPremium && giro.length > 2 ? `
+  // seis fotos repartidas por toda la galería, para que el recorrido pase también por el interior
+  const giro = n >= 6 ? [...Array(6)].map((_, i) => c.fotos[Math.round((i * (n - 1)) / 5)]) : [];
+  const vuelta = giro.length ? `
   <section class="vuelta" id="vuelta" style="--n:${giro.length}">
     <div class="vuelta-escena">
       ${giro.map((f, i) => `<div class="v-capa"${i ? "" : ' style="opacity:1"'}><img src="${f}" alt="${esc(nombre(c))}, foto ${i + 1}"></div>`).join("")}
@@ -361,7 +362,8 @@ function ficha(c) {
         <strong>${euros(c.precio)}</strong>
         <a class="boton boton-wa" target="_blank" rel="noreferrer" href="${waCoche}">${ICO.wa}${pedir}</a>
       </div>
-      <div class="v-rail" aria-hidden="true">${giro.map(() => "<i></i>").join("")}</div>
+      <p class="vuelta-rotulo"><b>Míralo de cerca</b><span id="vuelta-n">1 de ${giro.length}</span></p>
+      <div class="vuelta-barra" aria-hidden="true"><i id="vuelta-i"></i></div>
       <div class="v-pista" aria-hidden="true">Sigue bajando para rodearlo<i></i></div>
     </div>
   </section>` : "";
@@ -377,13 +379,13 @@ function ficha(c) {
           </div>
           ${n > 1 ? `<div class="miniaturas">${c.fotos.map((f, i) => `<button data-foto="${i}" aria-label="Ver foto ${i + 1}" aria-pressed="${i === 0}"><img src="${f}" alt="" loading="lazy"></button>`).join("")}</div>` : ""}
         </div>
-        <section>
+        <section class="revela">
           <h2>Ficha técnica</h2>
           <dl class="tabla">${datos.map(([k, v]) => `<div><dt>${k}</dt><dd>${esc(v)}</dd></div>`).join("")}</dl>
           <p class="nota">Las fotos y los kilómetros son los de este coche, no los de uno parecido.</p>
         </section>
         ${c.precio ? `
-        <section class="calc" id="calc" data-precio="${c.precio}" data-nombre="${esc(nombre(c))}">
+        <section class="calc revela" id="calc" data-precio="${c.precio}" data-nombre="${esc(nombre(c))}">
           <h2>¿Cuánto pagarías al mes?</h2>
           <div class="calc-cuerpo">
             <div class="calc-campos">
@@ -419,7 +421,7 @@ function ficha(c) {
     </div>
   </div>
   ${vuelta}
-  ${parecidos.length ? `<section class="ancho bloque"><div class="bloque-cab"><h2>También te pueden encajar</h2><a class="enlace" href="${hashDe({ ...VACIO, tipo: c.tipo })}">Ver todos los de tipo ${esc(c.tipo)}</a></div><div class="rejilla">${parecidos.map((x) => tarjeta(x)).join("")}</div></section>` : ""}
+  ${parecidos.length ? `<section class="ancho bloque"><div class="bloque-cab"><h2>También te pueden encajar</h2><a class="enlace" href="${hashDe({ ...VACIO, tipo: c.tipo })}">Ver todos los de tipo ${esc(c.tipo)}</a></div><div class="rejilla revela">${parecidos.map((x) => tarjeta(x)).join("")}</div></section>` : ""}
   <div class="barra-movil" id="barra-movil"><div><span>${esc(nombre(c))}</span><strong>${euros(c.precio)}</strong></div><a class="boton boton-wa" target="_blank" rel="noreferrer" href="${waCoche}">${ICO.wa}WhatsApp</a></div>
   <div class="visor" id="visor" role="dialog" aria-modal="true" aria-label="Fotos de ${esc(nombre(c))}" hidden>
     <div class="visor-pista" id="visor-pista">${c.fotos.map((f, i) => `<div><img title="Toca para ampliar" data-src="${f}" alt="${esc(nombre(c))}, foto ${i + 1} de ${n}"></div>`).join("")}</div>
@@ -524,7 +526,9 @@ function viaje() {
 function vuelta() {
   const el = document.getElementById("vuelta"); if (!el || SIN_MOV.matches) return;
   const n = el.querySelectorAll(".v-capa").length, pos = sigue("vuelta", avance(el)) * n * 0.9999;
-  capas(el, pos, 0.08);
+  const [i] = capas(el, pos, 0.08);
+  document.getElementById("vuelta-n").textContent = `${i + 1} de ${n}`;
+  document.getElementById("vuelta-i").style.transform = `scaleX(${pos / n})`;
   el.querySelector(".v-pista").style.opacity = 1 - lim(pos * 3);
 }
 function desfileMide() {

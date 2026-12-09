@@ -699,3 +699,13 @@ mark { display: inline-block; margin: .08em .1em .16em 0; padding: .02em .28em .
 @media (prefers-reduced-motion: reduce) { .confianza { height: auto; } .confianza-escena { position: relative; height: auto; padding-block: var(--hueco); } .pasos li { opacity: 1; transform: none; transition: none; } }
 .ficha-der .ventajas { grid-auto-flow: row; justify-content: stretch; gap: .55rem; } .ficha-der .ventajas li { max-width: none; }
 .sello-fijo { justify-self: start; margin-bottom: 0; }
+
+/* ===== Recorrido de fotos en todas las fichas ===== */
+.vuelta { height: calc((var(--n) * 38 + 100) * 1vh); height: calc((var(--n) * 38 + 100) * 1svh); }
+.vuelta-rotulo { position: absolute; z-index: 4; top: 1rem; left: max(1.25rem, calc((100vw - 78rem) / 2)); display: flex; align-items: center; gap: .75rem; padding: .45rem .9rem; background: #fff; color: var(--asfalto); border-radius: 2rem; font-size: var(--t1); }
+.vuelta-rotulo b { font-weight: 750; } .vuelta-rotulo span { color: var(--grafito); font-variant-numeric: tabular-nums; }
+.vuelta-barra { position: absolute; z-index: 4; left: 0; right: 0; top: 0; height: 5px; background: rgb(255 255 255 / .35); }
+.vuelta-barra i { display: block; height: 100%; background: var(--rotulo); transform: scaleX(0); transform-origin: left; }
+.ficha .revela { transition-duration: .6s; }
+@media (min-width: 62rem) { .vuelta-rotulo { top: 5.5rem; } .vuelta-barra { top: 4.25rem; } }
+@media (prefers-reduced-motion: reduce) { .vuelta-rotulo, .vuelta-barra { display: none; } }
