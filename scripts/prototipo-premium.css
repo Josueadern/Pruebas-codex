@@ -388,3 +388,73 @@ a.cuota { margin-top: .35rem; text-underline-offset: .2em; }
   .compara th, .compara td { min-width: 8.25rem; padding: .6rem .7rem; }
   .compara tbody th, .compara thead th:first-child { width: 5.5rem; }
 }
+
+/* ===== Quinta tanda: color y legibilidad ===== */
+:root { --noche: #101214; --noche-2: #1c1f23; --grafito: #474d54; --wa: #25d366; --ambar: #f5b301; }
+svg.marca { fill: currentColor; stroke: none; }
+
+/* dos negros en toda la web */
+.barra, footer, .premium, .confianza, .nav-movil { background: var(--noche); }
+body.oscuro, .oscuro .resultado-cab, .oscuro .aviso { background: var(--noche); }
+.oscuro main { --acera: var(--noche); --linea: #33383e; --grafito: #b4bac0; color: #f2f3f4; }
+.oscuro .tarjeta, .oscuro .filtros, .oscuro .ficha-der, .oscuro .calc, .oscuro .vacio, .oscuro .mini, .oscuro .compara, .oscuro .compara tbody th, .oscuro .compara thead th:first-child { background: var(--noche-2); }
+.oscuro main select, .oscuro main input:not([type="range"]) { background: #262a2f; border-color: #868d94; }
+.oscuro .calc-resultado, .oscuro .cartel-ficha { background: #0a0b0c; }
+.confianza li, .premium .bloque-cab p, .pie-dir { color: #d3d7da; }
+.premium + .confianza { padding-top: 0; }
+
+/* WhatsApp y redes con su logo y su color */
+.boton { gap: .6rem; }
+.boton-wa, .oscuro .boton-wa { background: var(--wa); border-color: var(--wa); color: #06210f; }
+.boton-wa:hover { background: #1fbd5a; border-color: #1fbd5a; color: #06210f; }
+.nav-movil .nm-wa svg { color: var(--wa); }
+.redes { display: flex; flex-wrap: wrap; gap: .6rem; margin-top: 1.25rem; }
+.red { display: inline-flex; align-items: center; gap: .6rem; min-height: 2.9rem; padding: .3rem 1.1rem .3rem .9rem; border: 1px solid #4a4f55; border-radius: 2rem; background: var(--noche-2); color: #fff; font-weight: 600; text-decoration: none; }
+.red:hover { border-color: #fff; }
+.red-wa svg { color: var(--wa); } .red-fb svg { color: #4a94ff; } .red-ig svg { color: #ff5c8a; }
+.pie-nav { display: flex; flex-wrap: wrap; gap: 0 1.75rem; padding-block: .75rem; border-top: 1px solid #33383e; }
+.pie-nav a { display: inline-flex; align-items: center; min-height: 2.75rem; font-weight: 600; text-decoration: none; }
+.pie-nav a:hover { text-decoration: underline; text-decoration-color: var(--rotulo); text-underline-offset: .25em; }
+.pie-legal { border-top: 1px solid #33383e; color: #b4bac0; }
+.pie-datos dt { color: #b4bac0; }
+
+/* texto encima de fotos: siempre sobre una base oscura */
+.viaje .v-velo { background: linear-gradient(180deg, rgb(8 9 10 / .86) 0%, rgb(8 9 10 / .7) 42%, rgb(8 9 10 / .45) 60%, rgb(8 9 10 / .9) 100%); }
+.vuelta .v-velo { background: linear-gradient(180deg, rgb(8 9 10 / .25) 0%, rgb(8 9 10 / .1) 40%, rgb(8 9 10 / .88) 68%, rgb(8 9 10 / .96) 100%); }
+.v-hero > p { color: #fff; }
+.v-hero .rapidos a { background: rgb(8 9 10 / .8); }
+.tp-texto, .puerta-texto { padding-top: 5rem; background: linear-gradient(transparent, rgb(8 9 10 / .88) 42%, rgb(8 9 10 / .96)); }
+.tp-datos { color: #e3e6e8; }
+.lema span { color: rgb(255 255 255 / .5); }
+.sello, .oscuro .sello { background: var(--ambar); color: #1a1c1f; font-size: .875rem; }
+.oscuro .barra-movil { --asfalto: #1a1c1f; --grafito: #474d54; color: #1a1c1f; }
+
+/* tamaño mínimo de letra: 14 px */
+.garantia, .rotulo-in span, .contador, .mini small, .v-pista, .visor-pista-txt, .lista .sello { font-size: .875rem; }
+.cuota, .tarjeta-datos, .lista .tarjeta-datos { font-size: .9375rem; }
+.barra-movil span { font-size: .875rem; }
+.n-fav { font-size: .8125rem; }
+
+/* el rojo, solo para el rótulo, la acción principal y el cartel de precio */
+.nav-movil, .barra-movil { border-top: 1px solid #33383e; }
+.barra-movil { border-top-color: var(--linea); }
+.filtros { border-top-color: transparent !important; }
+.busca-caja { border-top: 0; }
+.buscador-falso { border-top: 0; border-radius: 4px; }
+.confianza li { border-top-color: #4a4f55; }
+.v-rail i.on { background: #fff; }
+.faq summary::after { border-color: var(--asfalto); }
+.oscuro .catalogo-cab h1::after { display: none; }
+.tp-texto strong::before { background: #fff; }
+.incluye li { background-image: linear-gradient(var(--grafito), var(--grafito)); }
+.desfile-barra i { background: #fff; }
+.oscuro .lista .fav { color: #fff; }
+
+@media (max-width: 62rem) { .nav-movil > * { font-size: .875rem; min-height: 4rem; } body { padding-bottom: calc(4.1rem + env(safe-area-inset-bottom)); } }
+@media (max-width: 40rem) {
+  .barra nav { display: none; }
+  .barra-in { padding-block: .35rem; }
+  .rotulo-in span { font-size: .875rem; }
+}
+.barra { background: #000; }  /* el logo es una imagen con fondo negro */
+.puerta-texto { inset: 0; display: flex; flex-direction: column; justify-content: flex-end; padding-top: 0; background: linear-gradient(transparent 45%, rgb(8 9 10 / .85) 72%, rgb(8 9 10 / .95)); }
