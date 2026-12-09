@@ -17,25 +17,94 @@ const FAQ = [
   ["¿Puedo reservar un coche que sale como «Próximamente»?", ""],
   ["¿Qué documentación necesito para comprar o financiar?", ""],
 ];
-const VACIO = { marca: "", categoria: "", max: "", combustible: "", cambio: "", kmMax: "", orden: "recientes" };
+const VACIO = { q: "", marca: "", categoria: "", tipo: "", max: "", cuota: "", combustible: "", cambio: "", kmMax: "", anio: "", plazas: "", disp: "", orden: "recientes" };
 let F = { ...VACIO };
 const app = document.getElementById("app");
 
+// Memoria del visitante (favoritos, vistos, vista elegida). Si el navegador no deja guardar, dura lo que la visita.
+const mem = {};
+const lee = (k, def) => { try { const v = localStorage.getItem("eca-" + k); return v ? JSON.parse(v) : mem[k] ?? def; } catch { return mem[k] ?? def; } };
+const guarda = (k, v) => { mem[k] = v; try { localStorage.setItem("eca-" + k, JSON.stringify(v)); } catch {} };
+const existe = (l) => l.map((s) => COCHES.find((c) => c.slug === s)).filter(Boolean);
+const favs = () => existe(lee("favs", [])), vistos = () => existe(lee("vistos", []));
+const esFav = (c) => lee("favs", []).includes(c.slug);
+
+// Cuota orientativa: 20 % de entrada, 96 meses, interés de ejemplo
+const TIN = 8.99, MESES = 96;
+const cuotaDe = (c) => { if (!c.precio) return null; const i = TIN / 1200, imp = c.precio * 0.8; return Math.round((imp * i) / (1 - Math.pow(1 + i, -MESES))); };
+
+const plano = (s) => String(s ?? "").toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "");
+const slug = (s) => plano(s).replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+// Texto en el que se busca cada coche
+COCHES.forEach((c) => {
+  c._t = plano([c.marca, c.modelo, c.tipo, c.combustible, c.cambio, c.color, c.anio, c.categorias.join(" "), c.plazas ? c.plazas + "plazas" : "",
+    c.tipo === "SUV" ? "todoterreno 4x4" : "", c.tipo.startsWith("Furgoneta") ? "furgon van" : "", c.cambio === "Automático" ? "automatica" : "", c.proximamente ? "proximamente" : "disponible"].join(" ")).split(/[^a-z0-9]+/);
+});
+function coincide(c, q) {
+  const pal = plano(q).replace(/(\d+)\s*plazas?/g, "$1plazas").replace(/(\d)[.\s](\d{3})\b/g, "$1$2").split(/[^a-z0-9]+/).filter((w) => w && !["de", "con", "y", "o", "el", "la", "un", "una", "euros", "hasta", "menos"].includes(w));
+  return pal.every((w) => (/^\d{4,6}$/.test(w) && +w >= 3000 ? (c.precio ?? Infinity) <= +w : c._t.some((t) => t.startsWith(w))));
+}
+
 const opciones = (lista, sel, primera) =>
   `<option value="">${primera}</option>` + lista.map(([v, t]) => `<option value="${esc(v)}"${String(sel) === String(v) ? " selected" : ""}>${esc(t)}</option>`).join("");
-const PRECIOS = [10000, 15000, 20000, 30000, 40000, 50000].map((p) => [p, euros(p)]);
-const MARCAS = [...new Set(COCHES.map((c) => c.marca))].sort().map((m) => [m, m]);
+const par = (l) => l.map((x) => [x, x]);
+const OPC = {
+  marca: par([...new Set(COCHES.map((c) => c.marca))].sort()),
+  tipo: par([...new Set(COCHES.map((c) => c.tipo))].sort()),
+  max: [10000, 15000, 20000, 30000, 40000, 50000].map((p) => [p, "Hasta " + euros(p)]),
+  cuota: [150, 200, 300, 400, 500].map((p) => [p, `Hasta ${p} € al mes`]),
+  combustible: par(["Diésel", "Gasolina", "Híbrido"]),
+  cambio: par(["Manual", "Automático"]),
+  kmMax: [25000, 50000, 75000, 100000, 150000].map((k) => [k, "Hasta " + miles(k) + " km"]),
+  anio: [2018, 2020, 2021, 2022, 2023].map((a) => [a, "Desde " + a]),
+  plazas: [["2", "2 o 3 plazas"], ["5", "5 plazas"], ["7", "7 plazas o más"]],
+};
+const CAMPOS = { marca: "Marca", tipo: "Tipo de vehículo", max: "Precio", cuota: "Cuota mensual", combustible: "Combustible", cambio: "Cambio", kmMax: "Kilómetros", anio: "Año", plazas: "Plazas" };
+const ORDENES = [["recientes", "Más recientes"], ["barato", "Precio, de menor a mayor"], ["caro", "Precio, de mayor a menor"], ["km", "Menos kilómetros"], ["nuevo", "Año más reciente"]];
+const etiqueta = (k) => (k === "q" ? `«${F.q}»` : k === "disp" ? "Solo disponibles" : (OPC[k].find(([v]) => String(v) === String(F[k])) || [0, F[k]])[1]);
+const activos = () => Object.keys(VACIO).filter((k) => !["orden", "categoria"].includes(k) && F[k]);
 
+// Los filtros viajan en la dirección para poder compartir una búsqueda: #coches--marca-bmw--max-20000
+const CLAVE = { q: "q", marca: "marca", tipo: "tipo", max: "max", cuota: "cuota", combustible: "comb", cambio: "cambio", kmMax: "km", anio: "anio", plazas: "plazas", disp: "disp", orden: "orden" };
+const hashDe = (f) => "#" + [f.categoria || "coches", ...Object.keys(CLAVE).filter((k) => f[k] && !(k === "orden" && f[k] === "recientes")).map((k) => `${CLAVE[k]}-${slug(f[k])}`)].join("--");
+function leeHash(h) {
+  const [base, ...resto] = h.split("--"), f = { ...VACIO, categoria: CATS[base] ? base : "" };
+  resto.forEach((p) => {
+    const i = p.indexOf("-"), k = Object.keys(CLAVE).find((x) => CLAVE[x] === p.slice(0, i)), v = p.slice(i + 1); if (!k || !v) return;
+    if (k === "q") f.q = v.replace(/-/g, " "); else if (k === "disp") f.disp = "1";
+    else if (k === "orden") f.orden = ORDENES.some(([o]) => o === v) ? v : "recientes";
+    else { const o = OPC[k].find(([x]) => slug(x) === v); if (o) f[k] = String(o[0]); }
+  });
+  return f;
+}
+
+const ICO = {
+  lupa: '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5"/></svg>',
+  coche: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 16v-3l2-5.5A2 2 0 0 1 7 6h10a2 2 0 0 1 2 1.5l2 5.5v3M3 13h18M3 16h18v2H3zM7 18v1M17 18v1"/></svg>',
+  cora: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20s-7.5-4.6-7.5-10.2A4.3 4.3 0 0 1 12 7.3a4.3 4.3 0 0 1 7.5 2.5C19.500 15.400 12 20 12 20z"/></svg>',
+  tel: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h3l2 5-2.5 1.500a12 12 0 0 0 6 6L16 13l5 2v3a3 3 0 0 1-3 3A15 15 0 0 1 3 6a3 3 0 0 1 3-3z"/></svg>',
+  wa: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l1.300-4A8 8 0 1 1 8 18.700z"/></svg>',
+  filtro: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M7 12h10M10 17h4"/></svg>',
+  rejilla: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h16v7H4zM4 14h16v6H4z"/></svg>',
+  lista: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h5v5H4zM4 14h5v5H4zM12 6h8M12 9h5M12 15h8M12 18h5"/></svg>',
+};
+const botonFav = (c, texto) => `<button class="fav${texto ? " fav-texto" : ""}" data-fav="${c.slug}" aria-pressed="${esFav(c)}" aria-label="Guardar ${esc(nombre(c))} en favoritos">${ICO.cora}${texto ? `<span>${esFav(c) ? "Guardado" : "Guardar"}</span>` : ""}</button>`;
 const datosLinea = (c) => `<ul class="tarjeta-datos">${[c.anio, kms(c.km), c.combustible, c.cambio].filter(Boolean).map((x) => `<li>${esc(x)}</li>`).join("")}</ul>`;
 const tarjeta = (c, vt) => `
-  <a href="#coche-${c.slug}" class="tarjeta" data-slug="${c.slug}"${vt ? ` style="view-transition-name:c-${COCHES.indexOf(c)}"` : ""}>
-    <div class="tarjeta-foto"><img src="${c.fotos[0]}" alt="${esc(nombre(c))}" loading="lazy" onload="this.classList.add('ok')">${c.proximamente ? '<span class="sello">Próximamente</span>' : ""}</div>
-    <div class="tarjeta-cuerpo">
-      <h3><span>${esc(c.marca)}</span> ${esc(c.modelo)}</h3>
-      ${datosLinea(c)}
-      <div class="tarjeta-pie"><strong class="precio">${euros(c.precio)}</strong>${c.garantiaMeses ? `<span class="garantia">${c.garantiaMeses} meses de garantía</span>` : ""}</div>
-    </div>
-  </a>`;
+  <div class="tarjeta"${vt ? ` style="view-transition-name:c-${COCHES.indexOf(c)}"` : ""}>
+    <a href="#coche-${c.slug}" class="tarjeta-enlace" data-slug="${c.slug}">
+      <div class="tarjeta-foto"><img src="${c.fotos[0]}" alt="${esc(nombre(c))}" loading="lazy" onload="this.classList.add('ok')">${c.proximamente ? '<span class="sello">Próximamente</span>' : ""}</div>
+      <div class="tarjeta-cuerpo">
+        <h3><span>${esc(c.marca)}</span> ${esc(c.modelo)}</h3>
+        ${datosLinea(c)}
+        <div class="tarjeta-pie"><div><strong class="precio">${euros(c.precio)}</strong>${c.precio ? `<span class="cuota">o desde ${miles(cuotaDe(c))} € al mes</span>` : ""}</div>${c.garantiaMeses ? `<span class="garantia">${c.garantiaMeses} meses de garantía</span>` : ""}</div>
+      </div>
+    </a>
+    ${botonFav(c)}
+  </div>`;
+const mini = (c) => `<a href="#coche-${c.slug}" class="mini"><img src="${c.fotos[0]}" alt="" loading="lazy"><span><b>${esc(c.marca)}</b> ${esc(c.modelo)}<small>${[c.anio, kms(c.km)].filter(Boolean).join(", ")}</small></span><strong>${euros(c.precio)}</strong></a>`;
+const RAPIDOS = [["Hasta 15.000 €", { max: "15000" }], ["Automáticos", { cambio: "Automático" }], ["SUV", { tipo: "SUV" }], ["Furgonetas", { categoria: "furgonetas" }], ["Premium", { categoria: "premium" }], ["Híbridos", { combustible: "Híbrido" }], ["7 plazas o más", { plazas: "7" }]];
+const rapidos = () => `<div class="rapidos" role="group" aria-label="Búsquedas rápidas">${RAPIDOS.map(([t, f]) => `<a href="${hashDe({ ...VACIO, ...f })}">${t}</a>`).join("")}</div>`;
 
 const cabecera = () => `
   <header>
@@ -43,11 +112,28 @@ const cabecera = () => `
     <div class="barra"><div class="ancho barra-in">
       <a href="#inicio" class="logo" aria-label="Enrique Cruz Automóviles, inicio"><img src="logo.jpg" alt="Enrique Cruz Automóviles" width="300" height="118"></a>
       <nav aria-label="Principal">
+        <button class="nav-buscar" data-busca>${ICO.lupa}Buscar</button>
         <a href="#coches">Todos los coches</a><a href="#premium">Premium</a><a href="#furgonetas">Furgonetas</a>
-        <a href="#financiacion">Financiación</a><a href="#contacto">Dónde estamos</a>
+        <a href="#favoritos">Favoritos<b class="n-fav" data-nfav></b></a><a href="#financiacion">Financiación</a><a href="#contacto">Dónde estamos</a>
       </nav>
     </div></div>
   </header>`;
+const navMovil = () => `
+  <nav class="nav-movil" aria-label="Accesos rápidos">
+    <button data-busca>${ICO.lupa}<span>Buscar</span></button>
+    <a href="#coches">${ICO.coche}<span>Coches</span></a>
+    <a href="#favoritos">${ICO.cora}<span>Favoritos<b class="n-fav" data-nfav></b></span></a>
+    <a href="tel:+34618300448">${ICO.tel}<span>Llamar</span></a>
+    <a href="${wa("Hola, quiero información sobre vuestros coches.")}" target="_blank" rel="noreferrer">${ICO.wa}<span>WhatsApp</span></a>
+  </nav>
+  <div class="busca" id="busca" role="dialog" aria-modal="true" aria-label="Buscar coche" hidden>
+    <div class="busca-caja">
+      <form id="busca-form" role="search"><label class="solo-lector" for="busca-q">Buscar coche</label>
+        <input id="busca-q" type="search" placeholder="Marca, modelo o tipo: «bmw automático», «9 plazas»" autocomplete="off" enterkeyhint="search">
+        <button type="button" class="busca-cerrar" data-busca-cerrar aria-label="Cerrar búsqueda">×</button></form>
+      <div id="busca-res"></div>
+    </div>
+  </div>`;
 
 const pie = () => `
   <footer id="pie-contacto">
@@ -70,7 +156,7 @@ const pie = () => `
 function inicio() {
   const busca = (k) => COCHES.find((c) => c.slug.includes(k));
   const fachada = busca("clase-g") || COCHES[0];
-  const paradas = [["Más de 60 años de taller propio", "serie-3-330"], ["Hasta 24 meses de garantía", "xc90"], ["Entrega gratuita en todas las islas", "mini-cooper"], ["Financiación a tu medida, hasta 8 años", "audi-a6"]]
+  const paradas = [["Revisados en taller propio, con hasta 24 meses de garantía", "serie-3-330"], ["Entrega gratuita en todas las islas", "xc90"]]
     .map(([f, k]) => [f, busca(k)]).filter(([, c]) => c);
   const recientes = COCHES.filter((c) => !c.proximamente && !c.categorias.includes("premium")).slice(0, 4);
   const premium = COCHES.filter((c) => c.categorias.includes("premium") && !c.proximamente);
@@ -88,11 +174,8 @@ function inicio() {
       <div class="v-hero" id="v-hero">
         <h1>Coches revisados en nuestro taller antes de salir a la venta</h1>
         <p>${COCHES.length} coches y furgonetas en La Laguna, con hasta 24 meses de garantía y entrega gratuita en todas las Islas Canarias.</p>
-        <form class="buscador" id="buscador">
-          <label>Marca<select name="marca">${opciones(MARCAS, "", "Todas")}</select></label>
-          <label>Precio hasta<select name="max">${opciones(PRECIOS, "", "Sin límite")}</select></label>
-          <button class="boton">Ver coches</button>
-        </form>
+        <button class="buscador-falso" data-busca>${ICO.lupa}<span>¿Qué coche buscas?</span><b>Buscar</b></button>
+        ${rapidos()}
       </div>
       ${paradas.map(([frase, c], i) => `
       <div class="v-parada" data-i="${i + 1}">
@@ -103,9 +186,10 @@ function inicio() {
       <div class="v-pista" id="v-pista" aria-hidden="true">Baja para entrar<i></i></div>
     </div>
   </section>
+  ${vistos().length ? `<section class="ancho bloque bloque-vistos"><h2>Vistos recientemente</h2><div class="fila-mini">${vistos().slice(0, 6).map(mini).join("")}</div></section>` : ""}
   <section class="ancho bloque">
     <div class="bloque-cab"><h2>Recién llegados</h2><a href="#coches" class="enlace">Ver los ${COCHES.length} coches</a></div>
-    <div class="rejilla">${recientes.map(tarjeta).join("")}</div>
+    <div class="rejilla">${recientes.map((c) => tarjeta(c)).join("")}</div>
   </section>
   <section class="premium desfile" id="desfile"><div class="desfile-escena">
     <div class="ancho bloque-cab">
@@ -152,54 +236,89 @@ function inicio() {
   </section>`;
 }
 
+const PRUEBAS = {
+  q: (c) => coincide(c, F.q), marca: (c) => c.marca === F.marca, categoria: (c) => c.categorias.includes(F.categoria), tipo: (c) => c.tipo === F.tipo,
+  max: (c) => (c.precio ?? Infinity) <= +F.max, cuota: (c) => (cuotaDe(c) ?? Infinity) <= +F.cuota, combustible: (c) => (c.combustible || "").startsWith(F.combustible),
+  cambio: (c) => c.cambio === F.cambio, kmMax: (c) => (c.km ?? Infinity) <= +F.kmMax, anio: (c) => (c.anio ?? 0) >= +F.anio,
+  plazas: (c) => (F.plazas === "2" ? c.plazas <= 3 : F.plazas === "5" ? c.plazas === 5 : c.plazas >= 7) && c.plazas != null, disp: (c) => !c.proximamente,
+};
+const POR = {
+  recientes: (a, b) => a.proximamente - b.proximamente || b.fecha.localeCompare(a.fecha), barato: (a, b) => (a.precio ?? Infinity) - (b.precio ?? Infinity),
+  caro: (a, b) => (b.precio ?? 0) - (a.precio ?? 0), km: (a, b) => (a.km ?? Infinity) - (b.km ?? Infinity), nuevo: (a, b) => (b.anio ?? 0) - (a.anio ?? 0),
+};
 function filtrados() {
-  const r = COCHES.filter((c) =>
-    (!F.marca || c.marca === F.marca) && (!F.categoria || c.categorias.includes(F.categoria)) &&
-    (!F.max || (c.precio ?? Infinity) <= +F.max) && (!F.combustible || c.combustible === F.combustible) &&
-    (!F.cambio || c.cambio === F.cambio) && (!F.kmMax || (c.km ?? Infinity) <= +F.kmMax));
-  const por = {
-    recientes: (a, b) => b.fecha.localeCompare(a.fecha), barato: (a, b) => (a.precio ?? Infinity) - (b.precio ?? Infinity),
-    caro: (a, b) => (b.precio ?? 0) - (a.precio ?? 0), km: (a, b) => (a.km ?? Infinity) - (b.km ?? Infinity), nuevo: (a, b) => (b.anio ?? 0) - (a.anio ?? 0),
-  };
-  return r.sort(por[F.orden]);
+  const ks = Object.keys(PRUEBAS).filter((k) => F[k]);
+  return COCHES.filter((c) => ks.every((k) => PRUEBAS[k](c))).sort(POR[F.orden]);
 }
+// Si nada cumple todo, los que cumplen más condiciones
+function parecidosA() {
+  const ks = Object.keys(PRUEBAS).filter((k) => F[k]);
+  return COCHES.map((c) => [ks.filter((k) => PRUEBAS[k](c)).length, c]).filter(([n]) => n).sort((a, b) => b[0] - a[0] || POR.recientes(a[1], b[1])).slice(0, 4).map(([, c]) => c);
+}
+const vistaLista = () => lee("vista", innerWidth < 640 ? "lista" : "rejilla") === "lista";
 function resultado(animar) {
   if (animar && document.startViewTransition && !SIN_MOV.matches) return document.startViewTransition(() => resultado(false));
-  const l = filtrados();
-  const activos = Object.keys(VACIO).filter((k) => k !== "orden" && F[k]).length;
-  const q = document.getElementById("quitar"); if (q) { q.hidden = !activos; q.textContent = `Quitar filtros (${activos})`; }
-  document.getElementById("cuenta").textContent = l.length === 1 ? "1 coche" : `${l.length} coches`;
-  document.getElementById("lista").innerHTML = l.length
-    ? `<div class="rejilla">${l.map((c) => tarjeta(c, true)).join("")}</div>`
-    : `<div class="vacio"><p>Ningún coche cumple todos esos filtros ahora mismo.</p><button class="boton" data-quitar>Quitar filtros</button></div>`;
+  const l = filtrados(), act = activos(), n = l.length === 1 ? "1 coche" : `${l.length} coches`;
+  document.getElementById("cuenta").textContent = n;
+  document.getElementById("ver-n").textContent = l.length ? `Ver ${n}` : "Ningún coche: cambia algún filtro";
+  document.getElementById("n-filtros").textContent = act.length ? ` (${act.length})` : "";
+  document.getElementById("chips").innerHTML = act.map((k) => `<button data-fuera="${k}" aria-label="Quitar filtro ${esc(etiqueta(k))}">${esc(etiqueta(k))}<i aria-hidden="true">×</i></button>`).join("") + (act.length > 1 ? `<button class="quitar" data-quitar>Quitar todos</button>` : "");
+  document.querySelectorAll(".pestanas a").forEach((a) => (a.href = hashDe({ ...F, categoria: a.dataset.cat })));
+  document.querySelectorAll("[data-vista]").forEach((b) => b.setAttribute("aria-pressed", (b.dataset.vista === "lista") === vistaLista()));
+  const rej = (cs, vt) => `<div class="rejilla${vistaLista() ? " lista" : ""}">${cs.map((c) => tarjeta(c, vt)).join("")}</div>`;
+  const par = l.length ? [] : parecidosA();
+  document.getElementById("lista").innerHTML = l.length ? rej(l, true)
+    : `<div class="vacio"><p><b>Ningún coche cumple todo a la vez.</b> Quita alguna condición${par.length ? " o mira los que más se acercan" : ""}.</p><button class="boton" data-quitar>Quitar filtros</button></div>
+       ${par.length ? `<h2 class="cerca">Los que más se acercan</h2>${rej(par)}` : ""}`;
+  try { history.replaceState(null, "", hashDe(F)); } catch {}
 }
 function catalogo() {
-  const comb = [...new Set(COCHES.map((c) => c.combustible).filter(Boolean))].sort().map((x) => [x, x]);
-  const KM = [25000, 50000, 75000, 100000, 150000].map((k) => [k, miles(k) + " km"]);
-  const pest = (k, t) => `<a href="#${k || "coches"}" role="button" aria-pressed="${F.categoria === k}">${t}</a>`;
+  const pest = (k, t) => `<a href="#" data-cat="${k}" role="button" aria-pressed="${F.categoria === k}">${t}</a>`;
   return `
   <div class="ancho catalogo">
     <div class="catalogo-cab">
       <h1>${F.categoria ? CATS[F.categoria] : "Todos los coches"}</h1>
-      <div class="pestanas" role="group" aria-label="Tipo de vehículo">${pest("", "Todos")}${Object.entries(CATS).map(([k, v]) => pest(k, v)).join("")}</div>
+      <div class="pestanas" role="group" aria-label="Categoría">${pest("", "Todos")}${Object.entries(CATS).map(([k, v]) => pest(k, v)).join("")}</div>
     </div>
     <div class="catalogo-cuerpo">
+      <div class="velo-filtros" data-cierra-filtros></div>
       <aside class="filtros" aria-label="Filtros" id="filtros">
-        <label>Marca<select name="marca">${opciones(MARCAS, F.marca, "Todas")}</select></label>
-        <label>Precio hasta<select name="max">${opciones(PRECIOS, F.max, "Sin límite")}</select></label>
-        <label>Kilómetros hasta<select name="kmMax">${opciones(KM, F.kmMax, "Sin límite")}</select></label>
-        <label>Combustible<select name="combustible">${opciones(comb, F.combustible, "Todos")}</select></label>
-        <label>Cambio<select name="cambio">${opciones([["Manual", "Manual"], ["Automático", "Automático"]], F.cambio, "Todos")}</select></label>
-        <button class="quitar" id="quitar" data-quitar hidden></button>
+        <div class="filtros-cab"><h2>Filtros</h2><button data-cierra-filtros aria-label="Cerrar filtros">×</button></div>
+        <label>Buscar<input type="search" name="q" value="${esc(F.q)}" placeholder="Marca, modelo…" autocomplete="off"></label>
+        ${Object.keys(CAMPOS).map((k) => `<label>${CAMPOS[k]}<select name="${k}">${opciones(OPC[k], F[k], k === "marca" ? "Todas" : "Cualquiera")}</select></label>`).join("")}
+        <label class="casilla"><input type="checkbox" name="disp"${F.disp ? " checked" : ""}>Solo disponibles ya</label>
+        <div class="filtros-pie"><button class="boton ancho-total" id="ver-n" data-cierra-filtros></button></div>
       </aside>
       <div>
         <div class="resultado-cab">
+          <button class="boton boton-2 abre-filtros" data-abre-filtros>${ICO.filtro}Filtrar<span id="n-filtros"></span></button>
           <p id="cuenta" aria-live="polite"></p>
-          <label class="orden">Ordenar por<select name="orden" id="orden">${[["recientes", "Más recientes"], ["barato", "Precio, de menor a mayor"], ["caro", "Precio, de mayor a menor"], ["km", "Menos kilómetros"], ["nuevo", "Año más reciente"]].map(([v, t]) => `<option value="${v}"${F.orden === v ? " selected" : ""}>${t}</option>`).join("")}</select></label>
+          <label class="orden"><span>Ordenar por</span><select name="orden" id="orden">${ORDENES.map(([v, t]) => `<option value="${v}"${F.orden === v ? " selected" : ""}>${t}</option>`).join("")}</select></label>
+          <div class="vistas" role="group" aria-label="Vista"><button data-vista="rejilla" aria-label="Fotos grandes">${ICO.rejilla}</button><button data-vista="lista" aria-label="Lista compacta">${ICO.lista}</button></div>
         </div>
+        <div class="chips" id="chips"></div>
         <div id="lista"></div>
+        <p class="nota">Cuotas orientativas con un ${String(TIN).replace(".", ",")} % de interés de ejemplo, 20 % de entrada y ${MESES} meses. La cuota real la confirma la financiera.</p>
       </div>
     </div>
+  </div>`;
+}
+function favoritos() {
+  const l = favs(), cmp = l.slice(0, 4);
+  const filas = [["Precio", (c) => euros(c.precio)], ["Cuota orientativa", (c) => (c.precio ? `${miles(cuotaDe(c))} € al mes` : "")], ["Año", (c) => c.anio], ["Kilómetros", (c) => kms(c.km)], ["Combustible", (c) => c.combustible],
+    ["Cambio", (c) => c.cambio], ["Potencia", (c) => c.potencia && `${c.potencia} CV`], ["Tipo", (c) => c.tipo], ["Plazas", (c) => c.plazas], ["Garantía", (c) => c.garantiaMeses && `${c.garantiaMeses} meses`]];
+  return `
+  <div class="ancho catalogo">
+    <div class="catalogo-cab"><h1>Tus favoritos</h1></div>
+    ${l.length ? `<div class="rejilla">${l.map((c) => tarjeta(c)).join("")}</div>` : `<div class="vacio"><p>Todavía no has guardado ningún coche. Toca el corazón de un coche para tenerlo aquí y compararlo con otros.</p><a class="boton" href="#coches">Ver todos los coches</a></div>`}
+    ${cmp.length > 1 ? `
+    <section class="bloque"><h2>Compáralos</h2>
+      <div class="compara" tabindex="0" role="region" aria-label="Comparación de favoritos"><table>
+        <thead><tr><th></th>${cmp.map((c) => `<th><a href="#coche-${c.slug}"><img src="${c.fotos[0]}" alt="" loading="lazy"><b>${esc(c.marca)}</b> ${esc(c.modelo)}</a></th>`).join("")}</tr></thead>
+        <tbody>${filas.map(([t, f]) => `<tr><th>${t}</th>${cmp.map((c) => `<td>${esc(f(c) || "Sin dato")}</td>`).join("")}</tr>`).join("")}</tbody>
+      </table></div>
+      ${l.length > 4 ? '<p class="nota">Se comparan los cuatro primeros. Quita alguno de favoritos para ver otros.</p>' : ""}
+    </section>` : l.length === 1 ? '<p class="nota">Guarda otro coche y aquí verás los dos comparados dato a dato.</p>' : ""}
   </div>`;
 }
 
@@ -208,8 +327,8 @@ function ficha(c) {
   const datos = [["Año", c.anio], ["Kilómetros", kms(c.km)], ["Combustible", c.combustible], ["Cambio", c.cambio],
     ["Potencia", c.potencia && `${c.potencia} CV`], ["Cilindrada", c.cilindrada && `${miles(c.cilindrada)} cc`], ["Caja de cambios", c.caja],
     ["Tracción", c.traccion], ["Color", c.color], ["Puertas", c.puertas], ["Plazas", c.plazas], ["Garantía", c.garantiaMeses && `${c.garantiaMeses} meses`]].filter(([, v]) => v);
-  const parecidos = COCHES.filter((x) => x.slug !== c.slug && (cat ? x.categorias.includes(cat) : true))
-    .sort((a, b) => Math.abs((a.precio ?? 0) - (c.precio ?? 0)) - Math.abs((b.precio ?? 0) - (c.precio ?? 0))).slice(0, 3);
+  const lejos = (x) => Math.abs((x.precio ?? 0) - (c.precio ?? 0)) + (x.tipo === c.tipo ? 0 : 8000) + (x.categorias.includes(cat) ? 0 : 4000);
+  const parecidos = COCHES.filter((x) => x.slug !== c.slug).sort((a, b) => lejos(a) - lejos(b)).slice(0, 4);
   const n = c.fotos.length;
   const waCoche = wa(`Hola, he visto el ${nombre(c)}${c.anio ? ` de ${c.anio}` : ""} en vuestra web y quiero más información.`);
   const esPremium = c.categorias.includes("premium"), giro = c.fotos.slice(0, 6);
@@ -224,10 +343,10 @@ function ficha(c) {
         <a class="boton" target="_blank" rel="noreferrer" href="${waCoche}">Preguntar por WhatsApp</a>
       </div>
       <div class="v-rail" aria-hidden="true">${giro.map(() => "<i></i>").join("")}</div>
-      <div class="v-pista" aria-hidden="true">Baja para rodearlo<i></i></div>
+      <div class="v-pista" aria-hidden="true">Sigue bajando para rodearlo<i></i></div>
     </div>
   </section>` : "";
-  return `${vuelta}
+  return `
   <div class="ancho ficha">
     <nav class="migas" aria-label="Estás en"><a href="#coches">Todos los coches</a>${cat ? `<a href="#${cat}">${CATS[cat]}</a>` : ""}<span aria-current="page">${esc(nombre(c))}</span></nav>
     <div class="ficha-cuerpo">
@@ -250,8 +369,8 @@ function ficha(c) {
           <div class="calc-cuerpo">
             <div class="calc-campos">
               <label>Entrada: <b id="c-entrada-t"></b><input type="range" id="c-entrada" min="0" max="${Math.floor((c.precio * 0.8) / 500) * 500}" step="500" value="${Math.round((c.precio * 0.2) / 500) * 500}"></label>
-              <label>Plazo<select id="c-meses">${[24, 36, 48, 60, 72, 84, 96].map((m) => `<option value="${m}"${m === 72 ? " selected" : ""}>${m} meses (${m / 12} años)</option>`).join("")}</select></label>
-              <label>Interés anual de ejemplo (%)<input type="number" id="c-tin" min="0" max="20" step="0.01" value="8.99"></label>
+              <label>Plazo<select id="c-meses">${[24, 36, 48, 60, 72, 84, 96].map((m) => `<option value="${m}"${m === MESES ? " selected" : ""}>${m} meses (${m / 12} años)</option>`).join("")}</select></label>
+              <label>Interés anual de ejemplo (%)<input type="number" id="c-tin" min="0" max="20" step="0.01" value="${TIN}"></label>
             </div>
             <div class="calc-resultado" aria-live="polite"><span>Cuota aproximada</span><strong id="c-cuota"></strong><span id="c-detalle"></span></div>
           </div>
@@ -262,9 +381,10 @@ function ficha(c) {
         ${c.proximamente ? '<span class="sello sello-fijo">Próximamente</span>' : ""}
         <h1><span>${esc(c.marca)}</span> ${esc(c.modelo)}</h1>
         ${datosLinea(c)}
-        <div class="cartel cartel-ficha"><span class="cartel-nombre">Precio al contado o financiado</span><strong>${euros(c.precio)}</strong></div>
+        <div class="cartel cartel-ficha"><span class="cartel-nombre">Precio al contado o financiado</span><strong>${euros(c.precio)}</strong>${c.precio ? `<a href="#calc" data-baja="calc" class="cuota">o desde ${miles(cuotaDe(c))} € al mes. Calcula tu cuota</a>` : ""}</div>
         <a class="boton ancho-total" id="wa-ficha" target="_blank" rel="noreferrer" href="${waCoche}">Preguntar por WhatsApp</a>
         <a class="boton boton-2 ancho-total" href="tel:+34618300448">Llamar al ${TEL}</a>
+        ${botonFav(c, true)}
         <ul class="incluye">${c.garantiaMeses ? `<li>${c.garantiaMeses} meses de garantía</li>` : ""}<li>Revisado en Talleres Juan Cruz</li><li>Entrega gratuita en toda Canarias</li><li>Puedes probarlo sin compromiso</li></ul>
         <form class="interes" id="interes">
           <h2>¿Prefieres que te llamemos?</h2>
@@ -274,14 +394,15 @@ function ficha(c) {
         </form>
       </aside>
     </div>
-    ${parecidos.length ? `<section class="bloque"><h2>Otros coches parecidos</h2><div class="rejilla">${parecidos.map((x) => tarjeta(x)).join("")}</div></section>` : ""}
   </div>
+  ${vuelta}
+  ${parecidos.length ? `<section class="ancho bloque"><div class="bloque-cab"><h2>Coches parecidos</h2><a class="enlace" href="${hashDe({ ...VACIO, tipo: c.tipo })}">Ver todos los de tipo ${esc(c.tipo)}</a></div><div class="rejilla">${parecidos.map((x) => tarjeta(x)).join("")}</div></section>` : ""}
   <div class="barra-movil" id="barra-movil"><div><span>${esc(nombre(c))}</span><strong>${euros(c.precio)}</strong></div><a class="boton" target="_blank" rel="noreferrer" href="${waCoche}">WhatsApp</a></div>
   <div class="visor" id="visor" role="dialog" aria-modal="true" aria-label="Fotos de ${esc(nombre(c))}" hidden>
-    <div class="visor-pista" id="visor-pista">${c.fotos.map((f, i) => `<div><img data-src="${f}" alt="${esc(nombre(c))}, foto ${i + 1} de ${n}"></div>`).join("")}</div>
+    <div class="visor-pista" id="visor-pista">${c.fotos.map((f, i) => `<div><img title="Toca para ampliar" data-src="${f}" alt="${esc(nombre(c))}, foto ${i + 1} de ${n}"></div>`).join("")}</div>
     <button class="visor-cerrar" data-cerrar aria-label="Cerrar fotos">×</button>
     ${n > 1 ? `<button class="flecha flecha-izq" data-visor="-1" aria-label="Foto anterior">‹</button><button class="flecha flecha-der" data-visor="1" aria-label="Foto siguiente">›</button>` : ""}
-    <span class="contador" id="visor-contador"></span>
+    <span class="contador" id="visor-contador"></span><span class="visor-pista-txt" aria-hidden="true">Toca la foto para ampliarla</span>
   </div>`;
 }
 
@@ -393,57 +514,72 @@ function lema() {
 }
 window.addEventListener("scroll", () => { if (lemaPend) return; lemaPend = true; requestAnimationFrame(() => { lemaPend = false; alScroll(); }); }, { passive: true });
 function navega() {
-  const hacer = () => { pinta(conserva); conserva = false; };
+  const hacer = () => pinta();
   if (document.startViewTransition && !SIN_MOV.matches) document.startViewTransition(hacer); else hacer();
 }
-function pinta(conservaFiltros) {
+function pinta() {
   const h = (location.hash || "#inicio").slice(1);
-  let cuerpo, ancla = null;
+  let cuerpo, ancla = null; const base = h.split("--")[0];
   if (h.startsWith("coche-")) {
     const c = COCHES.find((x) => x.slug === h.slice(6));
     cuerpo = c ? ficha(c) : `<div class="ancho catalogo"><div class="vacio"><p>Ese coche ya no está disponible.</p><a class="boton" href="#coches">Ver todos los coches</a></div></div>`;
-  } else if (h === "coches" || CATS[h]) {
-    if (!conservaFiltros && !ultimaFicha) F = { ...VACIO, orden: F.orden };  // al volver de una ficha se conservan los filtros
-    F.categoria = CATS[h] ? h : "";
-    cuerpo = catalogo();
-  } else { cuerpo = inicio(); if (h === "financiacion") ancla = "sec-financiacion"; if (h === "contacto") ancla = "pie-contacto"; }
-  app.innerHTML = cabecera() + `<main>${cuerpo}</main>` + pie();
+  } else if (base === "coches" || CATS[base]) { F = leeHash(h); cuerpo = catalogo(); }
+  else if (h === "favoritos") cuerpo = favoritos();
+  else { cuerpo = inicio(); if (h === "financiacion") ancla = "sec-financiacion"; if (h === "contacto") ancla = "pie-contacto"; }
+  app.innerHTML = cabecera() + `<main>${cuerpo}</main>` + pie() + navMovil();
+  document.body.classList.remove("con-barra"); cuentaFavs();
   document.body.style.overflow = "";
   if (document.getElementById("lista")) resultado();
   // la foto de la tarjeta y la galería de la ficha comparten nombre para que una se convierta en la otra
-  if (h.startsWith("coche-")) ultimaFicha = h.slice(6);
-  else if (ultimaFicha) { const im = document.querySelector(`[data-slug="${ultimaFicha}"] img`); if (im) im.style.viewTransitionName = "foto"; ultimaFicha = null; }
+  let volver = null;
+  if (h.startsWith("coche-")) { ultimaFicha = h.slice(6); if (COCHES.some((x) => x.slug === ultimaFicha)) guarda("vistos", [ultimaFicha, ...lee("vistos", []).filter((x) => x !== ultimaFicha)].slice(0, 8)); }
+  else if (ultimaFicha) { volver = document.querySelector(`[data-slug="${ultimaFicha}"]`); const im = volver && volver.querySelector("img"); if (im) im.style.viewTransitionName = "foto"; ultimaFicha = null; }
   const cFicha = h.startsWith("coche-") && COCHES.find((x) => x.slug === h.slice(6));
-  document.body.classList.toggle("oscuro", h === "premium" || !!(cFicha && cFicha.categorias.includes("premium")));
-  document.body.classList.toggle("con-vuelta", !!document.getElementById("vuelta"));
+  document.body.classList.toggle("oscuro", base === "premium" || !!(cFicha && cFicha.categorias.includes("premium")));
   revelar(); desfileMide(); alScroll();
   document.querySelectorAll("#carrusel img").forEach((im) => im.addEventListener("load", desfileMide, { once: true }));
   if (obs) obs.disconnect();
   const waB = document.getElementById("wa-ficha"), bm = document.getElementById("barra-movil");
-  if (waB && bm && "IntersectionObserver" in window) { obs = new IntersectionObserver(([e]) => bm.classList.toggle("visible", !e.isIntersecting && e.boundingClientRect.top < 0)); obs.observe(waB); }
+  if (waB && bm && "IntersectionObserver" in window) { obs = new IntersectionObserver(([e]) => { const v = !e.isIntersecting && e.boundingClientRect.top < 0; bm.classList.toggle("visible", v); document.body.classList.toggle("con-barra", v); }); obs.observe(waB); }
   calcula();
   const p = document.getElementById("pista"); if (p) p.addEventListener("scroll", marcaFoto, { passive: true });
   const a = ancla && document.getElementById(ancla);
-  if (a) a.scrollIntoView(); else window.scrollTo({ top: 0, behavior: "instant" });
+  // al volver de una ficha al listado, se vuelve al coche que se estaba mirando
+  if (a) a.scrollIntoView(); else if (volver && base !== "inicio" && h !== "") volver.scrollIntoView({ block: "center", behavior: "instant" }); else window.scrollTo({ top: 0, behavior: "instant" });
 }
+function cuentaFavs() { const n = favs().length; document.querySelectorAll("[data-nfav]").forEach((b) => { b.textContent = n || ""; b.hidden = !n; }); }
+function buscaPinta() {
+  const q = document.getElementById("busca-q").value.trim(), r = document.getElementById("busca-res");
+  if (!q) { const v = vistos().slice(0, 4); r.innerHTML = `<h2>Búsquedas rápidas</h2>${rapidos()}${v.length ? `<h2>Vistos recientemente</h2>${v.map(mini).join("")}` : ""}`; return; }
+  const l = COCHES.filter((c) => coincide(c, q)).sort(POR.recientes);
+  r.innerHTML = l.length
+    ? `<p class="busca-n" aria-live="polite">${l.length === 1 ? "1 coche" : l.length + " coches"}</p>${l.slice(0, 6).map(mini).join("")}${l.length > 6 ? `<button class="boton ancho-total" form="busca-form">Ver los ${l.length} coches</button>` : ""}`
+    : `<p class="busca-n" aria-live="polite">No tenemos nada con «${esc(q)}» ahora mismo. Prueba con la marca o con el tipo de coche.</p>${rapidos()}`;
+}
+function buscaAbrir() { const b = document.getElementById("busca"); b.hidden = false; document.body.style.overflow = "hidden"; buscaPinta(); document.getElementById("busca-q").focus(); }
+function buscaCerrar() { const b = document.getElementById("busca"); if (!b || b.hidden) return false; b.hidden = true; document.body.style.overflow = ""; return true; }
+function filtrosPanel(abre) { const f = document.getElementById("filtros"); if (!f) return; f.classList.toggle("abierto", abre); document.body.classList.toggle("filtrando", abre); }
+function ir(hash) { if (location.hash === hash) pinta(); else location.hash = hash; }
 
-let conserva = false;
 window.addEventListener("hashchange", navega);
 window.addEventListener("scroll", () => document.body.classList.toggle("bajado", scrollY > 60), { passive: true });
 document.addEventListener("submit", (e) => {
   e.preventDefault();
-  if (e.target.id === "buscador") {
-    F = { ...VACIO, marca: e.target.marca.value, max: e.target.max.value };
-    conserva = true; location.hash = "coches";
-  } else if (e.target.id === "interes") {
+  if (e.target.id === "busca-form") { const q = document.getElementById("busca-q").value.trim(); buscaCerrar(); ir(hashDe({ ...VACIO, q })); }
+  else if (e.target.id === "interes") {
     e.target.outerHTML = '<p class="aviso" role="status">En el prototipo este formulario todavía no envía nada. En la web final recibiréis la solicitud en el panel y por correo.</p>';
   }
 });
 document.addEventListener("change", (e) => {
-  if (e.target.closest("#filtros") || e.target.id === "orden") { F[e.target.name] = e.target.value; resultado(true); }
+  if (e.target.closest("#filtros") || e.target.id === "orden") { F[e.target.name] = e.target.type === "checkbox" ? (e.target.checked ? "1" : "") : e.target.value.trim(); resultado(true); }
   if (e.target.closest("#calc")) calcula();
 });
-document.addEventListener("input", (e) => { if (e.target.closest("#calc")) calcula(); });
+let tecleo = null;
+document.addEventListener("input", (e) => {
+  if (e.target.closest("#calc")) calcula();
+  if (e.target.id === "busca-q") buscaPinta();
+  if (e.target.name === "q" && e.target.closest("#filtros")) { clearTimeout(tecleo); tecleo = setTimeout(() => { F.q = e.target.value.trim(); resultado(false); }, 200); }
+});
 function visorAbrir(i) {
   const v = document.getElementById("visor"), p = document.getElementById("visor-pista"); if (!v) return;
   p.querySelectorAll("img[data-src]").forEach((im) => { im.src = im.dataset.src; im.removeAttribute("data-src"); });
@@ -456,7 +592,7 @@ function visorMarca() { const p = document.getElementById("visor-pista"); docume
 function visorIr(i) { const p = document.getElementById("visor-pista"), n = p.children.length; p.scrollTo({ left: ((i + n) % n) * p.clientWidth, behavior: SIN_MOV.matches ? "auto" : "smooth" }); }
 function visorCerrar() {
   const v = document.getElementById("visor"); if (!v || v.hidden) return;
-  const i = visorActual(); v.hidden = true; document.body.style.overflow = "";
+  const i = visorActual(); v.hidden = true; document.body.style.overflow = ""; v.querySelectorAll(".zoom").forEach((d) => d.classList.remove("zoom"));
   const p = document.getElementById("pista"); p.scrollTo({ left: i * p.clientWidth, behavior: "auto" }); document.getElementById("galeria").focus();
 }
 document.addEventListener("scroll", (e) => { if (e.target.id === "visor-pista") visorMarca(); }, true);
@@ -464,6 +600,26 @@ document.addEventListener("click", (e) => {
   const enlace = e.target.closest("a[data-slug]");
   if (enlace) { document.querySelectorAll("[data-slug] img").forEach((im) => (im.style.viewTransitionName = "")); const im = enlace.querySelector("img"); if (im) im.style.viewTransitionName = "foto"; }
   if (e.target.closest("#pista") && e.target.tagName === "IMG") return visorAbrir(fotoActual());
+  if (e.target.closest("#visor-pista") && e.target.tagName === "IMG") { const d = e.target.parentElement, r = e.target.getBoundingClientRect(), fx = (e.clientX - r.left) / r.width, fy = (e.clientY - r.top) / r.height;
+    if (d.classList.toggle("zoom")) { d.scrollLeft = fx * d.scrollWidth - d.clientWidth / 2; d.scrollTop = fy * d.scrollHeight - d.clientHeight / 2; } return; }
+  const x = e.target.closest("[data-busca],[data-busca-cerrar],[data-fav],[data-fuera],[data-abre-filtros],[data-cierra-filtros],[data-vista],[data-cat],[data-baja]");
+  if (x) {
+    if (x.matches("[data-busca]")) buscaAbrir();
+    else if (x.matches("[data-busca-cerrar]")) buscaCerrar();
+    else if (x.dataset.fav) {
+      const sl = x.dataset.fav, l = lee("favs", []), ya = l.includes(sl); guarda("favs", ya ? l.filter((y) => y !== sl) : [...l, sl]);
+      document.querySelectorAll(`[data-fav="${sl}"]`).forEach((b) => { b.setAttribute("aria-pressed", !ya); const t = b.querySelector("span"); if (t) t.textContent = ya ? "Guardar" : "Guardado"; });
+      cuentaFavs(); if (location.hash === "#favoritos") pinta();
+    }
+    else if (x.dataset.fuera) { F[x.dataset.fuera] = ""; pintaFiltros(); }
+    else if (x.matches("[data-abre-filtros]")) filtrosPanel(true);
+    else if (x.matches("[data-cierra-filtros]")) filtrosPanel(false);
+    else if (x.dataset.vista) { guarda("vista", x.dataset.vista); resultado(true); }
+    else if (x.matches("[data-cat]")) { e.preventDefault(); location.hash = hashDe({ ...F, categoria: x.dataset.cat }); }
+    else if (x.dataset.baja) { e.preventDefault(); document.getElementById(x.dataset.baja).scrollIntoView(); }
+    return;
+  }
+  if (e.target.id === "busca") return buscaCerrar();
   const u = e.target.closest("[data-hero],[data-carrusel],[data-visor],[data-cerrar]");
   if (u) {
     if (u.dataset.hero) heroIr(+u.dataset.hero);
@@ -479,7 +635,7 @@ document.addEventListener("click", (e) => {
   else if (t.getAttribute("href") === location.hash) { e.preventDefault(); document.body.classList.add("entra"); setTimeout(() => document.body.classList.remove("entra"), 2000);
 pinta(); }
 });
-function pintaFiltros() { document.querySelectorAll("#filtros select").forEach((s) => (s.value = F[s.name])); resultado(true); }
+function pintaFiltros() { document.querySelectorAll("#filtros select, #filtros input").forEach((s) => { if (s.type === "checkbox") s.checked = !!F.disp; else s.value = F[s.name]; }); resultado(true); }
 // Las tarjetas enseñan más fotos al pasar el ratón
 let ciclo = null;
 function cicloFin() {
@@ -506,6 +662,7 @@ document.addEventListener("mouseover", (e) => {
   ciclo = { caja, base, sobre, tiras, fotos, t: setInterval(paso, 1300) }; setTimeout(() => ciclo && ciclo.caja === caja && i === 0 && paso(), 350);
 });
 document.addEventListener("keydown", (e) => {
+  if (e.key === "Escape" && (buscaCerrar() || (filtrosPanel(false), false))) return;
   const v = document.getElementById("visor");
   if (v && !v.hidden) {
     if (e.key === "Escape") visorCerrar();

@@ -2,10 +2,17 @@
 import json, os, re, shutil
 os.makedirs("prototipo/f", exist_ok=True); k = 0
 d = json.load(open("data/coches.json", encoding="utf8"))
+def tipo(c):  # carrocería deducida del modelo; en la web real será un campo del panel
+    m, f = c["modelo"].lower(), "furgonetas" in c["categorias"]
+    if f: return "Furgoneta de pasajeros" if (c["plazas"] or 0) >= 5 else "Furgoneta de carga"
+    if re.search(r"gla|xc\d|q\d|x\d|arona|clase g", m): return "SUV"
+    if re.search(r"touring|a6", m): return "Berlina o familiar"
+    return "Compacto"
 for i, c in enumerate(d):
     c["slug"] = re.sub(r"[^a-z0-9-]+", "-", c["slug"])
     ok = [f"prototipo/fotos/{i}-{n}.jpg" for n in range(len(c["fotos"])) if os.path.exists(f"prototipo/fotos/{i}-{n}.jpg")]
     c["fotos"] = []
+    c["tipo"] = tipo(c)
     for src in ok:  # nombres correlativos para publicar
         k += 1; shutil.copyfile(src, f"prototipo/f/{k:03d}.jpg"); c["fotos"].append(f"f/{k:03d}.jpg")
 css = open("app/globals.css", encoding="utf8").read().replace('"Archivo Variable"', '"Archivo"')
