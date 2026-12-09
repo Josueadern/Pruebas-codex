@@ -2,7 +2,7 @@
 import json, os, re, shutil
 from PIL import Image
 os.makedirs("prototipo/f", exist_ok=True); k = 0
-d = json.load(open("data/coches.json", encoding="utf8"))
+d = json.load(open("data/coches-web-antigua.json", encoding="utf8"))
 def tipo(c):  # carrocería deducida del modelo; en la web real será un campo del panel
     m, f = c["modelo"].lower(), "furgonetas" in c["categorias"]
     if f: return "Furgoneta de pasajeros" if (c["plazas"] or 0) >= 5 else "Furgoneta de carga"
@@ -27,7 +27,7 @@ css += """
 .galeria-pista img { flex: 0 0 100%; min-width: 0; scroll-snap-align: start; }
 [hidden] { display: none !important; }
 """
-css += open("scripts/prototipo-premium.css", encoding="utf8").read()
+css += open("app/premium.css", encoding="utf8").read()
 js = open("scripts/prototipo.js", encoding="utf8").read().replace("__DATOS__", json.dumps(d, ensure_ascii=False))
 html = f"""<!DOCTYPE html>
 <html lang="es">

@@ -1,13 +1,12 @@
 [
  {
-  "slug": "renault-express-12-900e-proximamente",
+  "slug": "renault-express-2022",
   "marca": "Renault",
   "modelo": "Express",
   "fecha": "2026-12-09",
   "categorias": [
    "furgonetas"
   ],
-  "proximamente": true,
   "precio": 12900,
   "anio": 2022,
   "km": 67000,
@@ -22,22 +21,24 @@
   "plazas": 2,
   "garantiaMeses": 12,
   "fotos": [
-   "https://enriquecruzautomoviles.com/wp-content/uploads/2026/12/01-1-3.jpg",
-   "https://enriquecruzautomoviles.com/wp-content/uploads/2026/12/02-6.jpg",
-   "https://enriquecruzautomoviles.com/wp-content/uploads/2026/12/08-3.jpg",
-   "https://enriquecruzautomoviles.com/wp-content/uploads/2026/12/06-7.jpg",
-   "https://enriquecruzautomoviles.com/wp-content/uploads/2026/12/03-8.jpg"
-  ]
+   "/fotos/00-00.jpg",
+   "/fotos/00-01.jpg",
+   "/fotos/00-02.jpg",
+   "/fotos/00-03.jpg",
+   "/fotos/00-04.jpg"
+  ],
+  "slugAntiguo": "renault-express-12-900e-proximamente",
+  "tipo": "Furgoneta de carga",
+  "estado": "proximamente"
  },
  {
-  "slug": "opel-movano-l2h2-22-900e-proximamente",
+  "slug": "opel-movano-l2h2-2022",
   "marca": "Opel",
   "modelo": "Movano L2H2",
   "fecha": "2026-12-09",
   "categorias": [
    "furgonetas"
   ],
-  "proximamente": true,
   "precio": 22900,
   "anio": 2022,
   "km": 71000,
@@ -52,23 +53,25 @@
   "plazas": 3,
   "garantiaMeses": 12,
   "fotos": [
-   "https://enriquecruzautomoviles.com/wp-content/uploads/2026/12/01-3-1200x900.jpg",
-   "https://enriquecruzautomoviles.com/wp-content/uploads/2026/12/02-4-1200x900.jpg",
-   "https://enriquecruzautomoviles.com/wp-content/uploads/2026/12/03-4-1200x900.jpg",
-   "https://enriquecruzautomoviles.com/wp-content/uploads/2026/12/05-1200x900.jpg",
-   "https://enriquecruzautomoviles.com/wp-content/uploads/2026/12/06-4-1200x900.jpg",
-   "https://enriquecruzautomoviles.com/wp-content/uploads/2026/12/07-2-1200x900.jpg"
-  ]
+   "/fotos/01-00.jpg",
+   "/fotos/01-01.jpg",
+   "/fotos/01-02.jpg",
+   "/fotos/01-03.jpg",
+   "/fotos/01-04.jpg",
+   "/fotos/01-05.jpg"
+  ],
+  "slugAntiguo": "opel-movano-l2h2-22-900e-proximamente",
+  "tipo": "Furgoneta de carga",
+  "estado": "proximamente"
  },
  {
-  "slug": "mercedes-benz-gla-250-e-33-900e-proximamente",
+  "slug": "mercedes-benz-gla-250-e-2022",
   "marca": "Mercedes-Benz",
   "modelo": "GLA 250 e",
   "fecha": "2026-12-09",
   "categorias": [
    "premium"
   ],
-  "proximamente": true,
   "precio": 33900,
   "anio": 2022,
   "km": 47000,
@@ -83,23 +86,25 @@
   "plazas": 5,
   "garantiaMeses": 24,
   "fotos": [
-   "https://enriquecruzautomoviles.com/wp-content/uploads/2026/12/01-2.jpg",
-   "https://enriquecruzautomoviles.com/wp-content/uploads/2026/12/02-3.jpg",
-   "https://enriquecruzautomoviles.com/wp-content/uploads/2026/12/13.jpg",
-   "https://enriquecruzautomoviles.com/wp-content/uploads/2026/12/06-3.jpg",
-   "https://enriquecruzautomoviles.com/wp-content/uploads/2026/12/03-3.jpg",
-   "https://enriquecruzautomoviles.com/wp-content/uploads/2026/12/07-1.jpg"
-  ]
+   "/fotos/02-00.jpg",
+   "/fotos/02-01.jpg",
+   "/fotos/02-02.jpg",
+   "/fotos/02-03.jpg",
+   "/fotos/02-04.jpg",
+   "/fotos/02-05.jpg"
+  ],
+  "slugAntiguo": "mercedes-benz-gla-250-e-33-900e-proximamente",
+  "tipo": "SUV",
+  "estado": "proximamente"
  },
  {
-  "slug": "renault-express-12-490e-proximamente",
+  "slug": "renault-express-2022-2",
   "marca": "Renault",
   "modelo": "Express",
   "fecha": "2026-12-07",
   "categorias": [
    "furgonetas"
   ],
-  "proximamente": true,
   "precio": 12490,
   "anio": 2022,
   "km": 76000,
@@ -114,21 +119,23 @@
   "plazas": 2,
   "garantiaMeses": 12,
   "fotos": [
-   "https://enriquecruzautomoviles.com/wp-content/uploads/2026/12/1276848b-8a9e-409a-be18-103a3cfdce30.png",
-   "https://enriquecruzautomoviles.com/wp-content/uploads/2026/12/5da27813-e402-4ba8-9847-3841eab72763.png",
-   "https://enriquecruzautomoviles.com/wp-content/uploads/2026/12/ef44a6b3-5dc8-48d7-aedd-bcfb286cb0c0-1.png",
-   "https://enriquecruzautomoviles.com/wp-content/uploads/2026/12/ef44a6b3-5dc8-48d7-aedd-bcfb286cb0c0-2.png"
-  ]
+   "/fotos/03-00.jpg",
+   "/fotos/03-01.jpg",
+   "/fotos/03-02.jpg",
+   "/fotos/03-03.jpg"
+  ],
+  "slugAntiguo": "renault-express-12-490e-proximamente",
+  "tipo": "Furgoneta de carga",
+  "estado": "proximamente"
  },
  {
-  "slug": "renault-kangoo-8-990e-proximamente",
+  "slug": "renault-kangoo-2017",
   "marca": "Renault",
   "modelo": "Kangoo",
   "fecha": "2026-12-07",
   "categorias": [
    "furgonetas"
   ],
-  "proximamente": true,
   "precio": 8990,
   "anio": 2017,
   "km": 112000,
@@ -143,20 +150,22 @@
   "plazas": 2,
   "garantiaMeses": 12,
   "fotos": [
-   "https://enriquecruzautomoviles.com/wp-content/uploads/2026/12/01-1-1.jpg",
-   "https://enriquecruzautomoviles.com/wp-content/uploads/2026/12/02-1.jpg",
-   "https://enriquecruzautomoviles.com/wp-content/uploads/2026/12/08-1.jpg",
-   "https://enriquecruzautomoviles.com/wp-content/uploads/2026/12/06-1.jpg",
-   "https://enriquecruzautomoviles.com/wp-content/uploads/2026/12/03-1.jpg"
-  ]
+   "/fotos/04-00.jpg",
+   "/fotos/04-01.jpg",
+   "/fotos/04-02.jpg",
+   "/fotos/04-03.jpg",
+   "/fotos/04-04.jpg"
+  ],
+  "slugAntiguo": "renault-kangoo-8-990e-proximamente",
+  "tipo": "Furgoneta de carga",
+  "estado": "proximamente"
  },
  {
-  "slug": "volvo-xc90-t8-hibrido-enchufable-48-990e",
+  "slug": "volvo-xc90-t8-hibrido-enchufable-2021",
   "marca": "Volvo",
   "modelo": "XC90 T8 Híbrido Enchufable",
   "fecha": "2026-11-23",
   "categorias": [],
-  "proximamente": false,
   "precio": 48990,
   "anio": 2021,
   "km": 47000,
@@ -171,28 +180,30 @@
   "plazas": 7,
   "garantiaMeses": 24,
   "fotos": [
-   "https://enriquecruzautomoviles.com/wp-content/uploads/2026/11/WhatsApp-Image-2026-11-23-at-18.21.57-1200x903.jpeg",
-   "https://enriquecruzautomoviles.com/wp-content/uploads/2026/11/WhatsApp-Image-2026-11-23-at-18.21.58-1-1200x903.jpeg",
-   "https://enriquecruzautomoviles.com/wp-content/uploads/2026/11/WhatsApp-Image-2026-11-23-at-18.21.58-1200x903.jpeg",
-   "https://enriquecruzautomoviles.com/wp-content/uploads/2026/11/WhatsApp-Image-2026-11-23-at-18.21.59-2-1200x903.jpeg",
-   "https://enriquecruzautomoviles.com/wp-content/uploads/2026/11/WhatsApp-Image-2026-11-23-at-18.21.59-1-1200x903.jpeg",
-   "https://enriquecruzautomoviles.com/wp-content/uploads/2026/11/WhatsApp-Image-2026-11-23-at-18.21.59-1200x903.jpeg",
-   "https://enriquecruzautomoviles.com/wp-content/uploads/2026/11/WhatsApp-Image-2026-11-23-at-18.21.58-3-1200x903.jpeg",
-   "https://enriquecruzautomoviles.com/wp-content/uploads/2026/11/WhatsApp-Image-2026-11-23-at-18.21.58-4-1200x903.jpeg",
-   "https://enriquecruzautomoviles.com/wp-content/uploads/2026/11/WhatsApp-Image-2026-11-23-at-18.21.58-5-1200x903.jpeg",
-   "https://enriquecruzautomoviles.com/wp-content/uploads/2026/11/WhatsApp-Image-2026-11-23-at-18.22.00-1200x903.jpeg",
-   "https://enriquecruzautomoviles.com/wp-content/uploads/2026/11/WhatsApp-Image-2026-11-23-at-18.22.01-1-1200x903.jpeg"
-  ]
+   "/fotos/05-00.jpg",
+   "/fotos/05-01.jpg",
+   "/fotos/05-02.jpg",
+   "/fotos/05-03.jpg",
+   "/fotos/05-04.jpg",
+   "/fotos/05-05.jpg",
+   "/fotos/05-06.jpg",
+   "/fotos/05-07.jpg",
+   "/fotos/05-08.jpg",
+   "/fotos/05-09.jpg",
+   "/fotos/05-10.jpg"
+  ],
+  "slugAntiguo": "volvo-xc90-t8-hibrido-enchufable-48-990e",
+  "tipo": "SUV",
+  "estado": "disponible"
  },
  {
-  "slug": "ford-transit-connect-11-900e",
+  "slug": "ford-transit-connect-2019",
   "marca": "Ford",
   "modelo": "Transit Connect",
   "fecha": "2026-11-12",
   "categorias": [
    "furgonetas"
   ],
-  "proximamente": false,
   "precio": 11900,
   "anio": 2019,
   "km": 171000,
@@ -207,28 +218,30 @@
   "plazas": 3,
   "garantiaMeses": 12,
   "fotos": [
-   "https://enriquecruzautomoviles.com/wp-content/uploads/2026/11/WhatsApp-Image-2026-11-11-at-11.53.30-2.jpeg",
-   "https://enriquecruzautomoviles.com/wp-content/uploads/2026/11/WhatsApp-Image-2026-11-11-at-11.53.30-1-1.jpeg",
-   "https://enriquecruzautomoviles.com/wp-content/uploads/2026/11/WhatsApp-Image-2026-11-11-at-11.53.29-1.jpeg",
-   "https://enriquecruzautomoviles.com/wp-content/uploads/2026/11/WhatsApp-Image-2026-11-11-at-11.53.33-2.jpeg",
-   "https://enriquecruzautomoviles.com/wp-content/uploads/2026/11/WhatsApp-Image-2026-11-11-at-11.53.35.jpeg",
-   "https://enriquecruzautomoviles.com/wp-content/uploads/2026/11/WhatsApp-Image-2026-11-11-at-11.53.33-1-1-1200x903.jpeg",
-   "https://enriquecruzautomoviles.com/wp-content/uploads/2026/11/WhatsApp-Image-2026-11-11-at-11.53.27-2-1-1200x903.jpeg",
-   "https://enriquecruzautomoviles.com/wp-content/uploads/2026/11/WhatsApp-Image-2026-11-11-at-11.53.27-1-1200x903.jpeg",
-   "https://enriquecruzautomoviles.com/wp-content/uploads/2026/11/WhatsApp-Image-2026-11-11-at-11.53.28-1200x903.jpeg",
-   "https://enriquecruzautomoviles.com/wp-content/uploads/2026/11/WhatsApp-Image-2026-11-11-at-11.53.31-1-1200x903.jpeg",
-   "https://enriquecruzautomoviles.com/wp-content/uploads/2026/11/WhatsApp-Image-2026-11-11-at-11.53.31-3-1200x903.jpeg"
-  ]
+   "/fotos/06-00.jpg",
+   "/fotos/06-01.jpg",
+   "/fotos/06-02.jpg",
+   "/fotos/06-03.jpg",
+   "/fotos/06-04.jpg",
+   "/fotos/06-05.jpg",
+   "/fotos/06-06.jpg",
+   "/fotos/06-07.jpg",
+   "/fotos/06-08.jpg",
+   "/fotos/06-09.jpg",
+   "/fotos/06-10.jpg"
+  ],
+  "slugAntiguo": "ford-transit-connect-11-900e",
+  "tipo": "Furgoneta de carga",
+  "estado": "disponible"
  },
  {
-  "slug": "hyundai-i20-1-2-mpi-klass-14-990e",
+  "slug": "hyundai-i20-1-2-mpi-klass-2023",
   "marca": "Hyundai",
   "modelo": "i20 1.2 MPI Klass",
   "fecha": "2026-11-06",
   "categorias": [
    "oportunidades"
   ],
-  "proximamente": false,
   "precio": 14990,
   "anio": 2023,
   "km": 54000,
@@ -243,27 +256,29 @@
   "plazas": 5,
   "garantiaMeses": 24,
   "fotos": [
-   "https://enriquecruzautomoviles.com/wp-content/uploads/2026/11/WhatsApp-Image-2026-11-06-at-15.12.55-1-1.jpeg",
-   "https://enriquecruzautomoviles.com/wp-content/uploads/2026/11/WhatsApp-Image-2026-11-06-at-15.12.56-1-1200x900.jpeg",
-   "https://enriquecruzautomoviles.com/wp-content/uploads/2026/11/WhatsApp-Image-2026-11-06-at-15.12.57-1200x900.jpg",
-   "https://enriquecruzautomoviles.com/wp-content/uploads/2026/11/WhatsApp-Image-2026-11-06-at-15.12.54-3-1200x900.jpeg",
-   "https://enriquecruzautomoviles.com/wp-content/uploads/2026/11/WhatsApp-Image-2026-11-06-at-15.12.54-4-1-1200x900.jpeg",
-   "https://enriquecruzautomoviles.com/wp-content/uploads/2026/11/WhatsApp-Image-2026-11-06-at-15.12.54-3-2-1200x900.jpeg",
-   "https://enriquecruzautomoviles.com/wp-content/uploads/2026/11/WhatsApp-Image-2026-11-06-at-15.12.54-2-1200x900.jpeg",
-   "https://enriquecruzautomoviles.com/wp-content/uploads/2026/11/WhatsApp-Image-2026-11-06-at-15.12.54-1.jpeg",
-   "https://enriquecruzautomoviles.com/wp-content/uploads/2026/11/WhatsApp-Image-2026-11-06-at-15.12.53-1200x900.jpeg",
-   "https://enriquecruzautomoviles.com/wp-content/uploads/2026/11/WhatsApp-Image-2026-11-06-at-15.12.53-1-1-1200x900.jpeg"
-  ]
+   "/fotos/07-00.jpg",
+   "/fotos/07-01.jpg",
+   "/fotos/07-02.jpg",
+   "/fotos/07-03.jpg",
+   "/fotos/07-04.jpg",
+   "/fotos/07-05.jpg",
+   "/fotos/07-06.jpg",
+   "/fotos/07-07.jpg",
+   "/fotos/07-08.jpg",
+   "/fotos/07-09.jpg"
+  ],
+  "slugAntiguo": "hyundai-i20-1-2-mpi-klass-14-990e",
+  "tipo": "Compacto",
+  "estado": "disponible"
  },
  {
-  "slug": "seat-arona-17-900e-proximamente",
+  "slug": "seat-arona-2023",
   "marca": "SEAT",
   "modelo": "Arona",
   "fecha": "2026-11-04",
   "categorias": [
    "oportunidades"
   ],
-  "proximamente": false,
   "precio": 17900,
   "anio": 2023,
   "km": 17000,
@@ -278,29 +293,31 @@
   "plazas": 5,
   "garantiaMeses": 24,
   "fotos": [
-   "https://enriquecruzautomoviles.com/wp-content/uploads/2026/11/WhatsApp-Image-2026-12-01-at-17.24.31-2.jpeg",
-   "https://enriquecruzautomoviles.com/wp-content/uploads/2026/11/WhatsApp-Image-2026-12-01-at-17.24.31-4.jpeg",
-   "https://enriquecruzautomoviles.com/wp-content/uploads/2026/11/WhatsApp-Image-2026-12-01-at-17.24.31-3.jpeg",
-   "https://enriquecruzautomoviles.com/wp-content/uploads/2026/11/WhatsApp-Image-2026-12-01-at-17.24.29-3.jpeg",
-   "https://enriquecruzautomoviles.com/wp-content/uploads/2026/11/WhatsApp-Image-2026-12-01-at-17.24.30-1.jpeg",
-   "https://enriquecruzautomoviles.com/wp-content/uploads/2026/11/WhatsApp-Image-2026-12-01-at-17.24.30.jpeg",
-   "https://enriquecruzautomoviles.com/wp-content/uploads/2026/11/WhatsApp-Image-2026-12-01-at-17.24.29-2.jpeg",
-   "https://enriquecruzautomoviles.com/wp-content/uploads/2026/11/WhatsApp-Image-2026-12-01-at-17.24.29-1.jpeg",
-   "https://enriquecruzautomoviles.com/wp-content/uploads/2026/11/WhatsApp-Image-2026-12-01-at-17.24.31-1.jpeg",
-   "https://enriquecruzautomoviles.com/wp-content/uploads/2026/11/WhatsApp-Image-2026-12-01-at-17.24.30-4.jpeg",
-   "https://enriquecruzautomoviles.com/wp-content/uploads/2026/11/WhatsApp-Image-2026-12-01-at-17.24.29.jpeg",
-   "https://enriquecruzautomoviles.com/wp-content/uploads/2026/11/WhatsApp-Image-2026-12-01-at-17.24.30-5-1.jpeg"
-  ]
+   "/fotos/08-00.jpg",
+   "/fotos/08-01.jpg",
+   "/fotos/08-02.jpg",
+   "/fotos/08-03.jpg",
+   "/fotos/08-04.jpg",
+   "/fotos/08-05.jpg",
+   "/fotos/08-06.jpg",
+   "/fotos/08-07.jpg",
+   "/fotos/08-08.jpg",
+   "/fotos/08-09.jpg",
+   "/fotos/08-10.jpg",
+   "/fotos/08-11.jpg"
+  ],
+  "slugAntiguo": "seat-arona-17-900e-proximamente",
+  "tipo": "SUV",
+  "estado": "disponible"
  },
  {
-  "slug": "opel-vivaro-17-900e",
+  "slug": "opel-vivaro-2021",
   "marca": "Opel",
   "modelo": "Vivaro",
   "fecha": "2026-11-04",
   "categorias": [
    "furgonetas"
   ],
-  "proximamente": false,
   "precio": 17900,
   "anio": 2021,
   "km": 87000,
@@ -315,29 +332,31 @@
   "plazas": 2,
   "garantiaMeses": 12,
   "fotos": [
-   "https://enriquecruzautomoviles.com/wp-content/uploads/2026/11/WhatsApp-Image-2026-11-04-at-12.46.50-1-1.jpeg",
-   "https://enriquecruzautomoviles.com/wp-content/uploads/2026/11/WhatsApp-Image-2026-11-04-at-12.46.50.jpeg",
-   "https://enriquecruzautomoviles.com/wp-content/uploads/2026/11/WhatsApp-Image-2026-11-04-at-12.46.49-1.jpeg",
-   "https://enriquecruzautomoviles.com/wp-content/uploads/2026/11/WhatsApp-Image-2026-11-04-at-12.46.50-7.jpeg",
-   "https://enriquecruzautomoviles.com/wp-content/uploads/2026/11/WhatsApp-Image-2026-11-04-at-12.46.50-6.jpeg",
-   "https://enriquecruzautomoviles.com/wp-content/uploads/2026/11/WhatsApp-Image-2026-11-04-at-12.46.50-5-1-1200x903.jpeg",
-   "https://enriquecruzautomoviles.com/wp-content/uploads/2026/11/WhatsApp-Image-2026-11-04-at-12.46.50-3-1-1200x903.jpeg",
-   "https://enriquecruzautomoviles.com/wp-content/uploads/2026/11/WhatsApp-Image-2026-11-04-at-12.46.50-2-1-1200x903.jpeg",
-   "https://enriquecruzautomoviles.com/wp-content/uploads/2026/11/WhatsApp-Image-2026-11-04-at-12.25.50-2-1200x900.jpeg",
-   "https://enriquecruzautomoviles.com/wp-content/uploads/2026/11/WhatsApp-Image-2026-11-04-at-12.25.50-1-1-1200x900.jpeg",
-   "https://enriquecruzautomoviles.com/wp-content/uploads/2026/11/WhatsApp-Image-2026-11-04-at-12.25.23-1-1200x900.jpeg",
-   "https://enriquecruzautomoviles.com/wp-content/uploads/2026/11/WhatsApp-Image-2026-11-04-at-12.25.28-1-1200x900.jpeg"
-  ]
+   "/fotos/09-00.jpg",
+   "/fotos/09-01.jpg",
+   "/fotos/09-02.jpg",
+   "/fotos/09-03.jpg",
+   "/fotos/09-04.jpg",
+   "/fotos/09-05.jpg",
+   "/fotos/09-06.jpg",
+   "/fotos/09-07.jpg",
+   "/fotos/09-08.jpg",
+   "/fotos/09-09.jpg",
+   "/fotos/09-10.jpg",
+   "/fotos/09-11.jpg"
+  ],
+  "slugAntiguo": "opel-vivaro-17-900e",
+  "tipo": "Furgoneta de carga",
+  "estado": "disponible"
  },
  {
-  "slug": "mercedes-benz-gla-gla-250-e-31-900e",
+  "slug": "mercedes-benz-gla-250-e-2022-2",
   "marca": "Mercedes-Benz",
   "modelo": "GLA 250 e",
   "fecha": "2026-11-04",
   "categorias": [
    "premium"
   ],
-  "proximamente": true,
   "precio": 31900,
   "anio": 2022,
   "km": 54000,
@@ -352,21 +371,23 @@
   "plazas": 5,
   "garantiaMeses": 24,
   "fotos": [
-   "https://enriquecruzautomoviles.com/wp-content/uploads/2026/11/01-2.jpg",
-   "https://enriquecruzautomoviles.com/wp-content/uploads/2026/11/02-1.jpg",
-   "https://enriquecruzautomoviles.com/wp-content/uploads/2026/11/06-1.jpg",
-   "https://enriquecruzautomoviles.com/wp-content/uploads/2026/11/07.jpg"
-  ]
+   "/fotos/10-00.jpg",
+   "/fotos/10-01.jpg",
+   "/fotos/10-02.jpg",
+   "/fotos/10-03.jpg"
+  ],
+  "slugAntiguo": "mercedes-benz-gla-gla-250-e-31-900e",
+  "tipo": "SUV",
+  "estado": "proximamente"
  },
  {
-  "slug": "volkswagen-polo-14-990e",
+  "slug": "volkswagen-polo-2020",
   "marca": "Volkswagen",
   "modelo": "Polo",
   "fecha": "2026-11-03",
   "categorias": [
    "oportunidades"
   ],
-  "proximamente": false,
   "precio": 14990,
   "anio": 2020,
   "km": 52000,
@@ -381,26 +402,27 @@
   "plazas": 5,
   "garantiaMeses": 24,
   "fotos": [
-   "https://enriquecruzautomoviles.com/wp-content/uploads/2026/11/WhatsApp-Image-2026-11-03-at-15.28.33-7.jpeg",
-   "https://enriquecruzautomoviles.com/wp-content/uploads/2026/11/WhatsApp-Image-2026-11-03-at-15.28.33-1-1.jpeg",
-   "https://enriquecruzautomoviles.com/wp-content/uploads/2026/11/WhatsApp-Image-2026-11-03-at-15.28.33-2-1.jpeg",
-   "https://enriquecruzautomoviles.com/wp-content/uploads/2026/11/WhatsApp-Image-2026-11-03-at-15.50.44-1.jpeg",
-   "https://enriquecruzautomoviles.com/wp-content/uploads/2026/11/WhatsApp-Image-2026-11-03-at-15.30.05-1.jpeg",
-   "https://enriquecruzautomoviles.com/wp-content/uploads/2026/11/WhatsApp-Image-2026-11-03-at-15.28.33-3-1.jpeg",
-   "https://enriquecruzautomoviles.com/wp-content/uploads/2026/11/WhatsApp-Image-2026-11-03-at-15.28.33-4-1-1200x900.jpeg",
-   "https://enriquecruzautomoviles.com/wp-content/uploads/2026/11/WhatsApp-Image-2026-11-03-at-15.28.33-5-1-1200x900.jpeg",
-   "https://enriquecruzautomoviles.com/wp-content/uploads/2026/11/WhatsApp-Image-2026-11-03-at-15.28.34-1-1-1200x900.jpeg"
-  ]
+   "/fotos/11-00.jpg",
+   "/fotos/11-01.jpg",
+   "/fotos/11-02.jpg",
+   "/fotos/11-03.jpg",
+   "/fotos/11-04.jpg",
+   "/fotos/11-05.jpg",
+   "/fotos/11-07.jpg",
+   "/fotos/11-08.jpg"
+  ],
+  "slugAntiguo": "volkswagen-polo-14-990e",
+  "tipo": "Compacto",
+  "estado": "disponible"
  },
  {
-  "slug": "audi-q5-45-tsfi-s-line-quattro-s-tronic-38-900e-proximamente",
+  "slug": "audi-q5-45-tfsi-s-line-quattro-s-tronic-2022",
   "marca": "Audi",
   "modelo": "Q5 45 TFSI S Line Quattro S Tronic",
   "fecha": "2026-10-22",
   "categorias": [
    "premium"
   ],
-  "proximamente": false,
   "precio": 42990,
   "anio": 2022,
   "km": 52000,
@@ -415,26 +437,28 @@
   "plazas": 5,
   "garantiaMeses": 24,
   "fotos": [
-   "https://enriquecruzautomoviles.com/wp-content/uploads/2026/10/Q5-SPORTBACK-DEL-DCH-1-1200x900.jpeg",
-   "https://enriquecruzautomoviles.com/wp-content/uploads/2026/10/Q5-SPORT-BACK-FRONTAL-1-1200x900.jpeg",
-   "https://enriquecruzautomoviles.com/wp-content/uploads/2026/10/Q5-SPORTBACK-DEL-IZQ-2-1-1200x900.jpeg",
-   "https://enriquecruzautomoviles.com/wp-content/uploads/2026/10/Q5-SPORTBACK-TRAS-IZQ-1-1200x900.jpeg",
-   "https://enriquecruzautomoviles.com/wp-content/uploads/2026/10/Q5-SPORTBACK-TRAS-1-1200x900.jpeg",
-   "https://enriquecruzautomoviles.com/wp-content/uploads/2026/10/Q5-SPORTBACK-TRAS-DHC-2-1200x900.jpeg",
-   "https://enriquecruzautomoviles.com/wp-content/uploads/2026/10/Q5-SPORTBACK-INT-1-2-1200x904.jpeg",
-   "https://enriquecruzautomoviles.com/wp-content/uploads/2026/10/Q5-SPORTBACK-INT-3-3-1200x904.jpeg",
-   "https://enriquecruzautomoviles.com/wp-content/uploads/2026/10/Q5-SPORTBACK-INT-TRAS-4-1200x904.jpeg"
-  ]
+   "/fotos/12-00.jpg",
+   "/fotos/12-01.jpg",
+   "/fotos/12-02.jpg",
+   "/fotos/12-03.jpg",
+   "/fotos/12-04.jpg",
+   "/fotos/12-05.jpg",
+   "/fotos/12-06.jpg",
+   "/fotos/12-07.jpg",
+   "/fotos/12-08.jpg"
+  ],
+  "slugAntiguo": "audi-q5-45-tsfi-s-line-quattro-s-tronic-38-900e-proximamente",
+  "tipo": "SUV",
+  "estado": "disponible"
  },
  {
-  "slug": "seat-ibiza-14-990e",
+  "slug": "seat-ibiza-2024",
   "marca": "SEAT",
   "modelo": "Ibiza",
   "fecha": "2026-10-22",
   "categorias": [
    "oportunidades"
   ],
-  "proximamente": false,
   "precio": 14990,
   "anio": 2024,
   "km": 54000,
@@ -449,26 +473,28 @@
   "plazas": 5,
   "garantiaMeses": 24,
   "fotos": [
-   "https://enriquecruzautomoviles.com/wp-content/uploads/2026/10/WhatsApp-Image-2026-10-22-at-15.58.43-3.jpeg",
-   "https://enriquecruzautomoviles.com/wp-content/uploads/2026/10/WhatsApp-Image-2026-10-22-at-15.58.43-1-1.jpeg",
-   "https://enriquecruzautomoviles.com/wp-content/uploads/2026/10/WhatsApp-Image-2026-10-22-at-15.58.43-2-1.jpeg",
-   "https://enriquecruzautomoviles.com/wp-content/uploads/2026/10/WhatsApp-Image-2026-10-22-at-15.58.42-5-1.jpeg",
-   "https://enriquecruzautomoviles.com/wp-content/uploads/2026/10/WhatsApp-Image-2026-10-22-at-15.58.42-4-1.jpeg",
-   "https://enriquecruzautomoviles.com/wp-content/uploads/2026/10/WhatsApp-Image-2026-10-22-at-15.58.42-3-1-1200x904.jpeg",
-   "https://enriquecruzautomoviles.com/wp-content/uploads/2026/10/WhatsApp-Image-2026-10-22-at-16.48.16-1200x903.jpeg",
-   "https://enriquecruzautomoviles.com/wp-content/uploads/2026/10/WhatsApp-Image-2026-10-22-at-16.48.16-1-1-1200x903.jpeg",
-   "https://enriquecruzautomoviles.com/wp-content/uploads/2026/10/WhatsApp-Image-2026-10-22-at-16.48.16-2-1-1200x903.jpeg"
-  ]
+   "/fotos/13-00.jpg",
+   "/fotos/13-01.jpg",
+   "/fotos/13-02.jpg",
+   "/fotos/13-03.jpg",
+   "/fotos/13-04.jpg",
+   "/fotos/13-05.jpg",
+   "/fotos/13-06.jpg",
+   "/fotos/13-07.jpg",
+   "/fotos/13-08.jpg"
+  ],
+  "slugAntiguo": "seat-ibiza-14-990e",
+  "tipo": "Compacto",
+  "estado": "disponible"
  },
  {
-  "slug": "bmw-serie-3-330-xdrive-touring-48-990e-proximamente",
+  "slug": "bmw-serie-3-330-xdrive-touring-2026",
   "marca": "BMW",
   "modelo": "Serie 3 330 xDrive Touring",
   "fecha": "2026-10-19",
   "categorias": [
    "premium"
   ],
-  "proximamente": false,
   "precio": 48990,
   "anio": 2026,
   "km": 10500,
@@ -483,30 +509,32 @@
   "plazas": 5,
   "garantiaMeses": 24,
   "fotos": [
-   "https://enriquecruzautomoviles.com/wp-content/uploads/2026/10/WhatsApp-Image-2026-11-09-at-14.07.12-1.jpeg",
-   "https://enriquecruzautomoviles.com/wp-content/uploads/2026/10/WhatsApp-Image-2026-11-09-at-14.07.12.jpeg",
-   "https://enriquecruzautomoviles.com/wp-content/uploads/2026/10/WhatsApp-Image-2026-11-09-at-14.07.13.jpeg",
-   "https://enriquecruzautomoviles.com/wp-content/uploads/2026/10/WhatsApp-Image-2026-11-09-at-14.16.45-1.jpeg",
-   "https://enriquecruzautomoviles.com/wp-content/uploads/2026/10/WhatsApp-Image-2026-11-09-at-14.16.45-2.jpeg",
-   "https://enriquecruzautomoviles.com/wp-content/uploads/2026/10/WhatsApp-Image-2026-11-09-at-14.16.45.jpeg",
-   "https://enriquecruzautomoviles.com/wp-content/uploads/2026/10/WhatsApp-Image-2026-11-09-at-14.16.46-1.jpeg",
-   "https://enriquecruzautomoviles.com/wp-content/uploads/2026/10/WhatsApp-Image-2026-11-09-at-14.16.46.jpeg",
-   "https://enriquecruzautomoviles.com/wp-content/uploads/2026/10/WhatsApp-Image-2026-11-09-at-14.16.46-3.jpeg",
-   "https://enriquecruzautomoviles.com/wp-content/uploads/2026/10/WhatsApp-Image-2026-11-09-at-14.16.45-4.jpeg",
-   "https://enriquecruzautomoviles.com/wp-content/uploads/2026/10/WhatsApp-Image-2026-11-09-at-14.16.46-2.jpeg",
-   "https://enriquecruzautomoviles.com/wp-content/uploads/2026/10/WhatsApp-Image-2026-11-09-at-14.07.13-2.jpeg",
-   "https://enriquecruzautomoviles.com/wp-content/uploads/2026/10/WhatsApp-Image-2026-11-09-at-14.07.13-1.jpeg"
-  ]
+   "/fotos/14-00.jpg",
+   "/fotos/14-01.jpg",
+   "/fotos/14-02.jpg",
+   "/fotos/14-03.jpg",
+   "/fotos/14-04.jpg",
+   "/fotos/14-05.jpg",
+   "/fotos/14-06.jpg",
+   "/fotos/14-07.jpg",
+   "/fotos/14-08.jpg",
+   "/fotos/14-09.jpg",
+   "/fotos/14-10.jpg",
+   "/fotos/14-11.jpg",
+   "/fotos/14-12.jpg"
+  ],
+  "slugAntiguo": "bmw-serie-3-330-xdrive-touring-48-990e-proximamente",
+  "tipo": "Berlina o familiar",
+  "estado": "disponible"
  },
  {
-  "slug": "audi-q5-quattroultra-42-990e",
+  "slug": "audi-q5-50-tfsi-quattro-ultra-2023",
   "marca": "Audi",
   "modelo": "Q5 50 TFSI Quattro Ultra",
   "fecha": "2026-10-19",
   "categorias": [
    "premium"
   ],
-  "proximamente": false,
   "precio": 39900,
   "anio": 2023,
   "km": 32000,
@@ -521,27 +549,29 @@
   "plazas": 5,
   "garantiaMeses": 24,
   "fotos": [
-   "https://enriquecruzautomoviles.com/wp-content/uploads/2026/10/WhatsApp-Image-2026-09-08-at-16.32.17-3-1.jpeg",
-   "https://enriquecruzautomoviles.com/wp-content/uploads/2026/10/WhatsApp-Image-2026-09-08-at-16.32.17-2-1.jpeg",
-   "https://enriquecruzautomoviles.com/wp-content/uploads/2026/10/WhatsApp-Image-2026-09-08-at-16.32.17-4-1.jpeg",
-   "https://enriquecruzautomoviles.com/wp-content/uploads/2026/10/WhatsApp-Image-2026-09-08-at-16.32.16-1-1.jpeg",
-   "https://enriquecruzautomoviles.com/wp-content/uploads/2026/10/WhatsApp-Image-2026-09-08-at-16.32.16-2.jpeg",
-   "https://enriquecruzautomoviles.com/wp-content/uploads/2026/10/WhatsApp-Image-2026-09-08-at-16.32.17-7-1200x903.jpeg",
-   "https://enriquecruzautomoviles.com/wp-content/uploads/2026/10/WhatsApp-Image-2026-09-08-at-16.32.17-1-1-1200x903.jpeg",
-   "https://enriquecruzautomoviles.com/wp-content/uploads/2026/10/WhatsApp-Image-2026-09-08-at-16.32.17-5-1-1200x903.jpeg",
-   "https://enriquecruzautomoviles.com/wp-content/uploads/2026/10/WhatsApp-Image-2026-09-08-at-16.32.18-1-1-1200x903.jpeg",
-   "https://enriquecruzautomoviles.com/wp-content/uploads/2026/10/WhatsApp-Image-2026-09-08-at-16.32.18-1200x903.jpeg"
-  ]
+   "/fotos/15-00.jpg",
+   "/fotos/15-01.jpg",
+   "/fotos/15-02.jpg",
+   "/fotos/15-03.jpg",
+   "/fotos/15-04.jpg",
+   "/fotos/15-05.jpg",
+   "/fotos/15-06.jpg",
+   "/fotos/15-07.jpg",
+   "/fotos/15-08.jpg",
+   "/fotos/15-09.jpg"
+  ],
+  "slugAntiguo": "audi-q5-quattroultra-42-990e",
+  "tipo": "SUV",
+  "estado": "disponible"
  },
  {
-  "slug": "audi-a6-quattro-s-tronic-39-990e",
+  "slug": "audi-a6-50-tfsi-quattro-ultra-s-tronic-2022",
   "marca": "Audi",
   "modelo": "A6 50 TFSI Quattro Ultra S Tronic",
   "fecha": "2026-10-19",
   "categorias": [
    "premium"
   ],
-  "proximamente": false,
   "precio": 36490,
   "anio": 2022,
   "km": 41500,
@@ -556,30 +586,32 @@
   "plazas": 5,
   "garantiaMeses": 24,
   "fotos": [
-   "https://enriquecruzautomoviles.com/wp-content/uploads/2026/10/AUDI-A6-2-1.jpeg",
-   "https://enriquecruzautomoviles.com/wp-content/uploads/2026/10/AUDI-A6-1-1.jpeg",
-   "https://enriquecruzautomoviles.com/wp-content/uploads/2026/10/AUDI-A6-3-1.jpeg",
-   "https://enriquecruzautomoviles.com/wp-content/uploads/2026/10/AUDI-A6-6-1.jpeg",
-   "https://enriquecruzautomoviles.com/wp-content/uploads/2026/10/AUDI-A6-4-1.jpeg",
-   "https://enriquecruzautomoviles.com/wp-content/uploads/2026/10/AUDI-A6-5-1.jpeg",
-   "https://enriquecruzautomoviles.com/wp-content/uploads/2026/10/AUDI-A6-7-1.jpeg",
-   "https://enriquecruzautomoviles.com/wp-content/uploads/2026/10/AUDI-A6-16-1.jpeg",
-   "https://enriquecruzautomoviles.com/wp-content/uploads/2026/10/AUDI-A6-17.jpeg",
-   "https://enriquecruzautomoviles.com/wp-content/uploads/2026/10/AUDI-A6-19-1.jpeg",
-   "https://enriquecruzautomoviles.com/wp-content/uploads/2026/10/AUDI-A6-18-1.jpeg",
-   "https://enriquecruzautomoviles.com/wp-content/uploads/2026/10/AUDI-A6-8-1.jpeg",
-   "https://enriquecruzautomoviles.com/wp-content/uploads/2026/10/AUDI-A6-12-1.jpeg"
-  ]
+   "/fotos/16-00.jpg",
+   "/fotos/16-01.jpg",
+   "/fotos/16-02.jpg",
+   "/fotos/16-03.jpg",
+   "/fotos/16-04.jpg",
+   "/fotos/16-05.jpg",
+   "/fotos/16-06.jpg",
+   "/fotos/16-07.jpg",
+   "/fotos/16-08.jpg",
+   "/fotos/16-09.jpg",
+   "/fotos/16-10.jpg",
+   "/fotos/16-11.jpg",
+   "/fotos/16-12.jpg"
+  ],
+  "slugAntiguo": "audi-a6-quattro-s-tronic-39-990e",
+  "tipo": "Berlina o familiar",
+  "estado": "disponible"
  },
  {
-  "slug": "peugeot-expert-7-plazas-24-900e",
+  "slug": "peugeot-expert-9-plazas-2022",
   "marca": "Peugeot",
   "modelo": "Expert 9 Plazas",
   "fecha": "2026-10-19",
   "categorias": [
    "furgonetas"
   ],
-  "proximamente": false,
   "precio": 24900,
   "anio": 2022,
   "km": 73000,
@@ -594,28 +626,30 @@
   "plazas": 9,
   "garantiaMeses": 12,
   "fotos": [
-   "https://enriquecruzautomoviles.com/wp-content/uploads/2026/10/front-iz-expertr-2.jpg",
-   "https://enriquecruzautomoviles.com/wp-content/uploads/2026/10/front-expert-1.jpg",
-   "https://enriquecruzautomoviles.com/wp-content/uploads/2026/10/front-der-expert-1.jpg",
-   "https://enriquecruzautomoviles.com/wp-content/uploads/2026/10/tras-der-expert.jpg",
-   "https://enriquecruzautomoviles.com/wp-content/uploads/2026/10/tras-expert.jpg",
-   "https://enriquecruzautomoviles.com/wp-content/uploads/2026/10/tras-iz-expert-1200x903.jpg",
-   "https://enriquecruzautomoviles.com/wp-content/uploads/2026/10/interior-delanterp-expert-1-1200x903.jpg",
-   "https://enriquecruzautomoviles.com/wp-content/uploads/2026/10/intrior-exper-1-1200x903.jpg",
-   "https://enriquecruzautomoviles.com/wp-content/uploads/2026/10/interior-expert-2-1-1200x903.jpg",
-   "https://enriquecruzautomoviles.com/wp-content/uploads/2026/10/sillones-traseros-expert-1200x903.jpg",
-   "https://enriquecruzautomoviles.com/wp-content/uploads/2026/10/sillones-trasero-expert-1200x903.jpg"
-  ]
+   "/fotos/17-00.jpg",
+   "/fotos/17-01.jpg",
+   "/fotos/17-02.jpg",
+   "/fotos/17-03.jpg",
+   "/fotos/17-04.jpg",
+   "/fotos/17-05.jpg",
+   "/fotos/17-06.jpg",
+   "/fotos/17-07.jpg",
+   "/fotos/17-08.jpg",
+   "/fotos/17-09.jpg",
+   "/fotos/17-10.jpg"
+  ],
+  "slugAntiguo": "peugeot-expert-7-plazas-24-900e",
+  "tipo": "Furgoneta de pasajeros",
+  "estado": "disponible"
  },
  {
-  "slug": "mercedes-vito-27-990e-precio-sujeto-a-promocion",
+  "slug": "mercedes-benz-vito-v200d-2016",
   "marca": "Mercedes-Benz",
   "modelo": "Vito V200D",
   "fecha": "2026-09-21",
   "categorias": [
    "furgonetas"
   ],
-  "proximamente": false,
   "precio": 28990,
   "anio": 2016,
   "km": 137500,
@@ -630,25 +664,28 @@
   "plazas": 7,
   "garantiaMeses": 12,
   "fotos": [
-   "https://enriquecruzautomoviles.com/wp-content/uploads/2026/09/WhatsApp-Image-2026-09-17-at-09.23.35-1-1.jpeg",
-   "https://enriquecruzautomoviles.com/wp-content/uploads/2026/09/WhatsApp-Image-2026-09-17-at-09.23.36-5.jpeg",
-   "https://enriquecruzautomoviles.com/wp-content/uploads/2026/09/WhatsApp-Image-2026-09-17-at-09.23.35-2.jpeg",
-   "https://enriquecruzautomoviles.com/wp-content/uploads/2026/09/WhatsApp-Image-2026-09-17-at-10.47.52-1.jpeg",
-   "https://enriquecruzautomoviles.com/wp-content/uploads/2026/09/WhatsApp-Image-2026-09-17-at-10.47.52-3.jpeg",
-   "https://enriquecruzautomoviles.com/wp-content/uploads/2026/09/WhatsApp-Image-2026-09-17-at-10.47.52-2.jpeg",
-   "https://enriquecruzautomoviles.com/wp-content/uploads/2026/09/WhatsApp-Image-2026-09-17-at-10.47.52.jpeg",
-   "https://enriquecruzautomoviles.com/wp-content/uploads/2026/09/WhatsApp-Image-2026-09-17-at-09.23.36-3-1.jpeg",
-   "https://enriquecruzautomoviles.com/wp-content/uploads/2026/09/WhatsApp-Image-2026-09-17-at-09.23.36-4-1.jpeg",
-   "https://enriquecruzautomoviles.com/wp-content/uploads/2026/09/WhatsApp-Image-2026-09-17-at-09.24.12-3.jpeg",
-   "https://enriquecruzautomoviles.com/wp-content/uploads/2026/09/WhatsApp-Image-2026-09-17-at-09.24.12-1-1200x903.jpeg",
-   "https://enriquecruzautomoviles.com/wp-content/uploads/2026/09/WhatsApp-Image-2026-09-17-at-09.23.36-2-1-1200x903.jpeg",
-   "https://enriquecruzautomoviles.com/wp-content/uploads/2026/09/WhatsApp-Image-2026-09-17-at-09.24.12-1200x903.jpeg",
-   "https://enriquecruzautomoviles.com/wp-content/uploads/2026/09/WhatsApp-Image-2026-09-17-at-09.23.37-3-1200x903.jpeg",
-   "https://enriquecruzautomoviles.com/wp-content/uploads/2026/09/WhatsApp-Image-2026-09-17-at-09.23.37-1-1-1200x903.jpeg"
-  ]
+   "/fotos/18-00.jpg",
+   "/fotos/18-01.jpg",
+   "/fotos/18-02.jpg",
+   "/fotos/18-03.jpg",
+   "/fotos/18-04.jpg",
+   "/fotos/18-05.jpg",
+   "/fotos/18-06.jpg",
+   "/fotos/18-07.jpg",
+   "/fotos/18-08.jpg",
+   "/fotos/18-09.jpg",
+   "/fotos/18-10.jpg",
+   "/fotos/18-11.jpg",
+   "/fotos/18-12.jpg",
+   "/fotos/18-13.jpg",
+   "/fotos/18-14.jpg"
+  ],
+  "slugAntiguo": "mercedes-vito-27-990e-precio-sujeto-a-promocion",
+  "tipo": "Furgoneta de pasajeros",
+  "estado": "disponible"
  },
  {
-  "slug": "peugeot-rifter-16-900eprecio-sujeto-a-promocion",
+  "slug": "peugeot-rifter-2021",
   "marca": "Peugeot",
   "modelo": "Rifter",
   "fecha": "2026-09-16",
@@ -656,7 +693,6 @@
    "furgonetas",
    "oportunidades"
   ],
-  "proximamente": false,
   "precio": 15990,
   "anio": 2021,
   "km": 59000,
@@ -671,31 +707,33 @@
   "plazas": 5,
   "garantiaMeses": 24,
   "fotos": [
-   "http://enriquecruzautomoviles.com/wp-content/uploads/2026/09/WhatsApp-Image-2026-09-10-at-18.25.02-1-1200x903.jpeg",
-   "http://enriquecruzautomoviles.com/wp-content/uploads/2026/09/WhatsApp-Image-2026-09-10-at-18.25.01-3-1-1200x903.jpeg",
-   "http://enriquecruzautomoviles.com/wp-content/uploads/2026/09/WhatsApp-Image-2026-09-10-at-18.25.01-2-1-1200x903.jpeg",
-   "http://enriquecruzautomoviles.com/wp-content/uploads/2026/09/WhatsApp-Image-2026-09-10-at-18.24.59-2-1200x903.jpeg",
-   "http://enriquecruzautomoviles.com/wp-content/uploads/2026/09/WhatsApp-Image-2026-09-10-at-18.24.59-4-1200x903.jpeg",
-   "http://enriquecruzautomoviles.com/wp-content/uploads/2026/09/WhatsApp-Image-2026-09-10-at-18.24.59-1-1200x903.jpeg",
-   "http://enriquecruzautomoviles.com/wp-content/uploads/2026/09/WhatsApp-Image-2026-09-10-at-18.24.59-1200x903.jpeg",
-   "http://enriquecruzautomoviles.com/wp-content/uploads/2026/09/WhatsApp-Image-2026-09-10-at-18.25.01-1200x903.jpeg",
-   "http://enriquecruzautomoviles.com/wp-content/uploads/2026/09/WhatsApp-Image-2026-09-10-at-18.25.01-1-1200x903.jpeg",
-   "http://enriquecruzautomoviles.com/wp-content/uploads/2026/09/WhatsApp-Image-2026-09-10-at-18.25.00-1200x903.jpeg",
-   "http://enriquecruzautomoviles.com/wp-content/uploads/2026/09/WhatsApp-Image-2026-09-10-at-18.25.00-1-1200x903.jpeg",
-   "http://enriquecruzautomoviles.com/wp-content/uploads/2026/09/WhatsApp-Image-2026-09-10-at-18.25.00-2-1200x903.jpeg",
-   "http://enriquecruzautomoviles.com/wp-content/uploads/2026/09/WhatsApp-Image-2026-09-10-at-18.24.59-5-1200x903.jpeg",
-   "http://enriquecruzautomoviles.com/wp-content/uploads/2026/09/WhatsApp-Image-2026-09-10-at-18.25.00-3-1200x903.jpeg"
-  ]
+   "/fotos/19-00.jpg",
+   "/fotos/19-01.jpg",
+   "/fotos/19-02.jpg",
+   "/fotos/19-03.jpg",
+   "/fotos/19-04.jpg",
+   "/fotos/19-05.jpg",
+   "/fotos/19-06.jpg",
+   "/fotos/19-07.jpg",
+   "/fotos/19-08.jpg",
+   "/fotos/19-09.jpg",
+   "/fotos/19-10.jpg",
+   "/fotos/19-11.jpg",
+   "/fotos/19-12.jpg",
+   "/fotos/19-13.jpg"
+  ],
+  "slugAntiguo": "peugeot-rifter-16-900eprecio-sujeto-a-promocion",
+  "tipo": "Furgoneta de pasajeros",
+  "estado": "disponible"
  },
  {
-  "slug": "volvo-xc40-t5-hibrido-enchufable-26-990e-precio-sujeto-a-promocion",
+  "slug": "volvo-xc40-t5-hibrido-enchufable-2022",
   "marca": "Volvo",
   "modelo": "XC40 T5 Híbrido Enchufable",
   "fecha": "2026-08-12",
   "categorias": [
    "premium"
   ],
-  "proximamente": false,
   "precio": 26900,
   "anio": 2022,
   "km": 49500,
@@ -710,30 +748,32 @@
   "plazas": 5,
   "garantiaMeses": 24,
   "fotos": [
-   "https://enriquecruzautomoviles.com/wp-content/uploads/2026/08/PXL_20251209_174155471-1200x904.jpg",
-   "https://enriquecruzautomoviles.com/wp-content/uploads/2026/08/PXL_20251209_174132302-1200x904.jpg",
-   "https://enriquecruzautomoviles.com/wp-content/uploads/2026/08/PXL_20251209_174209571-1200x904.jpg",
-   "https://enriquecruzautomoviles.com/wp-content/uploads/2026/08/PXL_20251209_174519905-1200x904.jpg",
-   "https://enriquecruzautomoviles.com/wp-content/uploads/2026/08/PXL_20251209_174501930-1200x904.jpg",
-   "https://enriquecruzautomoviles.com/wp-content/uploads/2026/08/PXL_20251209_174509439-1200x904.jpg",
-   "https://enriquecruzautomoviles.com/wp-content/uploads/2026/08/PXL_20251209_174550206-1200x904.jpg",
-   "https://enriquecruzautomoviles.com/wp-content/uploads/2026/08/PXL_20251209_175022257-1200x904.jpg",
-   "https://enriquecruzautomoviles.com/wp-content/uploads/2026/08/PXL_20251209_175010654-1200x904.jpg",
-   "https://enriquecruzautomoviles.com/wp-content/uploads/2026/08/PXL_20251209_175116187-1200x904.jpg",
-   "https://enriquecruzautomoviles.com/wp-content/uploads/2026/08/PXL_20251209_175154368-1200x904.jpg",
-   "https://enriquecruzautomoviles.com/wp-content/uploads/2026/08/PXL_20251209_175035632-1200x904.jpg",
-   "https://enriquecruzautomoviles.com/wp-content/uploads/2026/08/PXL_20251209_175047033-1200x904.jpg"
-  ]
+   "/fotos/20-00.jpg",
+   "/fotos/20-01.jpg",
+   "/fotos/20-02.jpg",
+   "/fotos/20-03.jpg",
+   "/fotos/20-04.jpg",
+   "/fotos/20-05.jpg",
+   "/fotos/20-06.jpg",
+   "/fotos/20-07.jpg",
+   "/fotos/20-08.jpg",
+   "/fotos/20-09.jpg",
+   "/fotos/20-10.jpg",
+   "/fotos/20-11.jpg",
+   "/fotos/20-12.jpg"
+  ],
+  "slugAntiguo": "volvo-xc40-t5-hibrido-enchufable-26-990e-precio-sujeto-a-promocion",
+  "tipo": "SUV",
+  "estado": "disponible"
  },
  {
-  "slug": "bmw-x3-xdrive-30e-33-900e-precio-sujeto-a-promocion",
+  "slug": "bmw-x3-xdrive-30e-2020",
   "marca": "BMW",
   "modelo": "X3 xDrive 30E",
   "fecha": "2026-08-04",
   "categorias": [
    "premium"
   ],
-  "proximamente": false,
   "precio": 31900,
   "anio": 2020,
   "km": 61000,
@@ -748,30 +788,32 @@
   "plazas": 5,
   "garantiaMeses": 24,
   "fotos": [
-   "https://enriquecruzautomoviles.com/wp-content/uploads/2026/08/WhatsApp-Image-2026-08-04-at-17.46.27-5-1200x903.jpeg",
-   "https://enriquecruzautomoviles.com/wp-content/uploads/2026/08/WhatsApp-Image-2026-08-04-at-17.46.27-6-1200x903.jpeg",
-   "https://enriquecruzautomoviles.com/wp-content/uploads/2026/08/WhatsApp-Image-2026-08-04-at-17.46.27-4-1200x903.jpeg",
-   "https://enriquecruzautomoviles.com/wp-content/uploads/2026/08/WhatsApp-Image-2026-08-04-at-17.46.27-1200x903.jpeg",
-   "https://enriquecruzautomoviles.com/wp-content/uploads/2026/08/WhatsApp-Image-2026-08-04-at-17.46.27-2-1200x903.jpeg",
-   "https://enriquecruzautomoviles.com/wp-content/uploads/2026/08/WhatsApp-Image-2026-08-04-at-17.46.26-1-1200x903.jpeg",
-   "https://enriquecruzautomoviles.com/wp-content/uploads/2026/08/WhatsApp-Image-2026-08-04-at-17.46.26-1200x903.jpeg",
-   "https://enriquecruzautomoviles.com/wp-content/uploads/2026/08/PXL_20260310_173052419-1200x904.jpg",
-   "https://enriquecruzautomoviles.com/wp-content/uploads/2026/08/PXL_20260310_172706461-1200x904.jpg",
-   "https://enriquecruzautomoviles.com/wp-content/uploads/2026/08/PXL_20260310_173016792-1200x904.jpg",
-   "https://enriquecruzautomoviles.com/wp-content/uploads/2026/08/PXL_20260310_172717758-1200x904.jpg",
-   "https://enriquecruzautomoviles.com/wp-content/uploads/2026/08/PXL_20260310_172842995-1200x904.jpg",
-   "https://enriquecruzautomoviles.com/wp-content/uploads/2026/08/PXL_20260310_172647050-1200x904.jpg"
-  ]
+   "/fotos/21-00.jpg",
+   "/fotos/21-01.jpg",
+   "/fotos/21-02.jpg",
+   "/fotos/21-03.jpg",
+   "/fotos/21-04.jpg",
+   "/fotos/21-05.jpg",
+   "/fotos/21-06.jpg",
+   "/fotos/21-07.jpg",
+   "/fotos/21-08.jpg",
+   "/fotos/21-09.jpg",
+   "/fotos/21-10.jpg",
+   "/fotos/21-11.jpg",
+   "/fotos/21-12.jpg"
+  ],
+  "slugAntiguo": "bmw-x3-xdrive-30e-33-900e-precio-sujeto-a-promocion",
+  "tipo": "SUV",
+  "estado": "disponible"
  },
  {
-  "slug": "opel-movano-l2h2-20-900e-precio-sujeto-a-promocion",
+  "slug": "opel-movano-l2h2-2022-2",
   "marca": "Opel",
   "modelo": "Movano L2H2",
   "fecha": "2026-08-04",
   "categorias": [
    "furgonetas"
   ],
-  "proximamente": false,
   "precio": 21900,
   "anio": 2022,
   "km": 93000,
@@ -786,25 +828,27 @@
   "plazas": 3,
   "garantiaMeses": 12,
   "fotos": [
-   "https://enriquecruzautomoviles.com/wp-content/uploads/2026/08/fuera.png",
-   "https://enriquecruzautomoviles.com/wp-content/uploads/2026/08/PXL_20260804_085539363-1200x904.jpg",
-   "https://enriquecruzautomoviles.com/wp-content/uploads/2026/08/PXL_20260804_085554713-1200x904.jpg",
-   "https://enriquecruzautomoviles.com/wp-content/uploads/2026/08/PXL_20260804_085719528-1200x904.jpg",
-   "https://enriquecruzautomoviles.com/wp-content/uploads/2026/08/PXL_20260804_085723986-1-1200x904.jpg",
-   "http://enriquecruzautomoviles.com/wp-content/uploads/2026/08/PXL_20260804_085827611-1-1200x904.jpg",
-   "https://enriquecruzautomoviles.com/wp-content/uploads/2026/08/PXL_20260804_085833063-1-1200x904.jpg",
-   "https://enriquecruzautomoviles.com/wp-content/uploads/2026/08/parte-1.png"
-  ]
+   "/fotos/22-00.jpg",
+   "/fotos/22-01.jpg",
+   "/fotos/22-02.jpg",
+   "/fotos/22-03.jpg",
+   "/fotos/22-04.jpg",
+   "/fotos/22-05.jpg",
+   "/fotos/22-06.jpg",
+   "/fotos/22-07.jpg"
+  ],
+  "slugAntiguo": "opel-movano-l2h2-20-900e-precio-sujeto-a-promocion",
+  "tipo": "Furgoneta de carga",
+  "estado": "disponible"
  },
  {
-  "slug": "audi-q3-s-tronic-advance-28-990e-precio-sujeto-a-promocionproximamente",
+  "slug": "audi-q3-s-tronic-advance-2021",
   "marca": "Audi",
   "modelo": "Q3 S Tronic Advance",
   "fecha": "2026-07-28",
   "categorias": [
    "premium"
   ],
-  "proximamente": false,
   "precio": 28490,
   "anio": 2021,
   "km": 40000,
@@ -819,29 +863,31 @@
   "plazas": 5,
   "garantiaMeses": 24,
   "fotos": [
-   "https://enriquecruzautomoviles.com/wp-content/uploads/2026/07/FRONT-Q3.jpg",
-   "https://enriquecruzautomoviles.com/wp-content/uploads/2026/07/FRONT-IZ-Q3.jpg",
-   "https://enriquecruzautomoviles.com/wp-content/uploads/2026/07/FRONT-DER-Q3.jpg",
-   "https://enriquecruzautomoviles.com/wp-content/uploads/2026/07/TRAS-DER-Q3.jpg",
-   "https://enriquecruzautomoviles.com/wp-content/uploads/2026/07/TRAS-Q3.jpg",
-   "https://enriquecruzautomoviles.com/wp-content/uploads/2026/07/TRAS-IZ-Q3.jpg",
-   "https://enriquecruzautomoviles.com/wp-content/uploads/2026/07/VOLANTE-Q3.jpg",
-   "https://enriquecruzautomoviles.com/wp-content/uploads/2026/07/INTERIOR-Q3.jpg",
-   "https://enriquecruzautomoviles.com/wp-content/uploads/2026/07/SILLONES-DEL-Q3.jpg",
-   "https://enriquecruzautomoviles.com/wp-content/uploads/2026/07/SILLONES-TRASEROS-Q3.jpg",
-   "https://enriquecruzautomoviles.com/wp-content/uploads/2026/07/TECHO-Q3.jpg",
-   "https://enriquecruzautomoviles.com/wp-content/uploads/2026/07/INT-Q3-1200x903.jpg"
-  ]
+   "/fotos/23-00.jpg",
+   "/fotos/23-01.jpg",
+   "/fotos/23-02.jpg",
+   "/fotos/23-03.jpg",
+   "/fotos/23-04.jpg",
+   "/fotos/23-05.jpg",
+   "/fotos/23-06.jpg",
+   "/fotos/23-07.jpg",
+   "/fotos/23-08.jpg",
+   "/fotos/23-09.jpg",
+   "/fotos/23-10.jpg",
+   "/fotos/23-11.jpg"
+  ],
+  "slugAntiguo": "audi-q3-s-tronic-advance-28-990e-precio-sujeto-a-promocionproximamente",
+  "tipo": "SUV",
+  "estado": "disponible"
  },
  {
-  "slug": "bmw-x3-xdrive-30e-37-900e-precio-sujeto-a-promocionproximamente",
+  "slug": "bmw-x3-xdrive-30e-2022",
   "marca": "BMW",
   "modelo": "X3 xDrive 30E",
   "fecha": "2026-07-27",
   "categorias": [
    "premium"
   ],
-  "proximamente": false,
   "precio": 31900,
   "anio": 2022,
   "km": 47000,
@@ -856,26 +902,28 @@
   "plazas": 5,
   "garantiaMeses": 24,
   "fotos": [
-   "https://enriquecruzautomoviles.com/wp-content/uploads/2026/07/FRONT-IZ-X3-1200x903.jpg",
-   "https://enriquecruzautomoviles.com/wp-content/uploads/2026/07/FRONT-X3-1200x903.jpg",
-   "https://enriquecruzautomoviles.com/wp-content/uploads/2026/07/FRONT-DER-X3-1200x903.jpg",
-   "https://enriquecruzautomoviles.com/wp-content/uploads/2026/07/TRAS-DER-X3-1200x903.jpg",
-   "https://enriquecruzautomoviles.com/wp-content/uploads/2026/07/TRAS-X3-1200x903.jpg",
-   "https://enriquecruzautomoviles.com/wp-content/uploads/2026/07/TRAS-IZ-X3-1200x903.jpg",
-   "https://enriquecruzautomoviles.com/wp-content/uploads/2026/07/VOLANTE-X3-1200x903.jpg",
-   "https://enriquecruzautomoviles.com/wp-content/uploads/2026/07/SILLONES-X3-1200x903.jpg",
-   "https://enriquecruzautomoviles.com/wp-content/uploads/2026/07/SILLONES-TRAS-X3-1200x903.jpg"
-  ]
+   "/fotos/24-00.jpg",
+   "/fotos/24-01.jpg",
+   "/fotos/24-02.jpg",
+   "/fotos/24-03.jpg",
+   "/fotos/24-04.jpg",
+   "/fotos/24-05.jpg",
+   "/fotos/24-06.jpg",
+   "/fotos/24-07.jpg",
+   "/fotos/24-08.jpg"
+  ],
+  "slugAntiguo": "bmw-x3-xdrive-30e-37-900e-precio-sujeto-a-promocionproximamente",
+  "tipo": "SUV",
+  "estado": "disponible"
  },
  {
-  "slug": "bmw-serie-2-32-990e-precio-sujeto-a-promocion",
+  "slug": "bmw-serie-2-2019",
   "marca": "BMW",
   "modelo": "Serie 2",
   "fecha": "2026-06-26",
   "categorias": [
    "premium"
   ],
-  "proximamente": false,
   "precio": 32990,
   "anio": 2019,
   "km": 63000,
@@ -890,29 +938,31 @@
   "plazas": null,
   "garantiaMeses": 24,
   "fotos": [
-   "https://enriquecruzautomoviles.com/wp-content/uploads/2026/06/PXL_20260420_112641454-1200x904.jpg",
-   "https://enriquecruzautomoviles.com/wp-content/uploads/2026/06/PXL_20260420_112632101-1200x904.jpg",
-   "https://enriquecruzautomoviles.com/wp-content/uploads/2026/06/PXL_20260420_112652755-1200x904.jpg",
-   "https://enriquecruzautomoviles.com/wp-content/uploads/2026/06/PXL_20260420_112149833-1200x904.jpg",
-   "https://enriquecruzautomoviles.com/wp-content/uploads/2026/06/PXL_20260420_112137562-1200x904.jpg",
-   "https://enriquecruzautomoviles.com/wp-content/uploads/2026/06/PXL_20260420_112202936-1200x904.jpg",
-   "https://enriquecruzautomoviles.com/wp-content/uploads/2026/06/PXL_20260420_112218011-1200x904.jpg",
-   "https://enriquecruzautomoviles.com/wp-content/uploads/2026/06/PXL_20260420_112748861-1200x904.jpg",
-   "https://enriquecruzautomoviles.com/wp-content/uploads/2026/06/PXL_20260420_112830264-1200x904.jpg",
-   "https://enriquecruzautomoviles.com/wp-content/uploads/2026/06/PXL_20260420_112839436-1200x904.jpg",
-   "https://enriquecruzautomoviles.com/wp-content/uploads/2026/06/PXL_20260420_113013228-1200x904.jpg",
-   "https://enriquecruzautomoviles.com/wp-content/uploads/2026/06/PXL_20260420_112811431-1200x904.jpg"
-  ]
+   "/fotos/25-00.jpg",
+   "/fotos/25-01.jpg",
+   "/fotos/25-02.jpg",
+   "/fotos/25-03.jpg",
+   "/fotos/25-04.jpg",
+   "/fotos/25-05.jpg",
+   "/fotos/25-06.jpg",
+   "/fotos/25-07.jpg",
+   "/fotos/25-08.jpg",
+   "/fotos/25-09.jpg",
+   "/fotos/25-10.jpg",
+   "/fotos/25-11.jpg"
+  ],
+  "slugAntiguo": "bmw-serie-2-32-990e-precio-sujeto-a-promocion",
+  "tipo": "Compacto",
+  "estado": "disponible"
  },
  {
-  "slug": "ford-trnasit-l3h2-9-plazas-28-500-precio-sujeto-a-promocion",
+  "slug": "ford-transit-l3h2-9-plazas",
   "marca": "Ford",
   "modelo": "Transit L3H2 9 Plazas",
   "fecha": "2026-06-24",
   "categorias": [
    "furgonetas"
   ],
-  "proximamente": false,
   "precio": 27500,
   "anio": null,
   "km": 73000,
@@ -927,34 +977,36 @@
   "plazas": 9,
   "garantiaMeses": 12,
   "fotos": [
-   "https://enriquecruzautomoviles.com/wp-content/uploads/2026/06/FORD-TRANSIT-L3H2-9-PLAZAS-1-1-1200x903.jpeg",
-   "https://enriquecruzautomoviles.com/wp-content/uploads/2026/06/FORD-TRANSIT-L3H2-9-PLAZAS-2-1-1200x903.jpeg",
-   "https://enriquecruzautomoviles.com/wp-content/uploads/2026/06/FORD-TRANSIT-L3H2-9-PLAZAS-3-1-1200x903.jpeg",
-   "https://enriquecruzautomoviles.com/wp-content/uploads/2026/06/FORD-TRANSIT-L3H2-9-PLAZAS-4-1-1200x903.jpeg",
-   "https://enriquecruzautomoviles.com/wp-content/uploads/2026/06/FORD-TRANSIT-L3H2-9-PLAZAS-5-1-1200x903.jpeg",
-   "https://enriquecruzautomoviles.com/wp-content/uploads/2026/06/FORD-TRANSIT-L3H2-9-PLAZAS-17-1200x903.jpeg",
-   "https://enriquecruzautomoviles.com/wp-content/uploads/2026/06/FORD-TRANSIT-L3H2-9-PLAZAS-6-1-1200x903.jpeg",
-   "https://enriquecruzautomoviles.com/wp-content/uploads/2026/06/FORD-TRANSIT-L3H2-9-PLAZAS-7-1-1200x903.jpeg",
-   "https://enriquecruzautomoviles.com/wp-content/uploads/2026/06/FORD-TRANSIT-L3H2-9-PLAZAS-8-1-1200x903.jpeg",
-   "https://enriquecruzautomoviles.com/wp-content/uploads/2026/06/FORD-TRANSIT-L3H2-9-PLAZAS-9-1-1200x903.jpeg",
-   "https://enriquecruzautomoviles.com/wp-content/uploads/2026/06/FORD-TRANSIT-L3H2-9-PLAZAS-12-1200x903.jpeg",
-   "https://enriquecruzautomoviles.com/wp-content/uploads/2026/06/FORD-TRANSIT-L3H2-9-PLAZAS-10-1-1200x903.jpeg",
-   "https://enriquecruzautomoviles.com/wp-content/uploads/2026/06/FORD-TRANSIT-L3H2-9-PLAZAS-11-1-1200x903.jpeg",
-   "https://enriquecruzautomoviles.com/wp-content/uploads/2026/06/FORD-TRANSIT-L3H2-9-PLAZAS-13-1200x903.jpeg",
-   "https://enriquecruzautomoviles.com/wp-content/uploads/2026/06/FORD-TRANSIT-L3H2-9-PLAZAS-15-1200x903.jpeg",
-   "https://enriquecruzautomoviles.com/wp-content/uploads/2026/06/FORD-TRANSIT-L3H2-9-PLAZAS-16-1200x903.jpeg",
-   "https://enriquecruzautomoviles.com/wp-content/uploads/2026/06/FORD-TRANSIT-L3H2-9-PLAZAS-18-1200x903.jpeg"
-  ]
+   "/fotos/26-00.jpg",
+   "/fotos/26-01.jpg",
+   "/fotos/26-02.jpg",
+   "/fotos/26-03.jpg",
+   "/fotos/26-04.jpg",
+   "/fotos/26-05.jpg",
+   "/fotos/26-06.jpg",
+   "/fotos/26-07.jpg",
+   "/fotos/26-08.jpg",
+   "/fotos/26-09.jpg",
+   "/fotos/26-10.jpg",
+   "/fotos/26-11.jpg",
+   "/fotos/26-12.jpg",
+   "/fotos/26-13.jpg",
+   "/fotos/26-14.jpg",
+   "/fotos/26-15.jpg",
+   "/fotos/26-16.jpg"
+  ],
+  "slugAntiguo": "ford-trnasit-l3h2-9-plazas-28-500-precio-sujeto-a-promocion",
+  "tipo": "Furgoneta de pasajeros",
+  "estado": "disponible"
  },
  {
-  "slug": "renault-kangoo-_7-900e-precio-sujeto-a-promocion",
+  "slug": "renault-kangoo-2017-2",
   "marca": "Renault",
   "modelo": "Kangoo",
   "fecha": "2026-06-03",
   "categorias": [
    "furgonetas"
   ],
-  "proximamente": false,
   "precio": 8900,
   "anio": 2017,
   "km": 164000,
@@ -969,28 +1021,30 @@
   "plazas": 2,
   "garantiaMeses": 12,
   "fotos": [
-   "https://enriquecruzautomoviles.com/wp-content/uploads/2026/06/PXL_20260603_081006031-1200x904.jpg",
-   "https://enriquecruzautomoviles.com/wp-content/uploads/2026/06/PXL_20260603_075735027-1200x904.jpg",
-   "https://enriquecruzautomoviles.com/wp-content/uploads/2026/06/PXL_20260603_080108507-1200x904.jpg",
-   "https://enriquecruzautomoviles.com/wp-content/uploads/2026/06/PXL_20260603_081544302-1200x904.jpg",
-   "https://enriquecruzautomoviles.com/wp-content/uploads/2026/06/PXL_20260603_081520143-1200x904.jpg",
-   "https://enriquecruzautomoviles.com/wp-content/uploads/2026/06/PXL_20260603_081527180-1200x904.jpg",
-   "https://enriquecruzautomoviles.com/wp-content/uploads/2026/06/PXL_20260603_081626865-1200x904.jpg",
-   "https://enriquecruzautomoviles.com/wp-content/uploads/2026/06/PXL_20260603_081622214-1200x904.jpg",
-   "https://enriquecruzautomoviles.com/wp-content/uploads/2026/06/PXL_20260603_081714714-1200x904.jpg",
-   "https://enriquecruzautomoviles.com/wp-content/uploads/2026/06/PXL_20260603_081034053-1200x904.jpg",
-   "https://enriquecruzautomoviles.com/wp-content/uploads/2026/06/PXL_20260603_081739933-1200x904.jpg"
-  ]
+   "/fotos/27-00.jpg",
+   "/fotos/27-01.jpg",
+   "/fotos/27-02.jpg",
+   "/fotos/27-03.jpg",
+   "/fotos/27-04.jpg",
+   "/fotos/27-05.jpg",
+   "/fotos/27-06.jpg",
+   "/fotos/27-07.jpg",
+   "/fotos/27-08.jpg",
+   "/fotos/27-09.jpg",
+   "/fotos/27-10.jpg"
+  ],
+  "slugAntiguo": "renault-kangoo-_7-900e-precio-sujeto-a-promocion",
+  "tipo": "Furgoneta de carga",
+  "estado": "disponible"
  },
  {
-  "slug": "bmw-serie-1-m-2-0-150cv-34-400eprecio-sujeto-a-promocion",
+  "slug": "bmw-serie-1-m-2-0-150cv-2024",
   "marca": "BMW",
   "modelo": "Serie 1-M 2.0 150CV",
   "fecha": "2026-03-17",
   "categorias": [
    "premium"
   ],
-  "proximamente": false,
   "precio": 29990,
   "anio": 2024,
   "km": 34000,
@@ -1005,35 +1059,37 @@
   "plazas": 5,
   "garantiaMeses": 24,
   "fotos": [
-   "https://enriquecruzautomoviles.com/wp-content/uploads/2026/03/WhatsApp-Image-2026-08-07-at-17.44.28-1200x903.jpeg",
-   "https://enriquecruzautomoviles.com/wp-content/uploads/2026/03/WhatsApp-Image-2026-08-07-at-16.20.25-1200x903.jpeg",
-   "https://enriquecruzautomoviles.com/wp-content/uploads/2026/03/WhatsApp-Image-2026-08-07-at-16.20.25-1-1200x903.jpeg",
-   "https://enriquecruzautomoviles.com/wp-content/uploads/2026/03/WhatsApp-Image-2026-08-07-at-17.04.11-1200x903.jpeg",
-   "https://enriquecruzautomoviles.com/wp-content/uploads/2026/03/WhatsApp-Image-2026-08-07-at-17.04.11-1-1200x903.jpeg",
-   "https://enriquecruzautomoviles.com/wp-content/uploads/2026/03/WhatsApp-Image-2026-08-07-at-17.04.10-2-1200x903.jpeg",
-   "https://enriquecruzautomoviles.com/wp-content/uploads/2026/03/WhatsApp-Image-2026-08-07-at-17.04.10-1-1200x903.jpeg",
-   "https://enriquecruzautomoviles.com/wp-content/uploads/2026/03/PXL_20251030_113759547-1200x904.jpg",
-   "https://enriquecruzautomoviles.com/wp-content/uploads/2026/03/PXL_20251030_113945159-1200x904.jpg",
-   "https://enriquecruzautomoviles.com/wp-content/uploads/2026/03/PXL_20251030_113546614-1200x904.jpg",
-   "https://enriquecruzautomoviles.com/wp-content/uploads/2026/03/PXL_20251030_113626150-1200x1594.jpg",
-   "https://enriquecruzautomoviles.com/wp-content/uploads/2026/03/PXL_20251030_114617333-1200x904.jpg",
-   "https://enriquecruzautomoviles.com/wp-content/uploads/2026/03/PXL_20251030_113709198-1200x904.jpg",
-   "https://enriquecruzautomoviles.com/wp-content/uploads/2026/03/WhatsApp-Image-2026-08-07-at-17.04.10-1200x903.jpeg",
-   "https://enriquecruzautomoviles.com/wp-content/uploads/2026/03/PXL_20251030_113518706-1200x1594.jpg",
-   "https://enriquecruzautomoviles.com/wp-content/uploads/2026/03/PXL_20251030_125247428-1200x904.jpg",
-   "https://enriquecruzautomoviles.com/wp-content/uploads/2026/03/PXL_20251030_125311515-1200x904.jpg",
-   "https://enriquecruzautomoviles.com/wp-content/uploads/2026/03/PXL_20251030_113501143-1200x904.jpg"
-  ]
+   "/fotos/28-00.jpg",
+   "/fotos/28-01.jpg",
+   "/fotos/28-02.jpg",
+   "/fotos/28-03.jpg",
+   "/fotos/28-04.jpg",
+   "/fotos/28-05.jpg",
+   "/fotos/28-06.jpg",
+   "/fotos/28-07.jpg",
+   "/fotos/28-08.jpg",
+   "/fotos/28-09.jpg",
+   "/fotos/28-10.jpg",
+   "/fotos/28-11.jpg",
+   "/fotos/28-12.jpg",
+   "/fotos/28-13.jpg",
+   "/fotos/28-14.jpg",
+   "/fotos/28-15.jpg",
+   "/fotos/28-16.jpg",
+   "/fotos/28-17.jpg"
+  ],
+  "slugAntiguo": "bmw-serie-1-m-2-0-150cv-34-400eprecio-sujeto-a-promocion",
+  "tipo": "Compacto",
+  "estado": "disponible"
  },
  {
-  "slug": "mercedes-benz-clase-g-84-990e",
+  "slug": "mercedes-benz-clase-g-2017",
   "marca": "Mercedes-Benz",
   "modelo": "Clase G",
   "fecha": "2026-03-17",
   "categorias": [
    "premium"
   ],
-  "proximamente": false,
   "precio": 78900,
   "anio": 2017,
   "km": 120000,
@@ -1048,34 +1104,36 @@
   "plazas": 5,
   "garantiaMeses": 12,
   "fotos": [
-   "https://enriquecruzautomoviles.com/wp-content/uploads/2026/03/PXL_20251205_125009149-1200x904.jpg",
-   "https://enriquecruzautomoviles.com/wp-content/uploads/2026/03/PXL_20251205_124839705-1200x904.jpg",
-   "https://enriquecruzautomoviles.com/wp-content/uploads/2026/03/PXL_20251205_124938515-1200x904.jpg",
-   "https://enriquecruzautomoviles.com/wp-content/uploads/2026/03/PXL_20251205_125449901-1200x904.jpg",
-   "https://enriquecruzautomoviles.com/wp-content/uploads/2026/03/PXL_20251205_125418446-1200x904.jpg",
-   "https://enriquecruzautomoviles.com/wp-content/uploads/2026/03/PXL_20251205_125429657-1200x904.jpg",
-   "https://enriquecruzautomoviles.com/wp-content/uploads/2026/03/PXL_20251205_125521917-1200x904.jpg",
-   "https://enriquecruzautomoviles.com/wp-content/uploads/2026/03/PXL_20251205_125537530-1200x904.jpg",
-   "https://enriquecruzautomoviles.com/wp-content/uploads/2026/03/PXL_20251205_130007529-1200x904.jpg",
-   "https://enriquecruzautomoviles.com/wp-content/uploads/2026/03/PXL_20251205_130232745-1200x904.jpg",
-   "https://enriquecruzautomoviles.com/wp-content/uploads/2026/03/PXL_20251205_130028347-1200x904.jpg",
-   "https://enriquecruzautomoviles.com/wp-content/uploads/2026/03/PXL_20251205_130046222-1200x904.jpg",
-   "https://enriquecruzautomoviles.com/wp-content/uploads/2026/03/PXL_20251205_130054582-1200x904.jpg",
-   "https://enriquecruzautomoviles.com/wp-content/uploads/2026/03/PXL_20251205_130107478-1200x904.jpg",
-   "https://enriquecruzautomoviles.com/wp-content/uploads/2026/03/PXL_20251205_130121936-1200x904.jpg",
-   "https://enriquecruzautomoviles.com/wp-content/uploads/2026/03/PXL_20251205_130201936-1200x904.jpg",
-   "https://enriquecruzautomoviles.com/wp-content/uploads/2026/03/PXL_20251205_130214933-1200x904.jpg"
-  ]
+   "/fotos/29-00.jpg",
+   "/fotos/29-01.jpg",
+   "/fotos/29-02.jpg",
+   "/fotos/29-03.jpg",
+   "/fotos/29-04.jpg",
+   "/fotos/29-05.jpg",
+   "/fotos/29-06.jpg",
+   "/fotos/29-07.jpg",
+   "/fotos/29-08.jpg",
+   "/fotos/29-09.jpg",
+   "/fotos/29-10.jpg",
+   "/fotos/29-11.jpg",
+   "/fotos/29-12.jpg",
+   "/fotos/29-13.jpg",
+   "/fotos/29-14.jpg",
+   "/fotos/29-15.jpg",
+   "/fotos/29-16.jpg"
+  ],
+  "slugAntiguo": "mercedes-benz-clase-g-84-990e",
+  "tipo": "SUV",
+  "estado": "disponible"
  },
  {
-  "slug": "mini-cooper-john-works-gp-47-990eprecio-sujeto-a-promocion",
+  "slug": "mini-cooper-john-works-gp-2020",
   "marca": "MINI",
   "modelo": "Cooper John Works GP",
   "fecha": "2026-03-17",
   "categorias": [
    "premium"
   ],
-  "proximamente": false,
   "precio": 41990,
   "anio": 2020,
   "km": 45000,
@@ -1090,31 +1148,33 @@
   "plazas": 2,
   "garantiaMeses": 12,
   "fotos": [
-   "https://enriquecruzautomoviles.com/wp-content/uploads/2026/03/PXL_20251223_181101625-1200x904.jpg",
-   "https://enriquecruzautomoviles.com/wp-content/uploads/2026/03/PXL_20251223_181045522-1200x904.jpg",
-   "https://enriquecruzautomoviles.com/wp-content/uploads/2026/03/PXL_20251223_181051561-1200x904.jpg",
-   "https://enriquecruzautomoviles.com/wp-content/uploads/2026/03/PXL_20251223_181236256-1200x904.jpg",
-   "https://enriquecruzautomoviles.com/wp-content/uploads/2026/03/PXL_20251223_181217920-1200x904.jpg",
-   "https://enriquecruzautomoviles.com/wp-content/uploads/2026/03/PXL_20251223_181226448-1200x904.jpg",
-   "https://enriquecruzautomoviles.com/wp-content/uploads/2026/03/PXL_20251223_181252145-1200x904.jpg",
-   "https://enriquecruzautomoviles.com/wp-content/uploads/2026/03/PXL_20251223_181249230-1200x904.jpg",
-   "https://enriquecruzautomoviles.com/wp-content/uploads/2026/03/PXL_20251223_181257554-1200x904.jpg",
-   "https://enriquecruzautomoviles.com/wp-content/uploads/2026/03/PXL_20251223_181323942-1200x904.jpg",
-   "https://enriquecruzautomoviles.com/wp-content/uploads/2026/03/PXL_20251223_181427968-1200x904.jpg",
-   "https://enriquecruzautomoviles.com/wp-content/uploads/2026/03/PXL_20251223_181410960-1200x904.jpg",
-   "https://enriquecruzautomoviles.com/wp-content/uploads/2026/03/PXL_20251223_181330677-1200x904.jpg",
-   "https://enriquecruzautomoviles.com/wp-content/uploads/2026/03/PXL_20251223_181336600-1200x904.jpg"
-  ]
+   "/fotos/30-00.jpg",
+   "/fotos/30-01.jpg",
+   "/fotos/30-02.jpg",
+   "/fotos/30-03.jpg",
+   "/fotos/30-04.jpg",
+   "/fotos/30-05.jpg",
+   "/fotos/30-06.jpg",
+   "/fotos/30-07.jpg",
+   "/fotos/30-08.jpg",
+   "/fotos/30-09.jpg",
+   "/fotos/30-10.jpg",
+   "/fotos/30-11.jpg",
+   "/fotos/30-12.jpg",
+   "/fotos/30-13.jpg"
+  ],
+  "slugAntiguo": "mini-cooper-john-works-gp-47-990eprecio-sujeto-a-promocion",
+  "tipo": "Compacto",
+  "estado": "disponible"
  },
  {
-  "slug": "peugeot-expert-3-plazas-17-900e-precio-sujeto-a-promocion",
+  "slug": "peugeot-expert-3-plazas-2021",
   "marca": "Peugeot",
   "modelo": "Expert 3 Plazas",
   "fecha": "2026-03-17",
   "categorias": [
    "furgonetas"
   ],
-  "proximamente": false,
   "precio": 17900,
   "anio": 2021,
   "km": 86000,
@@ -1129,27 +1189,29 @@
   "plazas": 3,
   "garantiaMeses": 12,
   "fotos": [
-   "https://enriquecruzautomoviles.com/wp-content/uploads/2026/03/PXL_20260304_130946147-1-1200x904.jpg",
-   "https://enriquecruzautomoviles.com/wp-content/uploads/2026/03/PXL_20260304_130936694-1-1200x904.jpg",
-   "https://enriquecruzautomoviles.com/wp-content/uploads/2026/03/PXL_20260304_130959311-1-1200x904.jpg",
-   "https://enriquecruzautomoviles.com/wp-content/uploads/2026/03/PXL_20260304_131421307-1-1200x904.jpg",
-   "https://enriquecruzautomoviles.com/wp-content/uploads/2026/03/PXL_20260304_131412350-1-1200x904.jpg",
-   "https://enriquecruzautomoviles.com/wp-content/uploads/2026/03/PXL_20260304_131430799-1-1200x904.jpg",
-   "https://enriquecruzautomoviles.com/wp-content/uploads/2026/03/PXL_20260304_131452428-1-1200x904.jpg",
-   "https://enriquecruzautomoviles.com/wp-content/uploads/2026/03/PXL_20260304_131501624-1-1200x904.jpg",
-   "https://enriquecruzautomoviles.com/wp-content/uploads/2026/03/PXL_20260304_132121471-1-1200x904.jpg",
-   "https://enriquecruzautomoviles.com/wp-content/uploads/2026/03/PXL_20260304_131723770-1-1200x904.jpg"
-  ]
+   "/fotos/31-00.jpg",
+   "/fotos/31-01.jpg",
+   "/fotos/31-02.jpg",
+   "/fotos/31-03.jpg",
+   "/fotos/31-04.jpg",
+   "/fotos/31-05.jpg",
+   "/fotos/31-06.jpg",
+   "/fotos/31-07.jpg",
+   "/fotos/31-08.jpg",
+   "/fotos/31-09.jpg"
+  ],
+  "slugAntiguo": "peugeot-expert-3-plazas-17-900e-precio-sujeto-a-promocion",
+  "tipo": "Furgoneta de carga",
+  "estado": "disponible"
  },
  {
-  "slug": "renault-kangoo-1-5-95cv-18-500e-precio-sujeto-a-promocion",
+  "slug": "renault-kangoo-1-5-95cv-2021",
   "marca": "Renault",
   "modelo": "Kangoo 1.5 95CV",
   "fecha": "2026-03-10",
   "categorias": [
    "furgonetas"
   ],
-  "proximamente": false,
   "precio": 17790,
   "anio": 2021,
   "km": 57000,
@@ -1164,29 +1226,31 @@
   "plazas": 5,
   "garantiaMeses": 24,
   "fotos": [
-   "https://enriquecruzautomoviles.com/wp-content/uploads/2026/03/PXL_20260309_181043444-1200x904.jpg",
-   "https://enriquecruzautomoviles.com/wp-content/uploads/2026/03/PXL_20260309_181023704-1200x904.jpg",
-   "https://enriquecruzautomoviles.com/wp-content/uploads/2026/03/PXL_20260309_181054860-1200x904.jpg",
-   "https://enriquecruzautomoviles.com/wp-content/uploads/2026/03/PXL_20260309_181420199-1200x904.jpg",
-   "https://enriquecruzautomoviles.com/wp-content/uploads/2026/03/PXL_20260309_181411720-1200x904.jpg",
-   "https://enriquecruzautomoviles.com/wp-content/uploads/2026/03/PXL_20260309_181429385-1200x904.jpg",
-   "https://enriquecruzautomoviles.com/wp-content/uploads/2026/03/PXL_20260309_181443660-1200x904.jpg",
-   "https://enriquecruzautomoviles.com/wp-content/uploads/2026/03/PXL_20260309_181448666-1200x904.jpg",
-   "https://enriquecruzautomoviles.com/wp-content/uploads/2026/03/PXL_20260309_181537604-1200x904.jpg",
-   "https://enriquecruzautomoviles.com/wp-content/uploads/2026/03/PXL_20260309_181559139-1200x904.jpg",
-   "https://enriquecruzautomoviles.com/wp-content/uploads/2026/03/PXL_20260309_181604536-1200x904.jpg",
-   "https://enriquecruzautomoviles.com/wp-content/uploads/2026/03/PXL_20260309_181618367-1200x904.jpg",
-   "https://enriquecruzautomoviles.com/wp-content/uploads/2026/03/PXL_20260309_180513591-1200x904.jpg",
-   "https://enriquecruzautomoviles.com/wp-content/uploads/2026/03/PXL_20260309_181514488-1200x904.jpg"
-  ]
+   "/fotos/32-00.jpg",
+   "/fotos/32-01.jpg",
+   "/fotos/32-02.jpg",
+   "/fotos/32-03.jpg",
+   "/fotos/32-04.jpg",
+   "/fotos/32-05.jpg",
+   "/fotos/32-06.jpg",
+   "/fotos/32-07.jpg",
+   "/fotos/32-08.jpg",
+   "/fotos/32-09.jpg",
+   "/fotos/32-10.jpg",
+   "/fotos/32-11.jpg",
+   "/fotos/32-12.jpg",
+   "/fotos/32-13.jpg"
+  ],
+  "slugAntiguo": "renault-kangoo-1-5-95cv-18-500e-precio-sujeto-a-promocion",
+  "tipo": "Furgoneta de pasajeros",
+  "estado": "disponible"
  },
  {
-  "slug": "bmw-x2-sdrive18i-26-950e",
+  "slug": "bmw-x2-sdrive18i-2020",
   "marca": "BMW",
   "modelo": "X2 sDrive18i",
   "fecha": "2024-10-21",
   "categorias": [],
-  "proximamente": false,
   "precio": 27950,
   "anio": 2020,
   "km": 49000,
@@ -1201,19 +1265,22 @@
   "plazas": 5,
   "garantiaMeses": 24,
   "fotos": [
-   "https://enriquecruzautomoviles.com/wp-content/uploads/2024/10/b957c573-a375-43b9-89a4-7966d3376d1c-1-1200x676.jpeg",
-   "https://enriquecruzautomoviles.com/wp-content/uploads/2024/10/2b5dc638-e148-452f-b7bd-a47766d20d5b-1-1200x676.jpeg",
-   "https://enriquecruzautomoviles.com/wp-content/uploads/2024/10/06ed463c-ce59-4abf-a24b-d917b8593c7a-1-1200x676.jpeg",
-   "https://enriquecruzautomoviles.com/wp-content/uploads/2024/10/bcbab80e-6ab5-42b6-ba0e-0685146b4760-1-1200x676.jpeg",
-   "https://enriquecruzautomoviles.com/wp-content/uploads/2024/10/3203ec90-8a79-4137-aa14-f4d6cd455a76-1-1200x676.jpeg",
-   "https://enriquecruzautomoviles.com/wp-content/uploads/2024/10/ce675718-e15e-4c16-8ca4-160b5039d6dc-1-1200x676.jpeg",
-   "https://enriquecruzautomoviles.com/wp-content/uploads/2024/10/9a9af8f6-52d5-4ec4-9bf3-10c606246b7e-1-1200x676.jpeg",
-   "https://enriquecruzautomoviles.com/wp-content/uploads/2024/10/1b814a94-a1a6-4a1d-b698-310a16f8ff7d-1-1200x675.jpeg",
-   "https://enriquecruzautomoviles.com/wp-content/uploads/2024/10/2ac7a475-e9ea-4230-87ac-364fab773673-1-1200x676.jpeg",
-   "https://enriquecruzautomoviles.com/wp-content/uploads/2024/10/62e0f034-9835-42e8-b5a4-fc0bd7bf775b-1-1200x676.jpeg",
-   "https://enriquecruzautomoviles.com/wp-content/uploads/2024/10/642eecab-31d4-4c80-b2af-caf23dec2abf-1-1200x676.jpeg",
-   "https://enriquecruzautomoviles.com/wp-content/uploads/2024/10/ea8b12ec-73c0-42de-94fe-cb01f42ce4a0-1-1200x676.jpeg",
-   "https://enriquecruzautomoviles.com/wp-content/uploads/2024/10/6754472d-8196-4cc7-a1c8-8ef1a0735d75-1-1200x676.jpeg"
-  ]
+   "/fotos/33-00.jpg",
+   "/fotos/33-01.jpg",
+   "/fotos/33-02.jpg",
+   "/fotos/33-03.jpg",
+   "/fotos/33-04.jpg",
+   "/fotos/33-05.jpg",
+   "/fotos/33-06.jpg",
+   "/fotos/33-07.jpg",
+   "/fotos/33-08.jpg",
+   "/fotos/33-09.jpg",
+   "/fotos/33-10.jpg",
+   "/fotos/33-11.jpg",
+   "/fotos/33-12.jpg"
+  ],
+  "slugAntiguo": "bmw-x2-sdrive18i-26-950e",
+  "tipo": "SUV",
+  "estado": "disponible"
  }
 ]

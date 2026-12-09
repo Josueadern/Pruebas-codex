@@ -1,22 +1,17 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import "@fontsource-variable/archivo/wdth.css";
 import "./globals.css";
-import Cabecera from "@/components/Cabecera";
-import Pie from "@/components/Pie";
+import "./premium.css";
+import { NOMBRE, SITIO } from "@/lib/tipos";
 
-export const metadata: Metadata = {
-  title: "Enrique Cruz Automóviles | Coches de ocasión en Tenerife",
-  description: "Coches y furgonetas de ocasión en La Laguna, revisados en taller propio, con garantía y entrega en todas las Islas Canarias.",
-};
+export const metadata: Metadata = { metadataBase: new URL(SITIO), title: { default: NOMBRE, template: `%s | ${NOMBRE}` }, icons: { icon: "/icono.png" } };
+export const viewport: Viewport = { themeColor: "#000000" };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="es">
-      <body>
-        <Cabecera />
-        <main>{children}</main>
-        <Pie />
-      </body>
+      <head><script dangerouslySetInnerHTML={{ __html: 'document.documentElement.classList.add("js")' }} /></head>
+      <body>{children}</body>
     </html>
   );
 }
