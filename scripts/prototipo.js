@@ -68,7 +68,10 @@ const pie = () => `
   </footer>`;
 
 function inicio() {
-  const destacados = ["clase-g", "serie-3-330", "xc90", "mini-cooper"].map((k) => COCHES.find((c) => c.slug.includes(k))).filter(Boolean);
+  const busca = (k) => COCHES.find((c) => c.slug.includes(k));
+  const fachada = busca("clase-g") || COCHES[0];
+  const paradas = [["Más de 60 años de taller propio", "serie-3-330"], ["Hasta 24 meses de garantía", "xc90"], ["Entrega gratuita en todas las islas", "mini-cooper"], ["Financiación a tu medida, hasta 8 años", "audi-a6"]]
+    .map(([f, k]) => [f, busca(k)]).filter(([, c]) => c);
   const recientes = COCHES.filter((c) => !c.proximamente && !c.categorias.includes("premium")).slice(0, 4);
   const premium = COCHES.filter((c) => c.categorias.includes("premium") && !c.proximamente);
   const fotoDe = { furgonetas: "opel-vivaro", oportunidades: "seat-arona" };
@@ -77,43 +80,47 @@ function inicio() {
     return { k, n: l.length, desde: Math.min(...l.map((c) => c.precio ?? Infinity)), foto: (l.find((c) => c.slug.includes(fotoDe[k])) || l[0]).fotos[0] };
   });
   return `
-  <section class="portada">
-    <div class="portada-texto">
-      <h1>Coches revisados en nuestro taller antes de salir a la venta</h1>
-      <p>${COCHES.length} coches y furgonetas en La Laguna, con hasta 24 meses de garantía y entrega gratuita en todas las Islas Canarias.</p>
-      <form class="buscador" id="buscador">
-        <label>Marca<select name="marca">${opciones(MARCAS, "", "Todas")}</select></label>
-        <label>Precio hasta<select name="max">${opciones(PRECIOS, "", "Sin límite")}</select></label>
-        <button class="boton">Ver coches</button>
-      </form>
-    </div>
-    <div class="portada-foto" id="hero">
-      ${destacados.map((c, i) => `
-      <a href="#coche-${c.slug}" class="hero-slide${i ? "" : " activo"}" data-slug="${c.slug}"${i ? ' tabindex="-1"' : ""}>
-        <img src="${c.fotos[0]}" alt="${esc(nombre(c))} delante del concesionario">
-        <span class="cartel"><span class="cartel-nombre">${esc(nombre(c))}</span><span class="cartel-datos">${c.anio}, ${kms(c.km)}</span><strong>${euros(c.precio)}</strong></span>
-      </a>`).join("")}
-      <div class="hero-puntos" role="group" aria-label="Coches destacados">${destacados.map((c, i) => `<button data-hero="${i}" aria-label="Ver ${esc(nombre(c))}" aria-pressed="${!i}"><i></i></button>`).join("")}</div>
+  <section class="viaje" id="viaje" style="--n:${paradas.length + 1}">
+    <div class="viaje-escena">
+      <div class="v-capa" style="opacity:1"><img src="${fachada.fotos[0]}" alt="Fachada de Enrique Cruz Automóviles con un ${esc(nombre(fachada))}" style="object-position:38% 50%;transform-origin:55% 30%"></div>
+      ${paradas.map(([, c]) => `<div class="v-capa"><img src="${c.fotos[0]}" alt="${esc(nombre(c))}"></div>`).join("")}
+      <div class="v-velo"></div>
+      <div class="v-hero" id="v-hero">
+        <h1>Coches revisados en nuestro taller antes de salir a la venta</h1>
+        <p>${COCHES.length} coches y furgonetas en La Laguna, con hasta 24 meses de garantía y entrega gratuita en todas las Islas Canarias.</p>
+        <form class="buscador" id="buscador">
+          <label>Marca<select name="marca">${opciones(MARCAS, "", "Todas")}</select></label>
+          <label>Precio hasta<select name="max">${opciones(PRECIOS, "", "Sin límite")}</select></label>
+          <button class="boton">Ver coches</button>
+        </form>
+      </div>
+      ${paradas.map(([frase, c], i) => `
+      <div class="v-parada" data-i="${i + 1}">
+        <p class="v-frase">${frase}</p>
+        <a href="#coche-${c.slug}" class="cartel" data-slug="${c.slug}"><span class="cartel-nombre">${esc(nombre(c))}</span><span class="cartel-datos">${c.anio}, ${kms(c.km)}</span><strong>${euros(c.precio)}</strong></a>
+      </div>`).join("")}
+      <div class="v-rail" aria-hidden="true">${[0, ...paradas].map(() => "<i></i>").join("")}</div>
+      <div class="v-pista" id="v-pista" aria-hidden="true">Baja para entrar<i></i></div>
     </div>
   </section>
   <section class="ancho bloque">
     <div class="bloque-cab"><h2>Recién llegados</h2><a href="#coches" class="enlace">Ver los ${COCHES.length} coches</a></div>
     <div class="rejilla">${recientes.map(tarjeta).join("")}</div>
   </section>
-  <section class="premium">
-    <div class="ancho bloque-cab revela">
+  <section class="premium desfile" id="desfile"><div class="desfile-escena">
+    <div class="ancho bloque-cab">
       <div><h2>Selección Premium</h2><p>Audi, BMW, Mercedes-Benz, Volvo y MINI con hasta 24 meses de garantía.</p></div>
-      <div class="carrusel-ctl"><button data-carrusel="-1" aria-label="Anteriores">‹</button><button data-carrusel="1" aria-label="Siguientes">›</button></div>
+      <div class="desfile-barra" aria-hidden="true"><i id="desfile-i"></i></div>
     </div>
     <div class="carrusel" id="carrusel" tabindex="0" aria-label="Coches Premium">
-      ${premium.map((c) => `
+      ${premium.slice(0, 8).map((c) => `
       <a href="#coche-${c.slug}" class="tarjeta-premium" data-slug="${c.slug}">
         <img src="${c.fotos[0]}" alt="${esc(nombre(c))}" loading="lazy">
         <span class="tp-texto"><span class="tp-nombre"><b>${esc(c.marca)}</b> ${esc(c.modelo)}</span><span class="tp-datos">${[c.anio, kms(c.km), c.combustible].filter(Boolean).join(", ")}</span><strong>${euros(c.precio)}</strong></span>
       </a>`).join("")}
     </div>
     <div class="ancho"><a href="#premium" class="enlace">Ver toda la gama Premium</a></div>
-  </section>
+  </div></section>
   <section class="ancho bloque">
     <h2>Busca por lo que necesitas</h2>
     <div class="puertas revela">${puertas.map((p) => `
@@ -205,7 +212,22 @@ function ficha(c) {
     .sort((a, b) => Math.abs((a.precio ?? 0) - (c.precio ?? 0)) - Math.abs((b.precio ?? 0) - (c.precio ?? 0))).slice(0, 3);
   const n = c.fotos.length;
   const waCoche = wa(`Hola, he visto el ${nombre(c)}${c.anio ? ` de ${c.anio}` : ""} en vuestra web y quiero más información.`);
-  return `
+  const esPremium = c.categorias.includes("premium"), giro = c.fotos.slice(0, 6);
+  const vuelta = esPremium && giro.length > 2 ? `
+  <section class="vuelta" id="vuelta" style="--n:${giro.length}">
+    <div class="vuelta-escena">
+      ${giro.map((f, i) => `<div class="v-capa"${i ? "" : ' style="opacity:1"'}><img src="${f}" alt="${esc(nombre(c))}, foto ${i + 1}"></div>`).join("")}
+      <div class="v-velo"></div>
+      <div class="vuelta-texto">
+        <p class="vuelta-nombre"><b>${esc(c.marca)}</b> ${esc(c.modelo)}</p>
+        <strong>${euros(c.precio)}</strong>
+        <a class="boton" target="_blank" rel="noreferrer" href="${waCoche}">Preguntar por WhatsApp</a>
+      </div>
+      <div class="v-rail" aria-hidden="true">${giro.map(() => "<i></i>").join("")}</div>
+      <div class="v-pista" aria-hidden="true">Baja para rodearlo<i></i></div>
+    </div>
+  </section>` : "";
+  return `${vuelta}
   <div class="ancho ficha">
     <nav class="migas" aria-label="Estás en"><a href="#coches">Todos los coches</a>${cat ? `<a href="#${cat}">${CATS[cat]}</a>` : ""}<span aria-current="page">${esc(nombre(c))}</span></nav>
     <div class="ficha-cuerpo">
@@ -318,6 +340,48 @@ function revelar() {
   obsRev = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add("visto"); obsRev.unobserve(e.target); } }), { rootMargin: "0px 0px -12% 0px" });
   els.forEach((e) => obsRev.observe(e));
 }
+const lim = (x) => Math.max(0, Math.min(1, x)), suave = (x) => { x = lim(x); return x * x * (3 - 2 * x); };
+function avance(el) { const r = el.getBoundingClientRect(), total = r.height - innerHeight; return total > 0 ? lim(-r.top / total) : 0; }
+// Capas apiladas que se relevan con el scroll: la activa hace zoom y la siguiente entra fundiéndose
+function capas(el, pos, zoom) {
+  const cs = el.querySelectorAll(".v-capa"), i = Math.min(cs.length - 1, Math.floor(pos)), t = pos - i;
+  cs.forEach((c, n) => {
+    const o = n === i ? 1 : n === i + 1 ? suave((t - 0.72) / 0.28) : 0;
+    c.style.opacity = o; c.style.visibility = o ? "visible" : "hidden";
+    c.style.zIndex = n === i + 1 ? 2 : 1;
+    c.firstElementChild.style.transform = `scale(${1 + (n === i ? zoom * t : 0)})`;
+  });
+  el.querySelectorAll(".v-rail i").forEach((x, n) => x.classList.toggle("on", n <= i));
+  return [i, t];
+}
+function viaje() {
+  const el = document.getElementById("viaje"); if (!el || SIN_MOV.matches) return;
+  const n = el.querySelectorAll(".v-capa").length, pos = avance(el) * n * 0.9999, [i, t] = capas(el, pos, 0.16);
+  const h = document.getElementById("v-hero"), oh = i === 0 ? 1 - suave(t / 0.45) : 0;
+  h.style.opacity = oh; h.style.transform = `translateY(${-(1 - oh) * 50}px)`; h.style.visibility = oh > 0.02 ? "visible" : "hidden";
+  el.querySelectorAll(".v-parada").forEach((p) => {
+    const k = +p.dataset.i, o = k === i ? Math.min(suave((t - 0.05) / 0.2), k === n - 1 ? 1 : 1 - suave((t - 0.68) / 0.2)) : 0;
+    p.style.opacity = o; p.style.visibility = o > 0.02 ? "visible" : "hidden"; p.style.transform = `translateY(${(1 - o) * 36}px)`;
+  });
+  document.getElementById("v-pista").style.opacity = 1 - lim(pos * 3);
+}
+function vuelta() {
+  const el = document.getElementById("vuelta"); if (!el || SIN_MOV.matches) return;
+  const n = el.querySelectorAll(".v-capa").length, pos = avance(el) * n * 0.9999;
+  capas(el, pos, 0.08);
+  el.querySelector(".v-pista").style.opacity = 1 - lim(pos * 3);
+}
+function desfileMide() {
+  const el = document.getElementById("desfile"), c = document.getElementById("carrusel"); if (!el || SIN_MOV.matches) return;
+  el.style.height = `${innerHeight + Math.max(0, c.scrollWidth - c.clientWidth) * 0.7}px`;
+}
+function desfile() {
+  const el = document.getElementById("desfile"), c = document.getElementById("carrusel"); if (!el || SIN_MOV.matches) return;
+  const p = avance(el); c.scrollLeft = p * (c.scrollWidth - c.clientWidth);
+  document.getElementById("desfile-i").style.transform = `scaleX(${p})`;
+}
+function alScroll() { lema(); viaje(); vuelta(); desfile(); }
+window.addEventListener("resize", () => { desfileMide(); alScroll(); });
 let lemaPend = false;
 function lema() {
   const el = document.getElementById("lema"); if (!el) return;
@@ -327,7 +391,7 @@ function lema() {
   const n = Math.round(k * w.length);
   for (let i = 0; i < w.length; i++) w[i].classList.toggle("on", i < n);
 }
-window.addEventListener("scroll", () => { if (lemaPend) return; lemaPend = true; requestAnimationFrame(() => { lemaPend = false; lema(); }); }, { passive: true });
+window.addEventListener("scroll", () => { if (lemaPend) return; lemaPend = true; requestAnimationFrame(() => { lemaPend = false; alScroll(); }); }, { passive: true });
 function navega() {
   const hacer = () => { pinta(conserva); conserva = false; };
   if (document.startViewTransition && !SIN_MOV.matches) document.startViewTransition(hacer); else hacer();
@@ -349,14 +413,18 @@ function pinta(conservaFiltros) {
   // la foto de la tarjeta y la galería de la ficha comparten nombre para que una se convierta en la otra
   if (h.startsWith("coche-")) ultimaFicha = h.slice(6);
   else if (ultimaFicha) { const im = document.querySelector(`[data-slug="${ultimaFicha}"] img`); if (im) im.style.viewTransitionName = "foto"; ultimaFicha = null; }
-  heroAuto(); revelar(); lema();
+  const cFicha = h.startsWith("coche-") && COCHES.find((x) => x.slug === h.slice(6));
+  document.body.classList.toggle("oscuro", h === "premium" || !!(cFicha && cFicha.categorias.includes("premium")));
+  document.body.classList.toggle("con-vuelta", !!document.getElementById("vuelta"));
+  revelar(); desfileMide(); alScroll();
+  document.querySelectorAll("#carrusel img").forEach((im) => im.addEventListener("load", desfileMide, { once: true }));
   if (obs) obs.disconnect();
   const waB = document.getElementById("wa-ficha"), bm = document.getElementById("barra-movil");
   if (waB && bm && "IntersectionObserver" in window) { obs = new IntersectionObserver(([e]) => bm.classList.toggle("visible", !e.isIntersecting && e.boundingClientRect.top < 0)); obs.observe(waB); }
   calcula();
   const p = document.getElementById("pista"); if (p) p.addEventListener("scroll", marcaFoto, { passive: true });
   const a = ancla && document.getElementById(ancla);
-  if (a) a.scrollIntoView(); else window.scrollTo(0, 0);
+  if (a) a.scrollIntoView(); else window.scrollTo({ top: 0, behavior: "instant" });
 }
 
 let conserva = false;
