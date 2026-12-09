@@ -180,8 +180,8 @@ function inicio() {
       ${paradas.map(([, c]) => `<div class="v-capa"><img src="${c.fotos[0]}" alt="${esc(nombre(c))}"></div>`).join("")}
       <div class="v-velo"></div>
       <div class="v-hero" id="v-hero">
-        <h1>Coches revisados en nuestro taller antes de salir a la venta</h1>
-        <p>${COCHES.length} coches y furgonetas en La Laguna, con hasta 24 meses de garantía y entrega gratuita en todas las Islas Canarias.</p>
+        <h1>Coches revisados en nuestro taller</h1>
+        <ul class="v-datos"><li><strong>${COCHES.length}</strong>coches y furgonetas en La Laguna</li><li><strong>24 meses</strong>de garantía, como máximo</li><li><strong>Gratis</strong>la entrega en toda Canarias</li></ul>
         <button class="buscador-falso" data-busca>${ICO.lupa}<span>¿Qué coche buscas?</span><b>Buscar</b></button>
         ${rapidos()}
       </div>

@@ -458,3 +458,66 @@ body.oscuro, .oscuro .resultado-cab, .oscuro .aviso { background: var(--noche); 
 }
 .barra { background: #000; }  /* el logo es una imagen con fondo negro */
 .puerta-texto { inset: 0; display: flex; flex-direction: column; justify-content: flex-end; padding-top: 0; background: linear-gradient(transparent 45%, rgb(8 9 10 / .85) 72%, rgb(8 9 10 / .95)); }
+
+/* ===== Sexta tanda: web más clara. Las fotos se ven limpias y el texto va en tarjetas ===== */
+:root { --acera: #f3f1ed; --arena: #e6e1d8; --noche: #1a1e24; --noche-2: #262c34; --linea: #d9d5cd; }
+.oscuro main { --linea: #3a414a; }
+.oscuro main select, .oscuro main input:not([type="range"]) { background: #303741; }
+.oscuro .calc-resultado, .oscuro .cartel-ficha { background: #12151a; }
+
+/* Portada: la foto sin oscurecer y el mensaje en un cartel blanco */
+.viaje .v-velo { background: linear-gradient(rgb(0 0 0 / .18), transparent 28%); }
+.v-hero { top: clamp(7rem, 20vh, 11rem); max-width: 37rem; padding: 1.5rem; background: #fff; color: var(--asfalto); border-top: 8px solid var(--rotulo); border-radius: 4px; box-shadow: 0 18px 50px rgb(0 0 0 / .35); }
+.v-hero h1 { font-size: clamp(1.75rem, 1.1rem + 2.6vw, 2.9rem); text-shadow: none; }
+.v-datos { display: grid; grid-template-columns: repeat(3, 1fr); gap: .75rem; margin-top: 1rem; padding-block: .85rem; border-block: 1px solid var(--linea); font-size: .875rem; line-height: 1.3; color: var(--grafito); }
+.v-datos strong { display: block; margin-bottom: .1rem; font-stretch: 118%; font-weight: 800; font-size: 1.3rem; color: var(--asfalto); white-space: nowrap; }
+.buscador-falso { margin-top: 1rem; border: 2px solid var(--asfalto); }
+.v-hero .rapidos a { border-color: #9aa0a6; background: #fff; color: var(--asfalto); -webkit-backdrop-filter: none; backdrop-filter: none; }
+.v-hero .rapidos a:hover { background: var(--asfalto); color: #fff; }
+.v-parada { max-width: 31rem; gap: .9rem; padding: 1.25rem 1.5rem 1.35rem; background: #fff; color: var(--asfalto); border-top: 8px solid var(--rotulo); border-radius: 4px; box-shadow: 0 18px 50px rgb(0 0 0 / .35); }
+.v-frase { max-width: none; font-size: clamp(1.4rem, 1rem + 1.8vw, 2.1rem); line-height: 1.1; text-shadow: none; }
+.v-parada .cartel { width: 100%; padding: .85rem 0 0; border-top: 1px solid var(--linea); box-shadow: none; grid-template-columns: 1fr auto; align-items: end; column-gap: 1rem; }
+.v-parada .cartel strong { grid-column: 2; grid-row: 1 / 3; font-size: clamp(1.6rem, 1.2rem + 1.6vw, 2.2rem); }
+.v-rail i { box-shadow: 0 0 0 1px rgb(0 0 0 / .35); }
+.v-pista { padding: .35rem .9rem; border-radius: 2rem; background: rgb(0 0 0 / .62); grid-auto-flow: column; align-items: center; gap: .6rem; }
+.v-pista i { height: 1rem; }
+@keyframes gota { 0% { transform: scaleY(0); } 60%, 100% { transform: scaleY(1); } }
+
+/* Recorrido de la ficha: la foto limpia y los datos en una tarjeta */
+.vuelta .v-velo { background: none; }
+.vuelta-texto { max-width: 30rem; padding: 1.25rem 1.5rem 1.5rem; background: rgb(26 30 36 / .95); border-radius: 4px; box-shadow: 0 18px 50px rgb(0 0 0 / .4); }
+.vuelta-texto strong { font-size: clamp(2rem, 1.4rem + 2.6vw, 3.2rem); }
+
+/* Premium y categorías: foto arriba, texto debajo */
+.tarjeta-premium { display: flex; flex-direction: column; aspect-ratio: auto; background: var(--noche-2); border-radius: 4px; }
+.desfile .tarjeta-premium { flex-basis: min(80vw, 34rem, 62vh); max-height: none; }
+.tarjeta-premium img { height: auto; aspect-ratio: 4 / 3; flex: none; }
+.tp-texto { position: static; padding: 1rem 1.25rem 1.25rem; background: none; }
+.tp-texto strong::before { display: none; }
+.tp-texto strong { margin-top: .5rem; padding-top: .6rem; border-top: 1px solid #454c56; }
+.puerta { display: flex; flex-direction: column; aspect-ratio: auto; background: #fff; color: var(--asfalto); }
+.puerta img { height: auto; aspect-ratio: 16 / 9; }
+.puerta-texto { position: static; display: grid; padding: .9rem 1.1rem 1rem; background: none; color: var(--grafito); }
+.puerta-texto strong { color: var(--asfalto); }
+
+/* El bloque de confianza pasa a claro: solo Premium y el pie quedan oscuros */
+.confianza { background: var(--arena); color: var(--asfalto); }
+.premium + .confianza { padding-top: clamp(3rem, 7vw, 5.5rem); }
+.lema span { color: rgb(26 28 31 / .5); } .lema span.on { color: var(--asfalto); }
+.confianza li { color: var(--grafito); border-top-color: var(--asfalto); }
+.confianza li strong { color: var(--asfalto); }
+
+@media (max-width: 62rem) {
+  .nav-movil { background: #fff; color: var(--asfalto); border-top: 1px solid var(--linea); box-shadow: 0 -6px 20px rgb(0 0 0 / .08); }
+  .nav-movil > :first-child { color: #fff; }
+  .nav-movil .nm-wa svg { color: #129a4c; }
+}
+@media (max-width: 40rem) {
+  .v-hero { top: 8.5rem; left: .75rem; right: .75rem; padding: 1.1rem 1.1rem 1.2rem; }
+  .v-hero .rapidos { margin-inline: -1.1rem; padding-inline: 1.1rem; }
+  .v-datos { gap: .5rem; } .v-datos strong { font-size: 1.15rem; }
+  .v-parada, .vuelta-texto { left: .75rem; right: .75rem; bottom: 5.25rem; padding: 1rem 1.1rem 1.1rem; }
+  .v-pista { top: .75rem; bottom: auto; }
+  .v-rail { top: 30%; }
+}
+.v-pista { white-space: nowrap; }
