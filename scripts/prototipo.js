@@ -87,11 +87,12 @@ const ICO = {
   wa: '<svg class="marca" viewBox="0 0 24 24" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg>',
   ig: '<svg class="marca" viewBox="0 0 24 24" aria-hidden="true"><path d="M7.0301.084c-1.2768.0602-2.1487.264-2.911.5634-.7888.3075-1.4575.72-2.1228 1.3877-.6652.6677-1.075 1.3368-1.3802 2.127-.2954.7638-.4956 1.6365-.552 2.914-.0564 1.2775-.0689 1.6882-.0626 4.947.0062 3.2586.0206 3.6671.0825 4.9473.061 1.2765.264 2.1482.5635 2.9107.308.7889.72 1.4573 1.388 2.1228.6679.6655 1.3365 1.0743 2.1285 1.38.7632.295 1.6361.4961 2.9134.552 1.2773.056 1.6884.069 4.9462.0627 3.2578-.0062 3.668-.0207 4.9478-.0814 1.28-.0607 2.147-.2652 2.9098-.5633.7889-.3086 1.4578-.72 2.1228-1.3881.665-.6682 1.0745-1.3378 1.3795-2.1284.2957-.7632.4966-1.636.552-2.9124.056-1.2809.0692-1.6898.063-4.948-.0063-3.2583-.021-3.6668-.0817-4.9465-.0607-1.2797-.264-2.1487-.5633-2.9117-.3084-.7889-.72-1.4568-1.3876-2.1228C21.2982 1.33 20.628.9208 19.8378.6165 19.074.321 18.2017.1197 16.9244.0645 15.6471.0093 15.236-.005 11.977.0014 8.718.0076 8.31.0215 7.0301.0839m.1402 21.6932c-1.17-.0509-1.8053-.2453-2.2287-.408-.5606-.216-.96-.4771-1.3819-.895-.422-.4178-.6811-.8186-.9-1.378-.1644-.4234-.3624-1.058-.4171-2.228-.0595-1.2645-.072-1.6442-.079-4.848-.007-3.2037.0053-3.583.0607-4.848.05-1.169.2456-1.805.408-2.2282.216-.5613.4762-.96.895-1.3816.4188-.4217.8184-.6814 1.3783-.9003.423-.1651 1.0575-.3614 2.227-.4171 1.2655-.06 1.6447-.072 4.848-.079 3.2033-.007 3.5835.005 4.8495.0608 1.169.0508 1.8053.2445 2.228.408.5608.216.96.4754 1.3816.895.4217.4194.6816.8176.9005 1.3787.1653.4217.3617 1.056.4169 2.2263.0602 1.2655.0739 1.645.0796 4.848.0058 3.203-.0055 3.5834-.061 4.848-.051 1.17-.245 1.8055-.408 2.2294-.216.5604-.4763.96-.8954 1.3814-.419.4215-.8181.6811-1.3783.9-.4224.1649-1.0577.3617-2.2262.4174-1.2656.0595-1.6448.072-4.8493.079-3.2045.007-3.5825-.006-4.848-.0608M16.953 5.5864A1.44 1.44 0 1 0 18.39 4.144a1.44 1.44 0 0 0-1.437 1.4424M5.8385 12.012c.0067 3.4032 2.7706 6.1557 6.173 6.1493 3.4026-.0065 6.157-2.7701 6.1506-6.1733-.0065-3.4032-2.771-6.1565-6.174-6.1498-3.403.0067-6.156 2.771-6.1496 6.1738M8 12.0077a4 4 0 1 1 4.008 3.9921A3.9996 3.9996 0 0 1 8 12.0077"/></svg>',
   fb: '<svg class="marca" viewBox="0 0 24 24" aria-hidden="true"><path d="M9.101 23.691v-7.98H6.627v-3.667h2.474v-1.58c0-4.085 1.848-5.978 5.858-5.978.401 0 .955.042 1.468.103a8.68 8.68 0 0 1 1.141.195v3.325a8.623 8.623 0 0 0-.653-.036 26.805 26.805 0 0 0-.733-.009c-.707 0-1.259.096-1.675.309a1.686 1.686 0 0 0-.679.622c-.258.42-.374.995-.374 1.752v1.297h3.919l-.386 2.103-.287 1.564h-3.246v8.245C19.396 23.238 24 18.179 24 12.044c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.628 3.874 10.35 9.101 11.647Z"/></svg>',
+  compartir: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V4M8 7.500 12 3.500l4 4M5 12v7h14v-7"/></svg>',
   filtro: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M7 12h10M10 17h4"/></svg>',
   rejilla: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h16v7H4zM4 14h16v6H4z"/></svg>',
   lista: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h5v5H4zM4 14h5v5H4zM12 6h8M12 9h5M12 15h8M12 18h5"/></svg>',
 };
-const botonFav = (c, texto) => `<button class="fav${texto ? " fav-texto" : ""}" data-fav="${c.slug}" aria-pressed="${esFav(c)}" aria-label="Guardar ${esc(nombre(c))} en favoritos">${ICO.cora}${texto ? `<span>${esFav(c) ? "Guardado en favoritos" : "Guardar en favoritos"}</span>` : ""}</button>`;
+const botonFav = (c, texto) => `<button class="fav${texto ? " fav-texto" : ""}" data-fav="${c.slug}" aria-pressed="${esFav(c)}" aria-label="Guardar ${esc(nombre(c))} en favoritos">${ICO.cora}${texto ? `<span>${esFav(c) ? "Guardado" : "Guardar"}</span>` : ""}</button>`;
 const datosLinea = (c) => `<ul class="tarjeta-datos">${[c.anio, kms(c.km), c.combustible, c.cambio].filter(Boolean).map((x) => `<li>${esc(x)}</li>`).join("")}</ul>`;
 const tarjeta = (c, vt) => `
   <div class="tarjeta"${vt ? ` style="view-transition-name:c-${COCHES.indexOf(c)}"` : ""}>
@@ -218,15 +219,15 @@ function inicio() {
     </div>
     <div class="ancho"><a href="#premium" class="enlace">Ver los ${premium.length + COCHES.filter((c) => c.categorias.includes("premium") && c.proximamente).length} Premium</a></div>
   </div></section>
-  <section class="confianza"><div class="ancho">
-    <p class="lema" id="lema" aria-label="${LEMA}">${LEMA.split(" ").map((w) => `<span aria-hidden="true">${w}</span>`).join(" ")}</p>
-    <ul class="revela">
-      <li><strong>Taller propio</strong>Talleres Juan Cruz revisa cada coche antes de anunciarlo. Más de 60 años de oficio.</li>
-      <li><strong>1 o 2 años de garantía</strong>Incluida en el precio. La ficha de cada coche dice cuál le corresponde.</li>
-      <li><strong>Entrega gratis en tu isla</strong>Te llevamos el coche a cualquier isla de Canarias sin coste.</li>
-      <li><strong>Lo que ves es lo que hay</strong>Las fotos y los kilómetros son los del coche anunciado.</li>
+  <section class="confianza" id="confianza"><div class="confianza-escena"><div class="ancho">
+    <p class="lema" id="lema" aria-label="${LEMA}">${LEMA.split(" ").map((w) => `<span aria-hidden="true"${/nuestro|taller/.test(w) ? ' class="clave"' : ""}>${w}</span>`).join(" ")}</p>
+    <ul class="pasos">
+      <li><strong>Lo revisa nuestro taller</strong>Talleres Juan Cruz, más de 60 años de oficio. Ningún coche se anuncia sin pasar por él.</li>
+      <li><strong>Sale con 1 o 2 años de garantía</strong>Incluida en el precio. En cada ficha verás la que lleva ese coche.</li>
+      <li><strong>Te lo llevamos gratis</strong>A cualquier isla de Canarias, sin que pagues el transporte.</li>
+      <li><strong>Lo que ves es lo que te llevas</strong>Las fotos y los kilómetros son los del coche anunciado.</li>
     </ul>
-  </div></section>
+  </div></div></section>
   <section class="ancho bloque faq">
     <h2 class="revela">Preguntas frecuentes</h2>
     <div class="faq-lista">${FAQ.map(([q, a]) => `
@@ -346,7 +347,9 @@ function ficha(c) {
   const lejos = (x) => Math.abs((x.precio ?? 0) - (c.precio ?? 0)) + (x.tipo === c.tipo ? 0 : 8000) + (x.categorias.includes(cat) ? 0 : 4000);
   const parecidos = COCHES.filter((x) => x.slug !== c.slug).sort((a, b) => lejos(a) - lejos(b)).slice(0, 4);
   const n = c.fotos.length;
-  const waCoche = wa(`Hola, he visto el ${nombre(c)}${c.anio ? ` de ${c.anio}` : ""} en vuestra web y quiero más información.`);
+  const waCoche = wa(c.proximamente ? `Hola, he visto en vuestra web que va a llegar un ${nombre(c)}${c.anio ? ` de ${c.anio}` : ""}. Avisadme cuando esté, por favor.` : `Hola, he visto el ${nombre(c)}${c.anio ? ` de ${c.anio}` : ""} en vuestra web y quiero más información.`);
+  const pedir = c.proximamente ? "Avísame cuando llegue" : "Preguntar por WhatsApp";
+  const claves = [["Año", c.anio], ["Kilómetros", kms(c.km)], ["Combustible", c.combustible], ["Cambio", c.cambio]].filter(([, v]) => v);
   const esPremium = c.categorias.includes("premium"), giro = c.fotos.slice(0, 6);
   const vuelta = esPremium && giro.length > 2 ? `
   <section class="vuelta" id="vuelta" style="--n:${giro.length}">
@@ -356,7 +359,7 @@ function ficha(c) {
       <div class="vuelta-texto">
         <p class="vuelta-nombre"><b>${esc(c.marca)}</b> ${esc(c.modelo)}</p>
         <strong>${euros(c.precio)}</strong>
-        <a class="boton boton-wa" target="_blank" rel="noreferrer" href="${waCoche}">${ICO.wa}Preguntar por WhatsApp</a>
+        <a class="boton boton-wa" target="_blank" rel="noreferrer" href="${waCoche}">${ICO.wa}${pedir}</a>
       </div>
       <div class="v-rail" aria-hidden="true">${giro.map(() => "<i></i>").join("")}</div>
       <div class="v-pista" aria-hidden="true">Sigue bajando para rodearlo<i></i></div>
@@ -375,39 +378,43 @@ function ficha(c) {
           ${n > 1 ? `<div class="miniaturas">${c.fotos.map((f, i) => `<button data-foto="${i}" aria-label="Ver foto ${i + 1}" aria-pressed="${i === 0}"><img src="${f}" alt="" loading="lazy"></button>`).join("")}</div>` : ""}
         </div>
         <section>
-          <h2>Características</h2>
+          <h2>Ficha técnica</h2>
           <dl class="tabla">${datos.map(([k, v]) => `<div><dt>${k}</dt><dd>${esc(v)}</dd></div>`).join("")}</dl>
           <p class="nota">Las fotos y los kilómetros son los de este coche, no los de uno parecido.</p>
         </section>
         ${c.precio ? `
-        <section class="calc" id="calc" data-precio="${c.precio}">
-          <h2>Calcula tu cuota</h2>
+        <section class="calc" id="calc" data-precio="${c.precio}" data-nombre="${esc(nombre(c))}">
+          <h2>¿Cuánto pagarías al mes?</h2>
           <div class="calc-cuerpo">
             <div class="calc-campos">
-              <label>Entrada: <b id="c-entrada-t"></b><input type="range" id="c-entrada" min="0" max="${Math.floor((c.precio * 0.8) / 500) * 500}" step="500" value="${Math.round((c.precio * 0.2) / 500) * 500}"></label>
-              <label>Plazo<select id="c-meses">${[24, 36, 48, 60, 72, 84, 96].map((m) => `<option value="${m}"${m === MESES ? " selected" : ""}>${m} meses (${m / 12} años)</option>`).join("")}</select></label>
-              <label>Interés anual de ejemplo (%)<input type="number" id="c-tin" min="0" max="20" step="0.01" value="${TIN}"></label>
+              <label>Lo que das de entrada: <b id="c-entrada-t"></b><input type="range" id="c-entrada" min="0" max="${Math.floor((c.precio * 0.8) / 500) * 500}" step="500" value="${Math.round((c.precio * 0.2) / 500) * 500}"></label>
+              <label>En cuánto tiempo lo pagas<select id="c-meses">${[24, 36, 48, 60, 72, 84, 96].map((m) => `<option value="${m}"${m === MESES ? " selected" : ""}>${m} meses (${m / 12} años)</option>`).join("")}</select></label>
+              <input type="hidden" id="c-tin" value="${TIN}">
             </div>
-            <div class="calc-resultado" aria-live="polite"><span>Cuota aproximada</span><strong id="c-cuota"></strong><span id="c-detalle"></span></div>
+            <div class="calc-resultado"><span>Te quedaría en unos</span><strong id="c-cuota" aria-live="polite"></strong><span id="c-detalle"></span>
+              <a class="boton boton-wa" id="c-wa" target="_blank" rel="noreferrer" href="${waCoche}">${ICO.wa}Pedir esta cuota</a></div>
           </div>
-          <p class="nota">Cálculo orientativo con un interés de ejemplo. La cuota real depende de la financiera y te la confirmamos sin compromiso.</p>
+          <p class="nota">Es una cuenta orientativa, hecha con un ${String(TIN).replace(".", ",")} % de interés de ejemplo. La cuota real te la confirmamos nosotros, sin compromiso.</p>
         </section>` : ""}
       </div>
       <aside class="ficha-der">
         ${c.proximamente ? '<span class="sello sello-fijo">Llega pronto</span>' : ""}
+        <p class="tarjeta-tipo">${esc(c.tipo)}${c.categorias.includes("premium") ? " <b>Premium</b>" : ""}</p>
         <h1><span>${esc(c.marca)}</span> ${esc(c.modelo)}</h1>
-        ${datosLinea(c)}
-        <div class="cartel cartel-ficha"><span class="cartel-nombre">Precio final, al contado o financiado</span><strong>${euros(c.precio)}</strong>${c.precio ? `<a href="#calc" data-baja="calc" class="cuota">o desde ${miles(cuotaDe(c))} €/mes. Calcula tu cuota</a>` : ""}</div>
-        <a class="boton boton-wa ancho-total" id="wa-ficha" target="_blank" rel="noreferrer" href="${waCoche}">${ICO.wa}Preguntar por WhatsApp</a>
+        <dl class="claves">${claves.map(([k, v]) => `<div><dt>${k}</dt><dd>${esc(v)}</dd></div>`).join("")}</dl>
+        <div class="cartel cartel-ficha"><span class="cartel-nombre">Precio final, al contado o financiado</span><strong>${euros(c.precio)}</strong>${c.precio ? `<a href="#calc" data-baja="calc" class="cuota">o desde <b>${miles(cuotaDe(c))} €/mes</b>. Haz tu cuenta</a>` : ""}</div>
+        <a class="boton boton-wa ancho-total" id="wa-ficha" target="_blank" rel="noreferrer" href="${waCoche}">${ICO.wa}${pedir}</a>
         <a class="boton boton-2 ancho-total" href="tel:+34618300448">Llamar al ${TEL}</a>
-        ${botonFav(c, true)}
-        <ul class="incluye">${c.garantiaMeses ? `<li><b>${anios(c.garantiaMeses)} de garantía</b> incluida en el precio</li>` : ""}<li><b>Revisado</b> en nuestro taller antes de ponerlo a la venta</li><li><b>Entrega gratis</b> en cualquier isla</li><li><b>Pruébalo</b> antes de decidir, sin compromiso</li></ul>
-        <form class="interes" id="interes">
-          <h2>¿Te llamamos nosotros?</h2>
-          <label>Nombre<input name="nombre" required autocomplete="name"></label>
-          <label>Teléfono<input name="telefono" type="tel" required autocomplete="tel"></label>
-          <button class="boton boton-2 ancho-total">Quiero que me llamen</button>
-        </form>
+        <p class="horario-nota">Te atendemos de lunes a viernes, de 9:00 a 19:00.</p>
+        <div class="acciones-sec">${botonFav(c, true)}<button class="fav fav-texto" data-compartir="${esc(nombre(c))}">${ICO.compartir}<span>Enviar a alguien</span></button></div>
+        <ul class="ventajas">${c.garantiaMeses ? `<li><b>${anios(c.garantiaMeses)} de garantía</b> incluida en el precio</li>` : ""}<li><b>Revisado en nuestro taller</b> antes de ponerlo a la venta</li><li><b>Entrega gratis</b> en cualquier isla</li><li><b>Pruébalo antes de decidir</b>, sin compromiso</li></ul>
+        <details class="interes-caja"><summary>¿Prefieres que te llamemos nosotros?</summary>
+          <form class="interes" id="interes">
+            <label>Nombre<input name="nombre" required autocomplete="name"></label>
+            <label>Teléfono<input name="telefono" type="tel" required autocomplete="tel"></label>
+            <button class="boton boton-2 ancho-total">Quiero que me llamen</button>
+          </form>
+        </details>
       </aside>
     </div>
   </div>
@@ -430,7 +437,8 @@ function calcula() {
   const cuota = i === 0 ? imp / meses : (imp * i) / (1 - Math.pow(1 + i, -meses));
   document.getElementById("c-entrada-t").textContent = euros(entrada);
   cuenta(document.getElementById("c-cuota"), cuota);
-  document.getElementById("c-detalle").textContent = `Financias ${euros(imp)} en ${meses} meses`;
+  document.getElementById("c-detalle").textContent = `Dando ${euros(entrada)} de entrada y pagando el resto en ${meses / 12} años`;
+  document.getElementById("c-wa").href = wa(`Hola, me interesa el ${el.dataset.nombre}. En vuestra web me sale una cuota de unos ${miles(cuota)} € al mes, con ${euros(entrada)} de entrada y a ${meses / 12} años. ¿Me la podéis confirmar?`);
 }
 function fotoActual() { const p = document.getElementById("pista"); return p ? Math.round(p.scrollLeft / p.clientWidth) : 0; }
 function irFoto(i) {
@@ -532,12 +540,11 @@ function alScroll() { lema(); viaje(); vuelta(); desfile(); cierre(); }
 window.addEventListener("resize", () => { desfileMide(); alScroll(); });
 let lemaPend = false;
 function lema() {
-  const el = document.getElementById("lema"); if (!el) return;
-  const w = el.children, r = el.getBoundingClientRect(), vh = innerHeight;
-  // las palabras se encienden mientras el párrafo cruza del 85 % al 35 % de la pantalla
-  const k = SIN_MOV.matches ? 1 : Math.max(0, Math.min(1, (vh * 0.85 - r.top) / (vh * 0.5 + r.height * 0.6)));
-  const n = Math.round(k * w.length);
+  const sec = document.getElementById("confianza"), el = document.getElementById("lema"); if (!sec) return;
+  // primero se enciende la frase palabra a palabra; después entran las cuatro razones, una a una
+  const p = SIN_MOV.matches ? 1 : sigue("conf", avance(sec)), w = el.children, n = Math.round(lim(p / 0.42) * w.length);
   for (let i = 0; i < w.length; i++) w[i].classList.toggle("on", i < n);
+  sec.querySelectorAll(".pasos li").forEach((li, i) => li.classList.toggle("on", p > 0.46 + i * 0.12));
 }
 window.addEventListener("scroll", () => { if (lemaPend) return; lemaPend = true; requestAnimationFrame(() => { lemaPend = false; alScroll(); }); }, { passive: true });
 function navega() {
@@ -627,13 +634,17 @@ document.addEventListener("click", (e) => {
   if (e.target.closest("#pista") && e.target.tagName === "IMG") return visorAbrir(fotoActual());
   if (e.target.closest("#visor-pista") && e.target.tagName === "IMG") { const d = e.target.parentElement, r = e.target.getBoundingClientRect(), fx = (e.clientX - r.left) / r.width, fy = (e.clientY - r.top) / r.height;
     if (d.classList.toggle("zoom")) { d.scrollLeft = fx * d.scrollWidth - d.clientWidth / 2; d.scrollTop = fy * d.scrollHeight - d.clientHeight / 2; } return; }
+  const cp = e.target.closest("[data-compartir]");
+  if (cp) { const d = { title: cp.dataset.compartir, text: `Mira este ${cp.dataset.compartir} en Enrique Cruz Automóviles`, url: location.href }, t = cp.querySelector("span");
+    const hecho = () => { t.textContent = "Enlace copiado"; setTimeout(() => (t.textContent = "Enviar a alguien"), 2200); };
+    try { if (navigator.share) navigator.share(d).catch(() => {}); else navigator.clipboard.writeText(d.url).then(hecho, hecho); } catch { hecho(); } return; }
   const x = e.target.closest("[data-busca],[data-busca-cerrar],[data-fav],[data-fuera],[data-abre-filtros],[data-cierra-filtros],[data-vista],[data-cat],[data-baja]");
   if (x) {
     if (x.matches("[data-busca]")) buscaAbrir();
     else if (x.matches("[data-busca-cerrar]")) buscaCerrar();
     else if (x.dataset.fav) {
       const sl = x.dataset.fav, l = lee("favs", []), ya = l.includes(sl); guarda("favs", ya ? l.filter((y) => y !== sl) : [...l, sl]);
-      document.querySelectorAll(`[data-fav="${sl}"]`).forEach((b) => { b.setAttribute("aria-pressed", !ya); const t = b.querySelector("span"); if (t) t.textContent = ya ? "Guardar en favoritos" : "Guardado en favoritos"; });
+      document.querySelectorAll(`[data-fav="${sl}"]`).forEach((b) => { b.setAttribute("aria-pressed", !ya); const t = b.querySelector("span"); if (t) t.textContent = ya ? "Guardar" : "Guardado"; });
       cuentaFavs(); if (location.hash === "#favoritos") pinta();
     }
     else if (x.dataset.fuera) { F[x.dataset.fuera] = ""; pintaFiltros(); }
