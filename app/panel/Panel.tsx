@@ -2,7 +2,7 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import type { User } from "firebase/auth";
 import { app, bd, EMULADOR, hayFirebase } from "@/lib/firebase";
-import type { Coche, Estado } from "@/lib/tipos";
+import { NOMBRE, type Coche, type Estado } from "@/lib/tipos";
 
 type Solicitud = { id: string; nombre: string; telefono: string; coche: string; slug: string; fecha: string; atendida: boolean };
 type Foto = { url: string; archivo?: Blob };   // url definitiva, o vista previa mientras no se ha subido
@@ -71,7 +71,7 @@ export default function Panel({ inicial }: { inicial: Coche[] }) {
     setOcupado(que); try { await tarea(); await carga(); await publica(); di(hecho); return true; } catch (e) { console.error(e); di(mensaje(e), true); return false; } finally { setOcupado(""); }
   }, [carga, publica, di]);
 
-  if (!hayFirebase) return <main className="panel"><div className="p-caja"><h1>Panel de Enrique Cruz Automóviles</h1><p>El panel se activa cuando la web esté conectada a Firebase. Los pasos están en el archivo README del proyecto.</p><a className="boton" href="/">Volver a la web</a></div></main>;
+  if (!hayFirebase) return <main className="panel"><div className="p-caja"><h1>Panel de {NOMBRE}</h1><p>El panel se activa cuando la web esté conectada a Firebase. Los pasos están en el archivo README del proyecto.</p><a className="boton" href="/">Volver a la web</a></div></main>;
   if (usuario === undefined) return <main className="panel"><p className="p-espera">Cargando…</p></main>;
   if (!usuario) return <Entrada di={di} aviso={aviso} />;
 
@@ -145,7 +145,7 @@ function Entrada({ di, aviso }: { di: (t: string, mal?: boolean) => void; aviso:
   const [correo, setCorreo] = useState(""), [clave, setClave] = useState(""), [espera, setEspera] = useState(false);
   return (
     <main className="panel"><form className="p-caja p-entrada" onSubmit={async (e) => { e.preventDefault(); setEspera(true); try { const { a, auth } = await sesion(); await a.signInWithEmailAndPassword(auth, correo.trim(), clave); } catch (x) { di(mensaje(x), true); } finally { setEspera(false); } }}>
-      <h1>Panel de Enrique Cruz Automóviles</h1>
+      <h1>Panel de {NOMBRE}</h1>
       <p>Para añadir coches, cambiar precios o marcarlos como vendidos.</p>
       {aviso && <p className={"p-aviso" + (aviso.mal ? " mal" : "")} role="alert">{aviso.texto}</p>}
       <label className="p-campo">Correo<input type="email" autoComplete="username" required value={correo} onChange={(e) => setCorreo(e.target.value)} /></label>

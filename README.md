@@ -1,5 +1,7 @@
 # Enrique Cruz Automóviles: la web
 
+> Este proyecto sirve también de plantilla para otros concesionarios: todo lo propio del cliente está en `cliente/config.js`. Los pasos para montar una web nueva están en [PLANTILLA.md](PLANTILLA.md).
+
 Web del concesionario hecha con Next.js. Funciona tal cual está: enseña los 34 coches que había en la web antigua
 (`data/coches.json` y `public/fotos`). Cuando se conecta Firebase, los coches pasan a gestionarse desde el panel.
 
