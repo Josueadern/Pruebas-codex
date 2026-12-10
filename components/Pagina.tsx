@@ -2,14 +2,15 @@ import type { Metadata } from "next";
 import { prepara, pagina } from "@/lib/web";
 import { cargaDatos } from "@/lib/datos";
 import { NOMBRE, PUBLICA, SITIO, type Coche } from "@/lib/tipos";
+import { CLIENTE as C } from "@/cliente/config";
 import Arranque from "./Arranque";
 
 export async function monta(ruta: string) { const datos = await cargaDatos(); prepara(datos); return { datos, ...(pagina(ruta) as { html: string; titulo: string; descripcion: string; coche: Coche | null; falta: boolean }) }; }
 
 export async function metadatos(ruta: string): Promise<Metadata> {
-  const p = await monta(ruta), foto = p.coche?.fotos[0] || "/concesionario.jpg";
+  const p = await monta(ruta), foto = p.coche?.fotos[0] || C.fotoLocal;
   return {
-    title: p.titulo || { absolute: `${NOMBRE}: coches de ocasión con garantía en Tenerife` }, description: p.descripcion || undefined,
+    title: p.titulo || { absolute: `${NOMBRE}: ${C.seo.tituloInicio}` }, description: p.descripcion || undefined,
     alternates: { canonical: "/" + ruta }, ...((!PUBLICA || ruta === "favoritos" || p.falta) && { robots: { index: false, follow: PUBLICA } }),
     openGraph: { title: p.titulo || NOMBRE, description: p.descripcion || undefined, url: "/" + ruta, siteName: NOMBRE, locale: "es_ES", type: "website", images: [foto] },
   };
@@ -17,9 +18,9 @@ export async function metadatos(ruta: string): Promise<Metadata> {
 
 const LD = (o: object) => <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(o).replace(/</g, "\\u003c") }} />;
 const NEGOCIO = {
-  "@type": "AutoDealer", "@id": SITIO + "/#negocio", name: NOMBRE, url: SITIO, telephone: "+34618300448", email: "enriquecruzautomoviles@gmail.com", image: SITIO + "/concesionario.jpg",
-  address: { "@type": "PostalAddress", streetAddress: "Camino La Piconera, 1", addressLocality: "San Cristóbal de La Laguna", addressRegion: "Santa Cruz de Tenerife", postalCode: "38296", addressCountry: "ES" },
-  openingHoursSpecification: { "@type": "OpeningHoursSpecification", dayOfWeek: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"], opens: "09:00", closes: "19:00" },
+  "@type": "AutoDealer", "@id": SITIO + "/#negocio", name: NOMBRE, url: SITIO, telephone: C.telefonoEnlace, email: C.correo, image: SITIO + C.fotoLocal,
+  address: { "@type": "PostalAddress", streetAddress: C.direccion.calle, addressLocality: C.direccion.ciudad, addressRegion: C.direccion.provincia, postalCode: C.direccion.cp, addressCountry: "ES" },
+  openingHoursSpecification: { "@type": "OpeningHoursSpecification", dayOfWeek: C.horarioGoogle.dias, opens: C.horarioGoogle.abre, closes: C.horarioGoogle.cierra },
 };
 const abs = (u: string) => (u.startsWith("http") ? u : SITIO + u);
 function datosCoche(c: Coche) {

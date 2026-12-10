@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cuestionario web del taller</title>
+<meta name="robots" content="noindex, nofollow">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..800&display=swap">
+<style>
+/* Hoja de taller: una columna de lectura, secciones numeradas como una orden de trabajo, acento azul de mono de mecánico */
+:root{--fondo:#f2f3f5;--papel:#fff;--tinta:#161a20;--suave:#58606b;--linea:#d3d7dd;--acento:#1456c4;--acento-tinta:#fff;--marca:#e8eefb;--ok:#1a7f37;
+ --titulo:"Archivo",system-ui,sans-serif;--texto:"Archivo",system-ui,sans-serif;color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--fondo:#11141a;--papel:#1a1f27;--tinta:#eef0f3;--suave:#a3acb8;--linea:#363d48;--acento:#7aa7ff;--acento-tinta:#0c1220;--marca:#1f2a40;--ok:#56c271;color-scheme:dark}}
+:root[data-theme="dark"]{--fondo:#11141a;--papel:#1a1f27;--tinta:#eef0f3;--suave:#a3acb8;--linea:#363d48;--acento:#7aa7ff;--acento-tinta:#0c1220;--marca:#1f2a40;--ok:#56c271;color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;background:var(--fondo);color:var(--tinta);font:400 1rem/1.5 var(--texto)}
+main{max-width:44rem;margin:0 auto;padding:1.25rem 1rem 7rem;display:grid;gap:1.25rem}
+h1{font:800 clamp(1.7rem,1.2rem + 2.4vw,2.5rem)/1.1 var(--titulo);font-stretch:112%;margin:0;text-wrap:balance}
+h2{font:750 1.3rem/1.2 var(--titulo);margin:0;text-wrap:balance}
+p{margin:0}
+.intro{display:grid;gap:.6rem}.intro p{color:var(--suave);max-width:60ch}
+section{background:var(--papel);border:1px solid var(--linea);border-radius:6px;padding:1.1rem;display:grid;gap:1rem}
+.cab{display:flex;gap:.75rem;align-items:baseline}
+.num{font:800 .8rem/1 var(--titulo);letter-spacing:.06em;color:var(--acento);white-space:nowrap}
+.nota{color:var(--suave);font-size:.9rem}
+.campo{display:grid;gap:.3rem}
+.campo>label,.campo>span.et{font-weight:650}
+.campo small{color:var(--suave);font-size:.875rem}
+input[type=text],input[type=tel],input[type=email],textarea{width:100%;min-height:2.9rem;padding:.6rem .7rem;border:1.5px solid var(--linea);border-radius:4px;background:var(--fondo);color:var(--tinta);font:inherit}
+textarea{min-height:5rem;resize:vertical}
+input:focus-visible,textarea:focus-visible,button:focus-visible,a:focus-visible{outline:3px solid var(--acento);outline-offset:2px}
+.dos{display:grid;grid-template-columns:repeat(auto-fit,minmax(14rem,1fr));gap:1rem}
+.casillas{display:flex;flex-wrap:wrap;gap:.5rem}
+.casillas label{display:inline-flex;align-items:center;gap:.45rem;min-height:2.75rem;padding:.3rem .8rem;border:1.5px solid var(--linea);border-radius:999px;cursor:pointer;font-weight:500}
+.casillas input{width:1.15rem;height:1.15rem;accent-color:var(--acento);margin:0}
+.casillas label:has(input:checked){background:var(--marca);border-color:var(--acento)}
+.prop{display:grid;gap:.5rem;padding-top:1rem;border-top:1px solid var(--linea)}
+.prop:first-of-type{border-top:0;padding-top:0}
+.prop b{font-weight:700}.prop p{color:var(--suave);font-size:.95rem}
+.tres{display:grid;grid-template-columns:repeat(3,1fr);gap:.4rem}
+.tres label{display:grid;place-items:center;text-align:center;min-height:2.9rem;padding:.3rem;border:1.5px solid var(--linea);border-radius:4px;font-size:.875rem;font-weight:600;line-height:1.2;cursor:pointer}
+.tres input{position:absolute;opacity:0}
+.tres label:has(input:checked){background:var(--acento);border-color:var(--acento);color:var(--acento-tinta)}
+.tres label:has(input:focus-visible){outline:3px solid var(--acento);outline-offset:2px}
+.boton{display:inline-flex;justify-content:center;align-items:center;min-height:3rem;padding:.6rem 1.2rem;border:2px solid var(--acento);border-radius:4px;background:var(--acento);color:var(--acento-tinta);font:700 1rem var(--texto);text-decoration:none;cursor:pointer}
+.boton.sec{background:transparent;color:var(--tinta);border-color:var(--tinta)}
+.fila{display:flex;flex-wrap:wrap;gap:.6rem}
+#resumen{width:100%;min-height:12rem;font:400 .875rem/1.45 ui-monospace,Menlo,monospace}
+.barra{position:fixed;left:0;right:0;bottom:0;background:var(--papel);border-top:1px solid var(--linea);padding:.6rem 1rem}
+.barra div{max-width:44rem;margin:0 auto;display:flex;align-items:center;gap:.75rem;font-size:.9rem;color:var(--suave)}
+.barra progress{flex:1;height:.5rem;accent-color:var(--acento)}
+#estado{color:var(--ok);font-weight:650;min-height:1.5rem}
+@media (max-width:26rem){.tres label{font-size:.8rem}}
+</style></head><body>
+<main>
+ <div class="intro"><h1>Cuestionario para la web del taller</h1>
+ <p>Con estas respuestas preparamos una propuesta a vuestra medida: la página web y las herramientas para llevar el día a día del taller. Se tarda unos 10 minutos.</p>
+ <p>No hace falta contestarlo todo: deja en blanco lo que no sepas. Lo que escribas se guarda en este móvil u ordenador para que puedas seguir más tarde.</p></div>
+ <form id="f"></form>
+ <section><div class="cab"><span class="num">ENVIAR</span><h2>Mándanos las respuestas</h2></div>
+  <p class="nota">Este formulario no se envía solo. Pulsa uno de los dos botones para hacernos llegar el texto de abajo.</p>
+  <div class="fila"><a class="boton" id="wa" target="_blank" rel="noopener noreferrer" href="https://wa.me/">Enviar por WhatsApp</a><button class="boton sec" type="button" id="copia">Copiar las respuestas</button></div>
+  <p id="estado" role="status"></p>
+  <div class="campo"><label for="resumen">Así quedan tus respuestas</label><textarea id="resumen" readonly></textarea></div>
+ </section>
+</main>
+<div class="barra"><div><span id="cuenta">0 respuestas</span><progress id="prog" max="100" value="0" aria-label="Preguntas contestadas"></progress></div></div>
+<script>
+const T="t",A="a",C="c";  // texto corto, texto largo, casillas
+const SECC=[
+ ["El taller",null,[
+  [T,"nombre","Nombre del taller"],[T,"persona","Persona de contacto y cargo"],[T,"telefono","Teléfono y WhatsApp del taller"],[T,"correo","Correo"],
+  [T,"direccion","Dirección"],[T,"horario","Horario de apertura","Incluye sábados o cierre al mediodía si los hay."],
+  [T,"equipo","¿Cuántas personas trabajáis y cuántos elevadores o puestos tenéis?"],[T,"anos","¿Desde cuándo existe el taller?"],
+  [T,"web","Web y redes actuales","Dirección de la web, Instagram, Facebook. Si no hay, déjalo vacío."],
+  [C,"google","¿Tenéis ficha en Google Maps?",["Sí, y la llevamos nosotros","Sí, pero no la tocamos","No","No lo sé"]]]],
+ ["Qué hacéis","Marca todo lo que ofrezcáis.",[
+  [C,"servicios","Servicios",["Revisión y mantenimiento","Cambio de aceite y filtros","Frenos","Neumáticos","Pre-ITV","Diagnosis electrónica","Aire acondicionado","Embrague y distribución","Mecánica general","Electricidad","Chapa y pintura","Lunas","Híbridos y eléctricos","Grúa o asistencia"]],
+  [T,"servicios_otros","Otros servicios o especialidades"],
+  [C,"vehiculos","Qué vehículos atendéis",["Turismos","Furgonetas","Todoterrenos","Motos","Industriales","Flotas de empresa"]],
+  [T,"marcas","¿Sois especialistas u oficiales de alguna marca?"],
+  [C,"extras","Qué más ofrecéis",["Coche de sustitución","Recogida y entrega a domicilio","Presupuesto sin compromiso","Garantía en las reparaciones","Pago aplazado","Trabajo con aseguradoras"]]]],
+ ["Cómo trabajáis hoy","Para saber de dónde partimos y no cambiar lo que ya funciona.",[
+  [C,"citas_hoy","¿Cómo os piden cita ahora?",["Por teléfono","Por WhatsApp","Viniendo al taller","Por la web","Por redes sociales"]],
+  [T,"volumen","¿Cuántos coches entran al día, más o menos?"],
+  [C,"agenda_hoy","¿Dónde apuntáis las citas?",["Agenda de papel","Pizarra","Excel o Google Calendar","Programa de taller","De memoria"]],
+  [T,"programa","¿Qué programa usáis para presupuestos y facturas?","El nombre del programa, o «ninguno». Nuestra propuesta no lo sustituye: se complementa con él."],
+  [C,"avisos_hoy","¿Cómo avisáis al cliente de que su coche está listo?",["Llamada","WhatsApp","SMS","Viene él a preguntar"]],
+  [A,"dolor","¿Qué os quita más tiempo o más os gustaría quitaros de encima?","Por ejemplo: llamadas preguntando cómo va el coche, clientes que no vienen a la cita, perseguir aprobaciones de presupuestos."]]],
+ ["Lo que os podemos ofrecer","Marcad en cada una si la queréis desde el principio, más adelante o no os interesa.",[
+  ["p","p_cita","Cita por internet","El cliente elige servicio, día y hora entre los huecos libres, a cualquier hora, sin llamar."],
+  ["p","p_agenda","Agenda del taller","Todas las citas del día y de la semana en una pantalla, las de la web y las del teléfono."],
+  ["p","p_ordenes","Tablero de trabajos","Cada coche avanza por fases: pendiente, en curso, esperando pieza, terminado."],
+  ["p","p_seguimiento","Seguimiento para el cliente","Recibe un enlace por WhatsApp y ve en qué punto está su coche, sin tener que llamar."],
+  ["p","p_fotos","Recepción con fotos","Fotos del estado del coche y de los kilómetros al entrar, hechas con el móvil."],
+  ["p","p_presupuesto","Presupuesto que se aprueba desde el móvil","Se lo enviáis con fotos de la avería y el cliente pulsa «Acepto». Queda constancia."],
+  ["p","p_historial","Historial de cada coche y cliente","Qué se le hizo, cuándo, y qué se le recomendó para la próxima vez."],
+  ["p","p_recordatorios","Recordatorios","Aviso al cliente cuando le toca la ITV, la revisión o el cambio de aceite."],
+  ["p","p_resenas","Petición de reseña en Google","Al terminar un trabajo, un mensaje para que el cliente os valore."],
+  ["p","p_portal","Portal del cliente","Cada cliente entra y ve sus coches, su historial, sus facturas y sus próximas citas."],
+  ["p","p_precios","Precios orientativos en la web","Lo que cuestan los servicios más habituales, para que el cliente sepa a qué atenerse."],
+  ["p","p_concesionario","Conexión con el concesionario","Los coches en venta enseñan su revisión, y quien compra entra ya como cliente del taller."],
+  [A,"p_otras","¿Echáis en falta algo que no esté en la lista?"]]],
+ ["Las citas","Solo si os interesa la cita por internet.",[
+  [T,"cita_servicios","¿Qué servicios se podrían reservar por internet?","Todos, o solo los sencillos como revisión, aceite y neumáticos."],
+  [T,"cita_capacidad","¿Cuántas citas admitís al día y cada cuánto?"],
+  [T,"cita_antelacion","¿Con cuánta antelación mínima?","Por ejemplo, un día antes."],
+  [C,"cita_confirmar","La cita pedida por internet…",["Queda confirmada al momento","La confirmamos nosotros después"]]]],
+ ["Imagen y mensaje",null,[
+  [C,"material","¿Qué material tenéis?",["Logo","Fotos del taller","Fotos del equipo","Colores de marca","Nada de esto"]],
+  [A,"diferencia","¿Por qué os eligen vuestros clientes frente a otros talleres?","Con vuestras palabras. De aquí salen los textos de la web."],
+  [T,"referencias","¿Alguna web de taller que os guste?"]]],
+ ["Objetivos y uso",null,[
+  [C,"objetivo","¿Qué queréis conseguir?",["Más clientes nuevos","Menos llamadas","Que los clientes repitan","Mejor organización interna","Dar mejor imagen"]],
+  [T,"usuarios","¿Quién usaría las herramientas en el taller?","Por ejemplo: recepción y dos mecánicos."],
+  [C,"dispositivos","¿Desde dónde?",["Móvil","Tableta","Ordenador de recepción"]],
+  [T,"plazo","¿Para cuándo os gustaría tenerlo?"],
+  [A,"comentarios","Cualquier otra cosa que debamos saber"]]],
+];
+const OPC=["Desde el principio","Más adelante","No me interesa"];
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const f=document.getElementById("f"),CLAVE="cuestionario-taller";
+let datos={};try{datos=JSON.parse(localStorage.getItem(CLAVE))||{}}catch(e){}
+f.style.cssText="display:grid;gap:1.25rem";
+f.innerHTML=SECC.map(([t,nota,cs],i)=>`<section><div class="cab"><span class="num">${String(i+1).padStart(2,"0")}</span><h2>${t}</h2></div>${nota?`<p class="nota">${nota}</p>`:""}${cs.map(([tipo,id,et,x])=>
+ tipo==="p"?`<div class="prop" role="group" aria-labelledby="l-${id}"><b id="l-${id}">${et}</b><p>${x}</p><div class="tres">${OPC.map((o,n)=>`<label><input type="radio" name="${id}" id="${id}-${n}" value="${o}"${datos[id]===o?" checked":""}>${o}</label>`).join("")}</div></div>`
+ :tipo===C?`<div class="campo" role="group" aria-labelledby="l-${id}"><span class="et" id="l-${id}">${et}</span><div class="casillas">${x.map((o,n)=>`<label><input type="checkbox" name="${id}" id="${id}-${n}" value="${esc(o)}"${(datos[id]||[]).includes(o)?" checked":""}>${o}</label>`).join("")}</div></div>`
+ :`<div class="campo"><label for="${id}">${et}</label>${x?`<small>${x}</small>`:""}${tipo===A?`<textarea id="${id}" name="${id}">${esc(datos[id]||"")}</textarea>`:`<input type="text" id="${id}" name="${id}" value="${esc(datos[id]||"")}" autocomplete="off">`}</div>`).join("")}</section>`).join("");
+const campos=SECC.flatMap(s=>s[2]);
+function lee(){const d={};for(const [tipo,id] of campos){
+  if(tipo===C){const v=[...f.querySelectorAll(`[name="${id}"]:checked`)].map(x=>x.value);if(v.length)d[id]=v}
+  else if(tipo==="p"){const v=f.querySelector(`[name="${id}"]:checked`);if(v)d[id]=v.value}
+  else{const v=f.elements[id].value.trim();if(v)d[id]=v}}return d}
+function texto(d){let s="CUESTIONARIO WEB DEL TALLER\n";
+ for(const [t,,cs] of SECC){const l=[];
+  if(t==="Lo que os podemos ofrecer"){for(const o of OPC){const v=cs.filter(c=>c[0]==="p"&&d[c[1]]===o).map(c=>c[2]);if(v.length)l.push(o.toUpperCase()+": "+v.join("; "))}
+   if(d.p_otras)l.push("Echan en falta: "+d.p_otras)}
+  else for(const [tipo,id,et] of cs)if(d[id])l.push(et.replace(/[¿?…]/g,"").trim()+": "+(tipo===C?d[id].join(", "):d[id]));
+  if(l.length)s+="\n== "+t.toUpperCase()+" ==\n"+l.join("\n")+"\n"}
+ return s}
+function pinta(){const d=lee();try{localStorage.setItem(CLAVE,JSON.stringify(d))}catch(e){}
+ const n=Object.keys(d).length,tx=texto(d);
+ document.getElementById("resumen").value=tx;document.getElementById("wa").href="https://wa.me/?text="+encodeURIComponent(tx);
+ document.getElementById("cuenta").textContent=n+" de "+campos.length+" contestadas";document.getElementById("prog").value=Math.round(n/campos.length*100)}
+f.addEventListener("input",pinta);f.addEventListener("submit",e=>e.preventDefault());
+document.getElementById("copia").addEventListener("click",async()=>{const r=document.getElementById("resumen"),e=document.getElementById("estado");
+ try{await navigator.clipboard.writeText(r.value);e.textContent="Copiado. Pégalo en un WhatsApp o en un correo."}
+ catch(x){r.focus();r.select();e.textContent="No se ha podido copiar solo. El texto está seleccionado: mantén pulsado y elige «Copiar»."}});
+pinta();
+</script></body></html>
